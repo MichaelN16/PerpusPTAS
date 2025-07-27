@@ -5,7 +5,9 @@ import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Patterns
+import android.widget.ArrayAdapter
 import android.widget.Toast
+import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.model.RegisterRequest
 import com.perkantas.perpusptas_new.model.RegisterResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
@@ -19,7 +21,6 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
 
     private lateinit var progressDialog: ProgressDialog
-
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
 
@@ -69,7 +70,8 @@ class RegisterActivity : AppCompatActivity() {
             Toast.makeText(this, "Masukkan lagi password Anda", Toast.LENGTH_SHORT).show()
         } else if (password != cPassword){
             Toast.makeText(this, "Password tidak sesuai", Toast.LENGTH_SHORT).show()
-        } else {
+        }
+        else {
             createUserAccount()
         }
     }
@@ -78,9 +80,6 @@ class RegisterActivity : AppCompatActivity() {
         progressDialog.setMessage("Membuat Akun...")
         progressDialog.show()
         val registerRequest = RegisterRequest(name, email, password,cPassword)
-
-        /*startActivity(Intent(this, LoginActivity::class.java))
-        progressDialog.dismiss()*/
 
         apiClient.getApiService(this).register(registerRequest).enqueue(object : Callback<RegisterResponse>{
                 override fun onFailure(call: Call<RegisterResponse>, t: Throwable) {
