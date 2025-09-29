@@ -1,7 +1,6 @@
 package com.perkantas.perpusptas_new.fragment
 
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.text.Editable
 import android.text.TextWatcher
