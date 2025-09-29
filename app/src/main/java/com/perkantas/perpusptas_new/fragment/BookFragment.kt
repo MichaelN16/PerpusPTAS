@@ -100,9 +100,6 @@ class BookFragment : Fragment() {
                         page++
                         loadBooks(false)
                     }
-                    else if (page >= totalPages){
-                        Log.d("ScrollDebug", "At last page. No more loading.")
-                    }
                 }
                 super.onScrolled(recyclerView, dx, dy)
             }
