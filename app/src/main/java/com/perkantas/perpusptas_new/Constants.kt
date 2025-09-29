@@ -1,8 +1,7 @@
 package com.perkantas.perpusptas_new
 
 object Constants {
-    //endpoints
-    const val BASE_URL = "https://perpusptassmg.online"
+    const val BASE_URL = "http://192.168.11.194:80" 
     const val LOGIN_URL = "/api/login"
     const val REGISTER_URL = "/api/register"
     const val PROFILE_URL = "/api/myProfile"

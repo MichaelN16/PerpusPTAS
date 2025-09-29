@@ -1,15 +1,26 @@
 package com.perkantas.perpusptas_new.auth
 
 import android.content.Context
-import android.content.SharedPreferences
 import android.util.Log
+import androidx.security.crypto.EncryptedSharedPreferences
+import androidx.security.crypto.MasterKey
 import com.google.gson.Gson
 import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.model.MyProfileResponse
 
-class SessionManager (context: Context) {
-    private var prefs: SharedPreferences = context.getSharedPreferences(context.getString(R.string.app_name), Context.MODE_PRIVATE)
+class SessionManager(context: Context) {
+    private val masterKey = MasterKey.Builder(context, MasterKey.DEFAULT_MASTER_KEY_ALIAS)
+        .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+        .build()
+
+    private val prefs = EncryptedSharedPreferences.create(
+        context,
+        context.getString(R.string.app_name),
+        masterKey,
+        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+    )
 
     companion object{
         const val USER_TOKEN = "user_token"
@@ -58,6 +69,7 @@ class SessionManager (context: Context) {
         return try {
             Gson().fromJson(json, MyProfileResponse.DataProf::class.java)
         }  catch (e: Exception) {
+            Log.e("SessionManager", "Error parsing user data: ${e.message}")
             null
         }
     }
