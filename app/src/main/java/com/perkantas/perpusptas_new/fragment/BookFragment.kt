@@ -29,6 +29,15 @@ class BookFragment : Fragment() {
     private lateinit var rvBook: RecyclerView
     private lateinit var apiClient:ApiClient
     private lateinit var sessionManager:SessionManager
+    private lateinit var layoutManager: LinearLayoutManager
+
+    private var categoryId = 0
+    private var category = ""
+
+    //pagination state
+    private var page = 1
+    private var totalPages = 1
+    private var isLoading = false
 
     companion object {
         fun newInstance(categoryId: Int, category: String): BookFragment {
@@ -41,12 +50,8 @@ class BookFragment : Fragment() {
         }
     }
 
-    private var categoryId = 0
-    private var category = ""
-
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-
         categoryId = requireArguments().getInt("categoryId", 0)
         category = requireArguments().getString("category", "")
     }
@@ -55,27 +60,54 @@ class BookFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = FragmentBookBinding.inflate(LayoutInflater.from(context), container, false)
+        binding = FragmentBookBinding.inflate(inflater, container, false)
         rvBook = binding.booksRv
 
-        //init API
         apiClient = ApiClient()
-
-        //init session manager
         sessionManager = SessionManager(requireContext())
 
-        //progress bar
-        val progressBar = binding.progressBar
-        progressBar.visibility = View.VISIBLE // Show ProgressBar initially
+        layoutManager = LinearLayoutManager(activity)
+        rvBook.layoutManager = layoutManager
 
-        loadBooks()
+        adapterBook = AdapterBook(arrayListOf(), arrayListOf(), object : AdapterBook.OnAdapterListener{
+            override fun onClick(data: BookResponse.DataBook) {
+                if(sessionManager.isLoggedIn()){
+                    val intent = Intent(requireContext(), BookDetailActivity::class.java)
+                    intent.putExtra("dataBook", data)
+                    startActivity(intent)
+                } else {
+                    Toast.makeText(requireContext(), "Silahkan log in untuk menggunakan fitur ini", Toast.LENGTH_SHORT).show()
+                    startActivity(Intent(requireContext(), VerificationActivity::class.java))
+                }
+            }
+
+        })
+
+        rvBook.adapter = adapterBook
+
+        ///endless scrolling
+        rvBook.addOnScrollListener(object : RecyclerView.OnScrollListener(){
+            override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
+                val visibleItemCount = layoutManager.childCount
+                val pastVisibleItem = layoutManager.findFirstVisibleItemPosition()
+                val total = adapterBook.itemCount
+
+                Log.d("ScrollDebug", "page=$page totalPages=$totalPages vis=$visibleItemCount first=$pastVisibleItem total=$total dy=$dy")
+
+                if(!isLoading && page < totalPages){
+                    if (visibleItemCount + pastVisibleItem >= total){
+                        Log.d("ScrollDebug", "Triggered load more → page=${page+1}")
+                        page++
+                        loadBooks(false)
+                    }
+                }
+                super.onScrolled(recyclerView, dx, dy)
+            }
+        })
 
         // Search functionality
         binding.searchEt.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {
-                // Not needed
-            }
-
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
                 try {
                     adapterBook.filter.filter(s)
@@ -83,125 +115,85 @@ class BookFragment : Fragment() {
                     Log.d("Response", "Search exception : ${e.message}")
                 }
             }
-
-            override fun afterTextChanged(s: Editable?) {
-                // Not needed
-            }
+            override fun afterTextChanged(s: Editable?) {}
         })
+
         setSwipeRefresh()
+        loadBooks(false)
 
         return binding.root
     }
 
     private fun setSwipeRefresh() {
         binding.swipeToRefresh.setOnRefreshListener {
-            loadBooks()
-            binding.swipeToRefresh.isRefreshing = false
+            page = 1
+            adapterBook.clearBooks()
+            loadBooks(true)
         }
     }
 
     override fun onResume() {
-        loadBooks()
         super.onResume()
+        if (adapterBook.itemCount == 0) loadBooks(false)
     }
 
-    private fun loadBooks() {
-        if(category == "Semua"){
-            //load all books
-            loadAllBook()
-        } else {
-            //load selected category books
-            loadCategorizedBook()
-        }
-    }
+    private fun loadBooks(isOnRefresh: Boolean) {
+        isLoading = true
+        if (!isOnRefresh) binding.progressBar.visibility = View.VISIBLE
 
-    private var listBook = ArrayList<BookResponse.DataBook>()
+        val apiService = apiClient.getApiService(requireContext())
+        val call: Call<BookResponse> = apiService.getBookIndex(page, totalPages, category.takeIf { it != "Semua" })
 
-    private fun loadAllBook() {
-        listBook.clear()
-        // Implement loading all books logic
-        apiClient.getApiService(requireContext()).getBookIndex().enqueue(object : Callback<BookResponse> {
+        call?.enqueue(object : Callback<BookResponse> {
             override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
                 binding.progressBar.visibility = View.GONE
-                val bookResponse = response.body()!!
-
                 if (response.isSuccessful) {
-                    listBook = ArrayList(bookResponse.dataBook)
-                    showBooks()
-                } else {
+                    val bookResponse = response.body()
+                    if (bookResponse != null) {
+                        totalPages = bookResponse.pagination.totalPages
+                        val books = bookResponse.dataBook
 
-                }
-            }
-
-            override fun onFailure(call: Call<BookResponse>, t: Throwable) {
-                binding.progressBar.visibility = View.GONE
-                Toast.makeText(requireContext(),"Gagal mengambil data buku karena ${t.message}", Toast.LENGTH_SHORT).show()
-            }
-
-        })
-    }
-
-    // Implement methods to load books based on category
-    private fun loadCategorizedBook() {
-        listBook.clear()
-        // Implement loading categorized books logic
-        apiClient.getApiService(requireContext()).getBookIndex(category).enqueue(object : Callback<BookResponse> {
-            override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
-                binding.progressBar.visibility = View.GONE
-                val bookResponse = response.body()!!
-
-                if (response.isSuccessful) {
-                    listBook = ArrayList(bookResponse.dataBook)
-                    showBooks()
-                } else {
-
-                }
-            }
-
-            override fun onFailure(call: Call<BookResponse>, t: Throwable) {
-                binding.progressBar.visibility = View.GONE
-                Toast.makeText(requireContext(),"Gagal mengambil data buku karena ${t.message}", Toast.LENGTH_SHORT).show()
-            }
-        })
-    }
-
-    private fun showBooks(){
-        // Initialize RecyclerView and Adapter
-        val layoutManager = LinearLayoutManager(activity)
-        layoutManager.orientation = LinearLayoutManager.VERTICAL
-        rvBook.layoutManager = layoutManager
-
-        val filteredBooks: List<BookResponse.DataBook> = if (category == "Semua") {
-
-            listBook
-        } else {
-            listBook.filter { it.category == category }
-        }
-
-        if(filteredBooks.isEmpty()){
-            binding.searchEt.visibility = View.GONE
-            binding.booksRv.visibility = View.GONE
-            binding.noItemTv.visibility = View.VISIBLE
-        } else {
-            adapterBook = AdapterBook(filteredBooks as ArrayList<BookResponse.DataBook>,
-                filteredBooks, object : AdapterBook.OnAdapterListener {
-
-                    // Implement onClick
-                    override fun onClick(data: BookResponse.DataBook) {
-                        if (sessionManager.isLoggedIn()) {
-                            // Handle the click event here
-                            val intent = Intent(requireContext(), BookDetailActivity::class.java)
-                            intent.putExtra("dataBook", data)
-                            startActivity(intent)
+                        // 🔑 Apply client-side filter (extra safeguard)
+                        val filteredBooks = if (category == "Semua") {
+                            ArrayList(books)
                         } else {
-                            // Go to verification class
-                            Toast.makeText(requireContext(), "Silahkan masuk untuk menggunakan fitur ini", Toast.LENGTH_SHORT).show()
-                            startActivity(Intent(requireContext(), VerificationActivity::class.java))
+                            ArrayList(books.filter { it.category == category })
                         }
+
+                        if (page == 1 && filteredBooks.isEmpty()) {
+                            binding.searchEt.visibility = View.GONE
+                            binding.booksRv.visibility = View.GONE
+                            binding.noItemTv.visibility = View.VISIBLE
+                        } else {
+                            binding.searchEt.visibility = View.VISIBLE
+                            binding.booksRv.visibility = View.VISIBLE
+                            binding.noItemTv.visibility = View.GONE
+
+                            adapterBook.addBooks(filteredBooks)
+
+                            if (page >= totalPages) {
+                                adapterBook.setShowFooter(true)   // show spacer at end
+                            } else {
+                                adapterBook.setShowFooter(false)  // hide spacer until last page
+                            }
+                        }
+                    } else {
+                        Toast.makeText(requireContext(), "Buku kosong", Toast.LENGTH_SHORT).show()
                     }
-                })
-            rvBook.adapter = adapterBook
-        }
+                } else {
+                    Toast.makeText(requireContext(), "Gagal memuat data", Toast.LENGTH_SHORT).show()
+                }
+                isLoading = false
+                binding.swipeToRefresh.isRefreshing = false
+            }
+
+            override fun onFailure(call: Call<BookResponse>, t: Throwable) {
+                binding.progressBar.visibility = View.GONE
+                Toast.makeText(requireContext(), "Gagal mengambil data buku: ${t.message}", Toast.LENGTH_SHORT).show()
+                isLoading = false
+                binding.swipeToRefresh.isRefreshing = false
+            }
+        })
     }
 
 }

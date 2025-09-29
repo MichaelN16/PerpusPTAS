@@ -5,10 +5,13 @@ import java.io.Serializable
 
 data class BookResponse(
     @SerializedName("success")
-    val success: Boolean,
+    val success: Int,
 
     @SerializedName("message")
     val message: String,
+
+    @SerializedName("pagination")
+    val pagination: Pagination,
 
     @SerializedName("data")
     val dataBook: ArrayList<DataBook>
@@ -44,6 +47,12 @@ data class BookResponse(
         //progress bar to load book cover
         var isLoading: Boolean = false
     ) : Serializable
+
+    data class Pagination (
+        @SerializedName("page")
+        var page: Int,
+
+        @SerializedName("total_pages")
+        var totalPages: Int
+    ):Serializable
 }
-
-
