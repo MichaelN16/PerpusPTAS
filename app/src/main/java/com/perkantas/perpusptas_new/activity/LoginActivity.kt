@@ -6,6 +6,7 @@ import android.os.Bundle
 import android.util.Log
 import android.util.Patterns
 import android.widget.Toast
+import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.perkantas.perpusptas_new.model.LoginRequest
 import com.perkantas.perpusptas_new.model.LoginResponse
@@ -53,7 +54,8 @@ class LoginActivity : AppCompatActivity() {
 
         //forgot password button
         binding.forgotTv.setOnClickListener {
-            startActivity(Intent(this, ForgotPasswordActivity::class.java))
+//            startActivity(Intent(this, ForgotPasswordActivity::class.java))
+            openForgotPasswordDialog()
         }
 
         //back button
@@ -61,6 +63,19 @@ class LoginActivity : AppCompatActivity() {
             onBackPressed()
         }
     }
+
+    private fun openForgotPasswordDialog() {
+        val builder: AlertDialog.Builder = AlertDialog.Builder(this)
+        builder
+            .setTitle("Lupa Password")
+            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian passsword!")
+            .setPositiveButton("Oke") {dialog, which ->
+                dialog.dismiss()
+            }
+        val dialog: AlertDialog = builder.create()
+        dialog.show()
+    }
+
     private var email = ""
     private var password = ""
 
