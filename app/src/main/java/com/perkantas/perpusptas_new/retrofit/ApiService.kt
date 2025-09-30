@@ -19,7 +19,7 @@ interface ApiService {
     fun getBookIndex(
         @Query("page") page: Int,
         @Query("total_pages") totalPages: Int,
-        @Query("category") category: String? = null
+        @Query("category") category: Int? = null
     ): Call<BookResponse>
 
     // get user profile
