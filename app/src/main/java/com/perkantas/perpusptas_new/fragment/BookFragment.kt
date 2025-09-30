@@ -142,7 +142,7 @@ class BookFragment : Fragment() {
         if (!isOnRefresh) binding.progressBar.visibility = View.VISIBLE
 
         val apiService = apiClient.getApiService(requireContext())
-        val call: Call<BookResponse> = apiService.getBookIndex(page, totalPages, category.takeIf { it != "Semua" })
+        val call: Call<BookResponse> = apiService.getBookIndex(page, totalPages, categoryId)
 
         call?.enqueue(object : Callback<BookResponse> {
             override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
@@ -172,9 +172,9 @@ class BookFragment : Fragment() {
                             adapterBook.addBooks(filteredBooks)
 
                             if (page >= totalPages) {
-                                adapterBook.setShowFooter(true)   // show spacer at end
+                                adapterBook.setShowFooter(true)
                             } else {
-                                adapterBook.setShowFooter(false)  // hide spacer until last page
+                                adapterBook.setShowFooter(false)
                             }
                         }
                     } else {
