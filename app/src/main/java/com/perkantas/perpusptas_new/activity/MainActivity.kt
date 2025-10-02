@@ -1,10 +1,7 @@
 package com.perkantas.perpusptas_new.activity
 
-import android.content.Context
 import android.content.Intent
-import android.net.ConnectivityManager
 import android.os.Bundle
-import android.util.Log
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -76,7 +73,7 @@ class MainActivity : AppCompatActivity() {
             .setTitle("Keluar dari akun")
             .setMessage("Anda yakin ingin keluar akun?")
             .setPositiveButton("Ya") { dialog, which ->
-                sessionManager.deleteAuthToken()
+                dialog.dismiss()
                 sessionManager.clearUserData()
                 startActivity(Intent(this, LoginActivity::class.java))
                 finish()

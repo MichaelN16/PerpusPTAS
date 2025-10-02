@@ -118,12 +118,6 @@ class AdapterBook(
         // Dispatch the updates to the RecyclerView
         diffResult.dispatchUpdatesTo(this)
     }
-
-    fun clearBooks(){
-        val count = data.size
-        data.clear()
-        notifyItemRangeRemoved(0, count)
-    }
 }
 
 // DiffUtil callback to calculate differences between old and new lists

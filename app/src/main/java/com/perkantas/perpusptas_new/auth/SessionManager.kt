@@ -76,7 +76,9 @@ class SessionManager(context: Context) {
 
     fun clearUserData(){
         val editor = prefs.edit()
-        editor.clear()
+        editor.remove(USER_TOKEN)
+        editor.remove(USER_NAME)
+        editor.remove(USER_DATA)
         editor.apply()
     }
 

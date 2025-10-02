@@ -127,7 +127,6 @@ class BookFragment : Fragment() {
     private fun setSwipeRefresh() {
         binding.swipeToRefresh.setOnRefreshListener {
             page = 1
-            adapterBook.clearBooks()
             loadBooks(true)
         }
     }
@@ -169,7 +168,14 @@ class BookFragment : Fragment() {
                             binding.booksRv.visibility = View.VISIBLE
                             binding.noItemTv.visibility = View.GONE
 
-                            adapterBook.addBooks(filteredBooks)
+                            if (isOnRefresh || page == 1) {
+                                // replace with new data
+                                adapterBook.updateBooks(filteredBooks)
+                                rvBook.scrollToPosition(0) // optional: always reset to top
+                            } else {
+                                // append for endless scrolling
+                                adapterBook.addBooks(filteredBooks)
+                            }
 
                             if (page >= totalPages) {
                                 adapterBook.setShowFooter(true)
