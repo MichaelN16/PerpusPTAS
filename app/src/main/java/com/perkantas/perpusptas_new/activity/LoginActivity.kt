@@ -68,7 +68,7 @@ class LoginActivity : AppCompatActivity() {
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
         builder
             .setTitle("Lupa Password")
-            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian passsword!")
+            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian password!")
             .setPositiveButton("Oke") {dialog, which ->
                 dialog.dismiss()
             }
