@@ -197,4 +197,14 @@
         android:background="@drawable/shape_button01"
         android:text="Ubah Profil"/>
 
+    <TextView
+        android:id="@+id/aboutAppTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/updateBtn"
+        android:text="Tentang Aplikasi"
+        android:layout_centerHorizontal="true"
+        android:textColor="@color/black"
+        android:layout_marginTop="15dp"/>
+
 </RelativeLayout>

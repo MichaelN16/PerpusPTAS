@@ -2,21 +2,25 @@ package com.perkantas.perpusptas_new.fragment
 
 import android.content.Intent
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
+import android.widget.TextView
 import android.widget.Toast
-import com.perkantas.perpusptas_new.activity.PasswordChangeActivity
+import androidx.appcompat.app.AlertDialog
+import androidx.fragment.app.Fragment
+import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.activity.ProfileEditActivity
+import com.perkantas.perpusptas_new.auth.SessionManager
+import com.perkantas.perpusptas_new.databinding.FragmentAccountBinding
 import com.perkantas.perpusptas_new.model.MyProfileResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
-import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.util.dateFormatConverter
-import com.perkantas.perpusptas_new.databinding.FragmentAccountBinding
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+
 
 class AccountFragment : Fragment() {
     private lateinit var binding: FragmentAccountBinding
@@ -41,13 +45,55 @@ class AccountFragment : Fragment() {
         }
 
         binding.passwordTv.setOnClickListener {
-            startActivity(Intent(requireContext(), PasswordChangeActivity::class.java))
+//            startActivity(Intent(requireContext(), PasswordChangeActivity::class.java))
+            openPasswordChangeDialog()
+        }
+
+        binding.aboutAppTv.setOnClickListener{
+            openAboutAppDialog()
         }
 
         binding.updateBtn.setOnClickListener {
             startActivity(Intent(activity, ProfileEditActivity::class.java))
         }
         return binding.root
+    }
+
+    private fun openAboutAppDialog() {
+        val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_about_app, null)
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setView(dialogView)
+
+        val dialog = builder.create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+
+        // Fill data dynamically if needed
+        val appName = dialogView.findViewById<TextView>(R.id.appName)
+        val appVersion = dialogView.findViewById<TextView>(R.id.appVersion)
+        val btnClose = dialogView.findViewById<Button>(R.id.btnClose)
+
+        val packageInfo = requireContext().packageManager.getPackageInfo(requireContext().packageName, 0)
+        val versionName = packageInfo.versionName
+
+        appName.text = getString(R.string.app_name)
+        appVersion.text = "Versi $versionName"
+
+        btnClose.setOnClickListener {
+            dialog.dismiss()
+        }
+        dialog.show()
+    }
+
+    private fun openPasswordChangeDialog() {
+        val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
+        builder
+            .setTitle("Ganti Password")
+            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian passsword!")
+            .setPositiveButton("Oke") {dialog, which ->
+                dialog.dismiss()
+            }
+        val dialog: AlertDialog = builder.create()
+        dialog.show()
     }
 
     override fun onResume() {
