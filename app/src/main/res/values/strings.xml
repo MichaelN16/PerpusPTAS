@@ -21,7 +21,7 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="app_desc">Aplikasi ini dikembangkan untuk membantu pengelolaan perpustakaan Perkantas Semarang.
 Jika Anda menemukan kesalahan atau bug, silakan laporkan melalui email ke: ptassmg.dev@gmail.com
-dengan menyertakan tangkapan layar (screenshot) atau rekaman saat masalah terjadi..</string>
+dengan menyertakan tangkapan layar (screenshot) atau rekaman saat masalah terjadi.</string>
     <string name="default_notification_channel_id">PerpusPTAS</string>
 
 </resources>
