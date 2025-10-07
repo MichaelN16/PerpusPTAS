@@ -92,11 +92,15 @@ class BookFragment : Fragment() {
                 val pastVisibleItem = layoutManager.findFirstVisibleItemPosition()
                 val total = adapterBook.itemCount
 
-                Log.d("ScrollDebug", "page=$page totalPages=$totalPages vis=$visibleItemCount first=$pastVisibleItem total=$total dy=$dy")
+                if (com.perkantas.perpusptas_new.BuildConfig.DEBUG) {
+                    Log.d("ScrollDebug", "page=$page totalPages=$totalPages vis=$visibleItemCount first=$pastVisibleItem total=$total dy=$dy")
+                }
 
                 if(!isLoading && page < totalPages){
                     if (visibleItemCount + pastVisibleItem >= total){
-                        Log.d("ScrollDebug", "Triggered load more → page=${page+1}")
+                        if (com.perkantas.perpusptas_new.BuildConfig.DEBUG) {
+                            Log.d("ScrollDebug", "Triggered load more → page=${page+1}")
+                        }
                         page++
                         loadBooks(false)
                     }
