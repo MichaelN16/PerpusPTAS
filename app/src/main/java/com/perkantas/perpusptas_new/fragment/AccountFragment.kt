@@ -88,7 +88,7 @@ class AccountFragment : Fragment() {
         val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
         builder
             .setTitle("Ganti Password")
-            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian passsword!")
+            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian password!")
             .setPositiveButton("Oke") {dialog, which ->
                 dialog.dismiss()
             }
