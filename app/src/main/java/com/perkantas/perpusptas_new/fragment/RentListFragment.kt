@@ -82,7 +82,16 @@ class RentListFragment : Fragment() {
             override fun afterTextChanged(p0: Editable?) {}
         })
 
+        setSwipeRefresh()
+
         return binding.root
+    }
+
+    private fun setSwipeRefresh() {
+        binding.swipeToRefresh.setOnRefreshListener {
+            fetchRentList()
+            binding.swipeToRefresh.isRefreshing = false
+        }
     }
 
     override fun onResume() {
@@ -94,8 +103,7 @@ class RentListFragment : Fragment() {
 
     private fun fetchRentList() {
         rentList.clear()
-        val token = "Bearer ${sessionManager.fetchAuthToken()}"
-        apiClient.getApiService(requireContext()).getRentList(token, key).enqueue(object : Callback<RentHistoryResponse>{
+        apiClient.getApiService(requireContext()).getRentList(key).enqueue(object : Callback<RentHistoryResponse>{
             override fun onResponse(call: Call<RentHistoryResponse>, response: Response<RentHistoryResponse>) {
                 binding.progressBar.visibility = View.GONE
                 val rentHistory = response.body()!!.data

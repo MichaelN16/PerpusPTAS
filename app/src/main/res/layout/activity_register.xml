@@ -45,9 +45,10 @@
         android:layout_marginStart="40dp"
         android:layout_marginEnd="40dp"
         android:layout_marginTop="225dp">
-        <RelativeLayout
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/nameTil"
                 android:layout_width="match_parent"
@@ -71,7 +72,6 @@
                 android:id="@+id/emailTil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/nameTil"
                 android:layout_marginTop="5dp"
                 app:hintEnabled="false">
                 <EditText
@@ -82,7 +82,7 @@
                     android:drawableStart="@drawable/ic_email_gray"
                     android:drawablePadding="10dp"
                     android:hint="Email"
-                    android:inputType="textNoSuggestions"
+                    android:inputType="textNoSuggestions|textEmailAddress"
                     android:padding="10dp"
                     android:textColor="@color/black"
                     android:textColorHint="@color/gray01"/>
@@ -92,7 +92,6 @@
                 android:id="@+id/passwordTil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/emailTil"
                 android:layout_marginTop="5dp"
                 app:passwordToggleEnabled="true"
                 app:hintEnabled="false">
@@ -114,7 +113,6 @@
                 android:id="@+id/cPasswordTil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/passwordTil"
                 android:layout_marginTop="5dp"
                 app:passwordToggleEnabled="true"
                 app:hintEnabled="false">
@@ -136,11 +134,10 @@
                 android:id="@+id/registerBtn"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_below="@id/cPasswordTil"
                 android:background="@drawable/shape_button01"
                 android:layout_marginTop="20dp"
                 android:text="Daftar Akun"
                 android:textColor="@color/white" />
-        </RelativeLayout>
+        </LinearLayout>
     </ScrollView>
 </RelativeLayout>

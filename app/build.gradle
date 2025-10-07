@@ -10,7 +10,7 @@ android {
 
     defaultConfig {
         applicationId "com.perkantas.perpusptas_new"
-        minSdk 26
+        minSdk 28
         targetSdk 34
         versionCode 1
         versionName "1.0"
@@ -69,4 +69,12 @@ dependencies {
     implementation 'androidx.cardview:cardview:1.0.0'
     implementation 'androidx.recyclerview:recyclerview:1.2.1'
 
+    //swipe to refresh dependency
+    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.1.0"
+    
+    // Security - Encrypted SharedPreferences
+    implementation "androidx.security:security-crypto:1.1.0-alpha06"
+    
+    // Coroutines for background processing
+    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
 }

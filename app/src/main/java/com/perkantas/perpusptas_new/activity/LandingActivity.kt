@@ -26,10 +26,14 @@ class LandingActivity : AppCompatActivity() {
             startActivity(Intent(this, LoginActivity::class.java))
         }
 
-        //handle click skip button
-        binding.skipBtn.setOnClickListener {
+        //handle register button
+        binding.registerBtn.setOnClickListener {
+            startActivity(Intent(this, RegisterActivity::class.java))
+        }
+
+        binding.skipTv.setOnClickListener{
             sessionManager.deleteAuthToken()
-            startActivity(Intent(this, MainActivity::class.java))
+            startActivity(Intent(this,MainActivity::class.java))
         }
     }
 

@@ -1,8 +1,8 @@
 package com.perkantas.perpusptas_new
 
 object Constants {
-    //endpoints
-    const val BASE_URL = "https://perpusptassmg.online"
+    // WARNING: Do not commit local/test URLs to production. Use HTTPS and the production domain.
+    const val BASE_URL = "https://api.perpusptas.com"
     const val LOGIN_URL = "/api/login"
     const val REGISTER_URL = "/api/register"
     const val PROFILE_URL = "/api/myProfile"
