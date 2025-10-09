@@ -14,9 +14,9 @@ fun dateFormatConverter(date: Date?, format: String): String {
             SimpleDateFormat(format, Locale.getDefault()).format(it)
         } catch (e: Exception) {
             e.printStackTrace()
-            "Belum ada"
+            null
         }
-    } ?: "Belum ada"
+    } ?: ""
 }
 
 fun dateConverter(dateString: String?, inputFormat: String, outputFormat: String): String {
@@ -30,7 +30,7 @@ fun dateConverter(dateString: String?, inputFormat: String, outputFormat: String
             e.printStackTrace()
         }
     }
-    return "Belum ada"
+    return ""
 }
 
 fun getIntervalFromTimestamp(timestamp:String): String {
