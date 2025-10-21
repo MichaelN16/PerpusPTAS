@@ -3,11 +3,9 @@ package com.perkantas.perpusptas_new.activity
 import android.content.Intent
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
-import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import com.bumptech.glide.Glide
 import com.perkantas.perpusptas_new.auth.SessionManager
@@ -19,6 +17,7 @@ import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.databinding.ActivityBookDetailBinding
 import com.perkantas.perpusptas_new.model.RentRequest
 import com.perkantas.perpusptas_new.model.RentResponse
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -27,6 +26,7 @@ class BookDetailActivity : AppCompatActivity() {
     private lateinit var binding: ActivityBookDetailBinding
     private lateinit var apiClient: ApiClient
     private lateinit var sessionManager: SessionManager
+    private lateinit var networkHandler: NetworkHandler
     private lateinit var bookData: BookResponse.DataBook
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -36,6 +36,7 @@ class BookDetailActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = SessionManager(this)
+        networkHandler = NetworkHandler(this)
 
         // Check if the user is logged in
         if (sessionManager.isLoggedIn()) {
@@ -78,34 +79,56 @@ class BookDetailActivity : AppCompatActivity() {
         }
     }
 
+    override fun onResume() {
+        super.onResume()
+        // Check if the user is logged in
+        if (sessionManager.isLoggedIn()) {
+            // Fetch the user profile again when activity resumes to reflect any profile updates
+            userProfileCheck()
+        }
+    }
+
     private fun userProfileCheck() {
+        // Check network connectivity before making the request
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
         apiClient.getApiService(this).checkUserProfile()
             .enqueue(object : Callback<ProfileCheckResponse> {
                 override fun onResponse(call: Call<ProfileCheckResponse>, response: Response<ProfileCheckResponse>) {
-                    val results = response.body()
-                    if (results?.status == true) {
-                        binding.rentBookBtn.setOnClickListener {
-                            if(bookData.stock > 0){
-                                val bookId = bookData.id
-                                showRentDetailDialog(bookId)
+                    networkHandler.handleResponse(
+                        response,
+                        onSuccess = { results ->
+                            if (results.status == true) {
+                                binding.rentBookBtn.setOnClickListener {
+                                    if(bookData.stock > 0){
+                                        val bookId = bookData.id
+                                        showRentDetailDialog(bookId)
+                                    } else {
+                                        networkHandler.showToast("Buku tidak dapat dipinjam karena stok habis!")
+                                    }
+                                }
                             } else {
-                                Toast.makeText(this@BookDetailActivity, "Buku tidak dapat dipinjam karena stok habis!", Toast.LENGTH_SHORT).show()
+                                binding.rentBookBtn.setOnClickListener {
+                                    changeProfileConfirmationDialog()
+                                }
                             }
-
+                        },
+                        onError = { errorMessage ->
+                            networkHandler.showToast("Gagal mengambil data profil: $errorMessage")
                         }
-                    } else {
-                        binding.rentBookBtn.setOnClickListener {
-                            openAlertDialog()
-                        }
-                    }
+                    )
                 }
                 override fun onFailure(call: Call<ProfileCheckResponse>, t: Throwable) {
-                    Toast.makeText(this@BookDetailActivity, "Gagal mengambil data karena ${t.message}", Toast.LENGTH_SHORT).show()
+                    val errorMessage = networkHandler.handleNetworkError(t)
+                    networkHandler.showToast(errorMessage)
                 }
             })
     }
 
-    private fun openAlertDialog() {
+    private fun changeProfileConfirmationDialog() {
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
         builder
             .setTitle("Profil Belum Lengkap")
@@ -135,19 +158,29 @@ class BookDetailActivity : AppCompatActivity() {
     }
 
     private fun sendRentRequest(bookId: Int) {
+        // Check network connectivity before making the request
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
         val rentRequest = RentRequest(bookId)
         apiClient.getApiService(this).rentRequest(rentRequest).enqueue(object : Callback<RentResponse>{
             override fun onResponse(call: Call<RentResponse>, response: Response<RentResponse>) {
-                if (response.isSuccessful){
-
-                    rentSuccessDialog()
-                } else {
-                    Toast.makeText(this@BookDetailActivity, "Gagal mengajukan peminjaman karena ${response.body().toString()}", Toast.LENGTH_LONG).show()
-                }
+                networkHandler.handleResponse(
+                    response,
+                    onSuccess = {
+                        rentSuccessDialog()
+                    },
+                    onError = { errorMessage ->
+                        networkHandler.showToast("Gagal mengajukan peminjaman: $errorMessage")
+                    }
+                )
             }
 
             override fun onFailure(call: Call<RentResponse>, t: Throwable) {
-                Toast.makeText(this@BookDetailActivity, "Proses pengajuan peminjaman gagal karena ${t.message}", Toast.LENGTH_SHORT).show()
+                val errorMessage = networkHandler.handleNetworkError(t)
+                networkHandler.showToast(errorMessage)
             }
 
         })
