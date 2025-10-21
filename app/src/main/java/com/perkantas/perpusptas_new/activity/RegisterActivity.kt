@@ -13,6 +13,7 @@ import com.perkantas.perpusptas_new.model.RegisterResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityRegisterBinding
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -23,6 +24,7 @@ class RegisterActivity : AppCompatActivity() {
     private lateinit var progressDialog: ProgressDialog
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
+    private lateinit var networkHandler: NetworkHandler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +37,7 @@ class RegisterActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = SessionManager(this)
+        networkHandler = NetworkHandler(this)
 
         //handle click, back btn
         binding.backBtn.setOnClickListener {
@@ -77,6 +80,12 @@ class RegisterActivity : AppCompatActivity() {
     }
 
     private fun createUserAccount() {
+        if (!networkHandler.hasNetworkConnection()) {
+            progressDialog.dismiss()
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+        
         progressDialog.setMessage("Membuat Akun...")
         progressDialog.show()
         val registerRequest = RegisterRequest(name, email, password,cPassword)
@@ -84,22 +93,29 @@ class RegisterActivity : AppCompatActivity() {
         apiClient.getApiService(this).register(registerRequest).enqueue(object : Callback<RegisterResponse>{
                 override fun onFailure(call: Call<RegisterResponse>, t: Throwable) {
                     progressDialog.dismiss()
-                    Toast.makeText(this@RegisterActivity,"Gagal mendaftarkan karena ${t.message} ", Toast.LENGTH_SHORT).show()
+                    val errorMessage = networkHandler.handleNetworkError(t)
+                    networkHandler.showToast(errorMessage)
                 }
                 override fun onResponse(call: Call<RegisterResponse>, response: Response<RegisterResponse>) {
-                    val registerResponse = response.body()
-
-                    if (registerResponse?.statusCode==true && registerResponse.dataReg.authToken !=null){
-                        sessionManager.saveAuthToken(registerResponse.dataReg.authToken)
-                        progressDialog.dismiss()
-                        Toast.makeText(this@RegisterActivity, "Berhasil membuat akun, silahkan Login", Toast.LENGTH_LONG).show()
-                        startActivity(Intent(this@RegisterActivity, LoginActivity::class.java))
-                        finish()
-                    }
-                    else{
-                        progressDialog.dismiss()
-                        Toast.makeText(this@RegisterActivity,"Gagal mendaftarkan akun", Toast.LENGTH_SHORT).show()
-                    }
+                    networkHandler.handleResponse(
+                        response,
+                        onSuccess = { registerResponse ->
+                            if (registerResponse.statusCode == true && registerResponse.dataReg.authToken != null) {
+                                sessionManager.saveAuthToken(registerResponse.dataReg.authToken)
+                                progressDialog.dismiss()
+                                networkHandler.showToast("Berhasil membuat akun, silahkan Login")
+                                startActivity(Intent(this@RegisterActivity, LoginActivity::class.java))
+                                finish()
+                            } else {
+                                progressDialog.dismiss()
+                                networkHandler.showToast("Gagal mendaftarkan akun")
+                            }
+                        },
+                        onError = { errorMessage ->
+                            progressDialog.dismiss()
+                            networkHandler.showToast(errorMessage)
+                        }
+                    )
                 }
             })
     }

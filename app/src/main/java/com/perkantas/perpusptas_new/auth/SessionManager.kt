@@ -55,12 +55,25 @@ class SessionManager(context: Context) {
     }
 
     fun fetchDataLog(): LoginResponse.DataLog{
-        if (prefs.getString(USER_TOKEN, null)==null){
+        val token = prefs.getString(USER_TOKEN, null)
+        val name = prefs.getString(USER_NAME, null)
+        
+        if (token == null){
             return LoginResponse.DataLog("","")
         }
+        
+        // If name is missing, try to get it from MyProfile data as fallback
+        var finalName = name ?: ""
+        if (name.isNullOrEmpty()) {
+            val profileData = fetchUserData()
+            if (profileData != null && !profileData.name.isNullOrEmpty()) {
+                finalName = profileData.name
+            }
+        }
+        
         return LoginResponse.DataLog(
-            prefs.getString(USER_TOKEN, null)!!,
-            prefs.getString(USER_NAME, null)!!
+            token,
+            finalName
         )
     }
 

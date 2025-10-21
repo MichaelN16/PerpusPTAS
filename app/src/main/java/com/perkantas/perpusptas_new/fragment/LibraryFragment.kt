@@ -14,6 +14,7 @@ import com.perkantas.perpusptas_new.adapter.LibraryPagerAdapter
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.model.CategoryResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.databinding.FragmentLibraryBinding
 import retrofit2.Call
 import retrofit2.Callback
@@ -25,6 +26,7 @@ class LibraryFragment : Fragment() {
     private lateinit var tabLayout: TabLayout
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
+    private lateinit var networkHandler: NetworkHandler
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -35,6 +37,7 @@ class LibraryFragment : Fragment() {
 
         sessionManager = SessionManager(requireContext())
         apiClient = ApiClient()
+        networkHandler = NetworkHandler(requireContext())
 
         viewPager = binding.viewPager
         tabLayout = binding.tabLayout
@@ -45,24 +48,33 @@ class LibraryFragment : Fragment() {
     }
 
     private fun loadCategories() {
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+        
         apiClient.getApiService(requireContext()).getCategories().enqueue(object : Callback<CategoryResponse>{
             override fun onResponse(call: Call<CategoryResponse>, response: Response<CategoryResponse>) {
-                if (response.isSuccessful){
-                    val loadedCategoryList = ArrayList(response.body()?.dataCat ?: emptyList())
+                networkHandler.handleResponse(
+                    response,
+                    onSuccess = { categoryResponse ->
+                        val loadedCategoryList = ArrayList(categoryResponse.dataCat ?: emptyList())
 
-                    // Add "Semua" category to the list
-                    val allCategory = CategoryResponse.DataCat(0, "Semua")
-                    loadedCategoryList.add(0, allCategory)
+                        // Add "Semua" category to the list
+                        val allCategory = CategoryResponse.DataCat(0, "Semua")
+                        loadedCategoryList.add(0, allCategory)
 
-                    setUpViewPager(loadedCategoryList)
-                }
-                else{
-
-                }
+                        setUpViewPager(loadedCategoryList)
+                    },
+                    onError = { errorMessage ->
+                        networkHandler.showToast(errorMessage)
+                    }
+                )
             }
 
             override fun onFailure(call: Call<CategoryResponse>, t: Throwable) {
-                Toast.makeText(requireContext(), "Tidak terhubung dengan internet", Toast.LENGTH_SHORT).show()
+                val errorMessage = networkHandler.handleNetworkError(t)
+                networkHandler.showToast(errorMessage)
                 return
             }
         })
