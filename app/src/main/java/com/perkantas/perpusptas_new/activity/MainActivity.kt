@@ -152,6 +152,7 @@ class MainActivity : AppCompatActivity() {
             showToast("Silahkan masuk akun untuk menggunakan fitur ini")
             // Redirect to the login screen
             startActivity(Intent(this, VerificationActivity::class.java))
+            finish()
         }
     }
 

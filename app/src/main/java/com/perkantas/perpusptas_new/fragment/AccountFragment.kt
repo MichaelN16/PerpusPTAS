@@ -16,6 +16,7 @@ import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentAccountBinding
 import com.perkantas.perpusptas_new.model.MyProfileResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.util.dateFormatConverter
 import retrofit2.Call
 import retrofit2.Callback
@@ -26,6 +27,7 @@ class AccountFragment : Fragment() {
     private lateinit var binding: FragmentAccountBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
+    private lateinit var networkHandler: NetworkHandler
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -36,6 +38,7 @@ class AccountFragment : Fragment() {
 
         apiClient = ApiClient()
         sessionManager = SessionManager(requireContext())
+        networkHandler = NetworkHandler(requireContext())
 
         //fetch user data from API
         fetchProfile()
@@ -103,32 +106,53 @@ class AccountFragment : Fragment() {
     }
 
     private fun fetchProfile() {
+        // Check if user is logged in before attempting to fetch profile data
+        if (!sessionManager.isLoggedIn()) {
+            // Don't fetch profile data in guest mode
+            // Set UI to indicate guest mode
+            binding.nameTv.text = "Guest User"
+            binding.emailTv.text = "Not logged in"
+            binding.addressTv.text = "Guest Mode - Login required for full access"
+            binding.birthPlaceTv.text = "Not available"
+            binding.componentTv.text = "Guest"
+            binding.birthDateTv.text = "Not available"
+            binding.phoneTv.text = "Not available"
+            return
+        }
+        
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+        
         apiClient.getApiService(requireContext()).getUserProfile()
             .enqueue(object : Callback<MyProfileResponse> {
                 override fun onFailure(call: Call<MyProfileResponse>, t: Throwable) {
-                    // Error fetching posts
-                    Toast.makeText(requireContext(), "Tidak terhubung dengan internet", Toast.LENGTH_SHORT).show()
+                    val errorMessage = networkHandler.handleNetworkError(t)
+                    networkHandler.showToast(errorMessage)
                     return
                 }
 
                 override fun onResponse(call: Call<MyProfileResponse>, response: Response<MyProfileResponse>) {
-                    // Handle function to display profile
-                    if (response.isSuccessful) {
-                        val profile = response.body()!!.dataProf
-                        //val userId = sessionManager.saveUserId(profile)
-                        sessionManager.saveUserData(profile)
-                        //convert date
-                        val formattedDate = dateFormatConverter(profile.birthDate,"dd/MM/yyyy")
-                        binding.nameTv.text = profile.name
-                        binding.emailTv.text = profile.email
-                        binding.addressTv.text = profile.address
-                        binding.birthPlaceTv.text = profile.birthPlace
-                        binding.componentTv.text = profile.component
-                        binding.birthDateTv.text = formattedDate
-                        binding.phoneTv.text = profile.phone
-                    } else {
-
-                    }
+                    networkHandler.handleResponse(
+                        response,
+                        onSuccess = { profileResponse ->
+                            val profile = profileResponse.dataProf
+                            sessionManager.saveUserData(profile)
+                            //convert date
+                            val formattedDate = dateFormatConverter(profile.birthDate,"dd/MM/yyyy")
+                            binding.nameTv.text = profile.name
+                            binding.emailTv.text = profile.email
+                            binding.addressTv.text = profile.address
+                            binding.birthPlaceTv.text = profile.birthPlace
+                            binding.componentTv.text = profile.component
+                            binding.birthDateTv.text = formattedDate
+                            binding.phoneTv.text = profile.phone
+                        },
+                        onError = { errorMessage ->
+                            networkHandler.showToast(errorMessage)
+                        }
+                    )
                 }
             })
     }

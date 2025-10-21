@@ -19,6 +19,7 @@ import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.model.BookResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.databinding.FragmentBookBinding
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -30,6 +31,7 @@ class BookFragment : Fragment() {
     private lateinit var apiClient:ApiClient
     private lateinit var sessionManager:SessionManager
     private lateinit var layoutManager: LinearLayoutManager
+    private lateinit var networkHandler: NetworkHandler
 
     private var categoryId = 0
     private var category = ""
@@ -65,6 +67,7 @@ class BookFragment : Fragment() {
 
         apiClient = ApiClient()
         sessionManager = SessionManager(requireContext())
+        networkHandler = NetworkHandler(requireContext())
 
         layoutManager = LinearLayoutManager(activity)
         rvBook.layoutManager = layoutManager
@@ -137,6 +140,15 @@ class BookFragment : Fragment() {
     }
 
     private fun loadBooks(isOnRefresh: Boolean) {
+        // Check network connectivity before making the request
+        if (!networkHandler.hasNetworkConnection()) {
+            binding.progressBar.visibility = View.GONE
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            isLoading = false
+            binding.swipeToRefresh.isRefreshing = false
+            return
+        }
+
         isLoading = true
         if (!isOnRefresh) binding.progressBar.visibility = View.VISIBLE
 
@@ -145,10 +157,10 @@ class BookFragment : Fragment() {
 
         call?.enqueue(object : Callback<BookResponse> {
             override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
-                binding.progressBar.visibility = View.GONE
-                if (response.isSuccessful) {
-                    val bookResponse = response.body()
-                    if (bookResponse != null) {
+                networkHandler.handleResponse(
+                    response,
+                    onSuccess = { bookResponse ->
+                        binding.progressBar.visibility = View.GONE
                         totalPages = bookResponse.pagination.totalPages
                         val books = bookResponse.dataBook
 
@@ -183,19 +195,20 @@ class BookFragment : Fragment() {
                                 adapterBook.setShowFooter(false)
                             }
                         }
-                    } else {
-                        Toast.makeText(requireContext(), "Buku kosong", Toast.LENGTH_SHORT).show()
+                    },
+                    onError = { errorMessage ->
+                        binding.progressBar.visibility = View.GONE
+                        networkHandler.showToast("Gagal memuat data: $errorMessage")
                     }
-                } else {
-                    Toast.makeText(requireContext(), "Gagal memuat data", Toast.LENGTH_SHORT).show()
-                }
+                )
                 isLoading = false
                 binding.swipeToRefresh.isRefreshing = false
             }
 
             override fun onFailure(call: Call<BookResponse>, t: Throwable) {
                 binding.progressBar.visibility = View.GONE
-                Toast.makeText(requireContext(), "Gagal mengambil data buku: ${t.message}", Toast.LENGTH_SHORT).show()
+                val errorMessage = networkHandler.handleNetworkError(t)
+                networkHandler.showToast(errorMessage)
                 isLoading = false
                 binding.swipeToRefresh.isRefreshing = false
             }
