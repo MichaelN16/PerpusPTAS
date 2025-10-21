@@ -52,6 +52,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center_horizontal"
-            android:text="Gunakan aplikasi tanpa akun"/>
+            android:text="Gunakan aplikasi tanpa akun"
+            android:layout_marginBottom="30dp"/>
     </LinearLayout>
 </RelativeLayout>
