@@ -2,17 +2,15 @@ package com.perkantas.perpusptas_new.activity
 
 import android.app.ProgressDialog
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Patterns
-import android.widget.ArrayAdapter
 import android.widget.Toast
-import com.perkantas.perpusptas_new.R
+import androidx.appcompat.app.AppCompatActivity
+import com.perkantas.perpusptas_new.auth.SessionManager
+import com.perkantas.perpusptas_new.databinding.ActivityRegisterBinding
 import com.perkantas.perpusptas_new.model.RegisterRequest
 import com.perkantas.perpusptas_new.model.RegisterResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
-import com.perkantas.perpusptas_new.auth.SessionManager
-import com.perkantas.perpusptas_new.databinding.ActivityRegisterBinding
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback

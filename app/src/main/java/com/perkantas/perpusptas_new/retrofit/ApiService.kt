@@ -1,9 +1,30 @@
 package com.perkantas.perpusptas_new.retrofit
 
 import com.perkantas.perpusptas_new.Constants
-import com.perkantas.perpusptas_new.model.*
+import com.perkantas.perpusptas_new.model.BookResponse
+import com.perkantas.perpusptas_new.model.CategoryResponse
+import com.perkantas.perpusptas_new.model.LoginRequest
+import com.perkantas.perpusptas_new.model.LoginResponse
+import com.perkantas.perpusptas_new.model.MyProfileRequest
+import com.perkantas.perpusptas_new.model.MyProfileResponse
+import com.perkantas.perpusptas_new.model.NotificationResponse
+import com.perkantas.perpusptas_new.model.PasswordChangeRequest
+import com.perkantas.perpusptas_new.model.PasswordChangeResponse
+import com.perkantas.perpusptas_new.model.PasswordResetResponse
+import com.perkantas.perpusptas_new.model.ProfileCheckResponse
+import com.perkantas.perpusptas_new.model.RegisterRequest
+import com.perkantas.perpusptas_new.model.RegisterResponse
+import com.perkantas.perpusptas_new.model.RentHistoryResponse
+import com.perkantas.perpusptas_new.model.RentRequest
+import com.perkantas.perpusptas_new.model.RentResponse
 import retrofit2.Call
-import retrofit2.http.*
+import retrofit2.http.Body
+import retrofit2.http.Field
+import retrofit2.http.FormUrlEncoded
+import retrofit2.http.GET
+import retrofit2.http.POST
+import retrofit2.http.Path
+import retrofit2.http.Query
 
 interface ApiService {
     //login

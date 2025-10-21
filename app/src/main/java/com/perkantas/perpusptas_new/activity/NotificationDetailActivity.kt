@@ -1,12 +1,9 @@
 package com.perkantas.perpusptas_new.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
-import android.util.Log
-import com.perkantas.perpusptas_new.adapter.AdapterNotification
+import androidx.appcompat.app.AppCompatActivity
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityNotificationDetailBinding
-import com.perkantas.perpusptas_new.model.NotificationReadRequest
 import com.perkantas.perpusptas_new.model.NotificationResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.util.getIntervalFromTimestamp

@@ -1,20 +1,16 @@
 package com.perkantas.perpusptas_new.activity
 
-import android.app.DatePickerDialog
+import android.os.Bundle
 import android.text.InputFilter
 import android.text.InputType
-import androidx.appcompat.app.AppCompatActivity
-import android.os.Bundle
-import android.util.Log
 import android.widget.ArrayAdapter
-import android.widget.DatePicker
-import android.widget.Toast
-import com.perkantas.perpusptas_new.auth.SessionManager
-import com.perkantas.perpusptas_new.model.MyProfileResponse
-import com.perkantas.perpusptas_new.model.MyProfileRequest
+import androidx.appcompat.app.AppCompatActivity
 import com.perkantas.perpusptas_new.R
-import com.perkantas.perpusptas_new.retrofit.ApiClient
+import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityProfileEditBinding
+import com.perkantas.perpusptas_new.model.MyProfileRequest
+import com.perkantas.perpusptas_new.model.MyProfileResponse
+import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.util.DatePickerFragment
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.util.dateFormatConverter
@@ -23,7 +19,8 @@ import retrofit2.Callback
 import retrofit2.Response
 import java.text.ParseException
 import java.text.SimpleDateFormat
-import java.util.*
+import java.util.Date
+import java.util.Locale
 
 class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelectedListener {
     private lateinit var binding: ActivityProfileEditBinding
@@ -86,12 +83,6 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
         val selectedDate = "$dayOfMonth/${month + 1}/$year"
         binding.birthEt.setText(selectedDate)
     }
-
-    /*// Implement onDateSet method
-    override fun onDateSet(view: DatePicker?, year: Int, month: Int, dayOfMonth: Int) {
-        val calendar = Calendar.getInstance()
-        calendar.set(year, month, dayOfMonth)
-    }*/
 
     private fun loadArrayComponent() {
         val komponen = resources.getStringArray(R.array.komponen)

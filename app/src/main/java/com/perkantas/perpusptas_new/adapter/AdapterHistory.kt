@@ -14,7 +14,6 @@ import com.perkantas.perpusptas_new.databinding.ItemBookHistoryBinding
 import com.perkantas.perpusptas_new.model.RentHistoryResponse
 import com.perkantas.perpusptas_new.util.dateConverter
 import com.perkantas.perpusptas_new.util.getStatus
-import java.time.LocalDate
 
 class AdapterHistory(
     var data : ArrayList<RentHistoryResponse.RentData>,

@@ -3,9 +3,9 @@ package com.perkantas.perpusptas_new.activity
 import android.content.Intent
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
-import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityLandingBinding
+import com.perkantas.perpusptas_new.retrofit.ApiClient
 
 class LandingActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLandingBinding

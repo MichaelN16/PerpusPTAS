@@ -5,8 +5,8 @@ import android.util.Log
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
 import com.google.gson.Gson
-import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.R
+import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.model.MyProfileResponse
 
 class SessionManager(context: Context) {

@@ -16,9 +16,9 @@ import com.perkantas.perpusptas_new.activity.BookDetailActivity
 import com.perkantas.perpusptas_new.activity.VerificationActivity
 import com.perkantas.perpusptas_new.adapter.AdapterBook
 import com.perkantas.perpusptas_new.auth.SessionManager
+import com.perkantas.perpusptas_new.databinding.FragmentBookBinding
 import com.perkantas.perpusptas_new.model.BookResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
-import com.perkantas.perpusptas_new.databinding.FragmentBookBinding
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
@@ -95,15 +95,8 @@ class BookFragment : Fragment() {
                 val pastVisibleItem = layoutManager.findFirstVisibleItemPosition()
                 val total = adapterBook.itemCount
 
-                if (com.perkantas.perpusptas_new.BuildConfig.DEBUG) {
-                    Log.d("ScrollDebug", "page=$page totalPages=$totalPages vis=$visibleItemCount first=$pastVisibleItem total=$total dy=$dy")
-                }
-
                 if(!isLoading && page < totalPages){
                     if (visibleItemCount + pastVisibleItem >= total){
-                        if (com.perkantas.perpusptas_new.BuildConfig.DEBUG) {
-                            Log.d("ScrollDebug", "Triggered load more → page=${page+1}")
-                        }
                         page++
                         loadBooks(false)
                     }

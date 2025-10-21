@@ -7,11 +7,11 @@ import android.util.Patterns
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import com.perkantas.perpusptas_new.auth.SessionManager
+import com.perkantas.perpusptas_new.databinding.ActivityLoginBinding
 import com.perkantas.perpusptas_new.model.LoginRequest
 import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
-import com.perkantas.perpusptas_new.auth.SessionManager
-import com.perkantas.perpusptas_new.databinding.ActivityLoginBinding
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
