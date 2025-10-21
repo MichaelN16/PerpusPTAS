@@ -22,9 +22,11 @@ class FilterBook(
             val filteredModels = ArrayList<BookResponse.DataBook>()
             for (i in filterList.indices){
                 //validate if match (search in title, author, and category)
-                if (filterList[i].bookTitle.lowercase().contains(constraint) ||
-                    filterList[i].author.lowercase().contains(constraint) ||
-                    filterList[i].category.lowercase().contains(constraint)) {
+                if (
+                    filterList[i].bookTitle.lowercase().contains(constraint)
+                    || filterList[i].author.lowercase().contains(constraint)
+                    || filterList[i].category.lowercase().contains(constraint)
+                ) {
                     //searched value is similar to value in list, add to filtered list
                     filteredModels.add(filterList[i])
                 }

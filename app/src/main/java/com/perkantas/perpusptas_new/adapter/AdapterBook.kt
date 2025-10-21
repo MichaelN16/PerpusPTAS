@@ -17,7 +17,7 @@ import java.lang.ref.WeakReference
 
 class AdapterBook(
     var data: ArrayList<BookResponse.DataBook>,
-    private var filterList: ArrayList<BookResponse.DataBook>,
+    private var filterList: ArrayList<BookResponse.DataBook> = ArrayList(data),
     private val listener: OnAdapterListener)
     : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
 
@@ -82,11 +82,8 @@ class AdapterBook(
     }
 
     override fun getFilter(): Filter {
-        if (filter == null){
-            // Use WeakReference to prevent memory leaks
-            filter = FilterBook(ArrayList(filterList), WeakReference(this))
-        }
-        return filter as FilterBook
+        // Always use the current filterList to ensure it's up to date
+        return FilterBook(ArrayList(filterList), WeakReference(this))
     }
 
     fun setShowFooter(show: Boolean) {
@@ -103,6 +100,7 @@ class AdapterBook(
     fun addBooks(items: ArrayList<BookResponse.DataBook>){
         val startPosition = data.size
         data.addAll(items)
+        filterList.addAll(items)
         notifyItemRangeInserted(startPosition, items.size)
     }
 
@@ -111,9 +109,11 @@ class AdapterBook(
         val diffCallback = BookDiffCallback(data, newItems)
         val diffResult = DiffUtil.calculateDiff(diffCallback)
         
-        // Update the data
+        // Update the data and filterList to keep them in sync
         data.clear()
         data.addAll(newItems)
+        filterList.clear()
+        filterList.addAll(newItems)
         
         // Dispatch the updates to the RecyclerView
         diffResult.dispatchUpdatesTo(this)
