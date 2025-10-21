@@ -1,6 +1,8 @@
 package com.perkantas.perpusptas_new.activity
 
 import android.app.DatePickerDialog
+import android.text.InputFilter
+import android.text.InputType
 import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.util.Log
@@ -14,6 +16,7 @@ import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.databinding.ActivityProfileEditBinding
 import com.perkantas.perpusptas_new.util.DatePickerFragment
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.util.dateFormatConverter
 import retrofit2.Call
 import retrofit2.Callback
@@ -27,6 +30,7 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
     private lateinit var arrayAdapter: ArrayAdapter<String>
+    private lateinit var networkHandler: NetworkHandler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -35,6 +39,7 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
 
         sessionManager = SessionManager(this)
         apiClient = ApiClient()
+        networkHandler = NetworkHandler(this)
 
         loadArrayComponent()
 
@@ -58,6 +63,18 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
         binding.birthPlaceEt.setText(userData.birthPlace)
         binding.birthEt.setText(dateFormatConverter(userData.birthDate,"dd/MM/yyyy"))
         binding.numberEt.setText(userData.phone)
+        
+        // Set input filter to allow only numbers in phone number field
+        binding.numberEt.inputType = InputType.TYPE_CLASS_NUMBER
+        val phoneFilter = InputFilter { source, start, end, dest, dstart, dend ->
+            for (i in start until end) {
+                if (!Character.isDigit(source[i])) {
+                    return@InputFilter ""
+                }
+            }
+            null // Accept the input
+        }
+        binding.numberEt.filters = arrayOf(phoneFilter)
     }
 
     private fun showDatePickerDialog() {
@@ -90,6 +107,12 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
     private var component = ""
 
     private fun updateProfile() {
+        // Check network connection before making the API call
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+        
         // Retrieve the entered data
         name = binding.nameEt.text.toString().trim()
         address = binding.addressEt.text.toString().trim()
@@ -109,30 +132,34 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
             // Create the MyProfileRequest object
             val updateRequest = MyProfileRequest(name, birthPlace, formattedDate, phoneNumber, address, component)
 
-            // Check if the token is not null before making the API call
+            // Make the API call
             apiClient.getApiService(this).updateUserProfile(updateRequest)
                 .enqueue(object : Callback<MyProfileResponse> {
                     override fun onFailure(call: Call<MyProfileResponse>, t: Throwable) {
-                        Toast.makeText(this@ProfileEditActivity, "Gagal memperbarui profil karena ${t.message}", Toast.LENGTH_SHORT).show()
+                        val errorMessage = networkHandler.handleNetworkError(t)
+                        networkHandler.showToast(errorMessage)
                     }
 
                     override fun onResponse(call: Call<MyProfileResponse>, response: Response<MyProfileResponse>) {
-                        val updateResponse = response.body()
-
-                        if (updateResponse?.success == true) {
-                            Toast.makeText(this@ProfileEditActivity, "Berhasil memperbarui profil!", Toast.LENGTH_LONG).show()
-                            finish()
-                        } else {
-                            Toast.makeText(this@ProfileEditActivity, "Gagal memperbarui profil ", Toast.LENGTH_SHORT).show()
-                        }
+                        networkHandler.handleResponse(
+                            response,
+                            onSuccess = { updateResponse ->
+                                if (updateResponse.success) {
+                                    networkHandler.showToast("Berhasil memperbarui profil!")
+                                    finish()
+                                } else {
+                                    networkHandler.showToast("Gagal memperbarui profil")
+                                }
+                            },
+                            onError = { errorMessage ->
+                                networkHandler.showToast(errorMessage)
+                            }
+                        )
                     }
                 })
         } catch (e: ParseException) {
             // Handle the parsing exception, e.g., show an error message
-            Toast.makeText(this@ProfileEditActivity, "Invalid date format", Toast.LENGTH_SHORT).show()
-        } catch (e: NumberFormatException) {
-            // Handle the conversion exception, e.g., show an error message
-            Toast.makeText(this@ProfileEditActivity, "Invalid phone number", Toast.LENGTH_SHORT).show()
+            networkHandler.showToast("Format tanggal tidak valid")
         }
     }
 }

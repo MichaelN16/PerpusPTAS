@@ -2,13 +2,14 @@ package com.perkantas.perpusptas_new.adapter
 
 import android.view.LayoutInflater
 import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.perkantas.perpusptas_new.databinding.ItemNotificationBinding
 import com.perkantas.perpusptas_new.model.NotificationResponse
 import com.perkantas.perpusptas_new.util.getIntervalFromTimestamp
 import java.util.*
 
-class AdapterNotification (var data : ArrayList<NotificationResponse.Data>, private val listener: OnAdapterListener)
+class AdapterNotification (private var data : MutableList<NotificationResponse.Data> = mutableListOf(), private val listener: OnAdapterListener)
     : RecyclerView.Adapter<AdapterNotification.Holder>() {
 
     class Holder (val binding: ItemNotificationBinding) : RecyclerView.ViewHolder(binding.root)
@@ -25,15 +26,57 @@ class AdapterNotification (var data : ArrayList<NotificationResponse.Data>, priv
         holder.binding.messageTv.text = notification.data.message
         holder.binding.timestampTv.text = getIntervalFromTimestamp(notification.created_at)
 
+        // Update UI based on read status
+        if (notification.read_at != null) {
+            holder.itemView.alpha = 0.7f // Mark as read by reducing opacity
+        } else {
+            holder.itemView.alpha = 1.0f // Unread notification
+        }
+
         holder.itemView.setOnClickListener {
             listener.onClick(notification)
         }
     }
 
     override fun getItemCount():Int = data.size
+    
+    fun updateData(newData: List<NotificationResponse.Data>) {
+        val diffCallback = NotificationDiffCallback(data, newData)
+        val diffResult = DiffUtil.calculateDiff(diffCallback)
+        
+        data.clear()
+        data.addAll(newData)
+        
+        diffResult.dispatchUpdatesTo(this)
+    }
 
      interface OnAdapterListener{
          fun onClick(data: NotificationResponse.Data)
+     }
+     
+     class NotificationDiffCallback(
+         private val oldList: List<NotificationResponse.Data>,
+         private val newList: List<NotificationResponse.Data>
+     ) : DiffUtil.Callback() {
+         
+         override fun getOldListSize() = oldList.size
+         
+         override fun getNewListSize() = newList.size
+         
+         override fun areItemsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+             return oldList[oldItemPosition].id == newList[newItemPosition].id
+         }
+         
+         override fun areContentsTheSame(oldItemPosition: Int, newItemPosition: Int): Boolean {
+             val oldItem = oldList[oldItemPosition]
+             val newItem = newList[newItemPosition]
+             
+             return oldItem.id == newItem.id &&
+                     oldItem.data.title == newItem.data.title &&
+                     oldItem.data.message == newItem.data.message &&
+                     oldItem.read_at == newItem.read_at &&
+                     oldItem.created_at == newItem.created_at
+         }
      }
 
 }

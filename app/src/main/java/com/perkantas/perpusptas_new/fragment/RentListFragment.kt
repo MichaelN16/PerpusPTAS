@@ -8,23 +8,20 @@ import android.util.Log
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.perkantas.perpusptas_new.activity.HistoryDetailActivity
-import com.perkantas.perpusptas_new.adapter.AdapterBook
 import com.perkantas.perpusptas_new.adapter.AdapterHistory
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentRentListBinding
 import com.perkantas.perpusptas_new.model.RentHistoryResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
-import com.perkantas.perpusptas_new.util.dateConverter
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.util.getStatus
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-import java.time.LocalDate
 
 class RentListFragment : Fragment() {
     private lateinit var binding: FragmentRentListBinding
@@ -32,6 +29,8 @@ class RentListFragment : Fragment() {
     private lateinit var apiClient: ApiClient
     private lateinit var rvRent: RecyclerView
     private lateinit var adapterHistory: AdapterHistory
+    private lateinit var networkHandler: NetworkHandler
+    private var rentList = ArrayList<RentHistoryResponse.RentData>()
 
     companion object {
         fun newInstance(key: String, type: String): RentListFragment {
@@ -64,11 +63,14 @@ class RentListFragment : Fragment() {
 
         sessionManager = SessionManager(requireContext())
         apiClient = ApiClient()
+        networkHandler = NetworkHandler(requireContext())
 
         val progressBar = binding.progressBar
         progressBar.visibility = View.VISIBLE
 
-        fetchRentList()
+        if(sessionManager.isLoggedIn()){
+            fetchRentList()
+        }
 
         binding.searchEt.addTextChangedListener(object : TextWatcher{
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
@@ -95,38 +97,53 @@ class RentListFragment : Fragment() {
     }
 
     override fun onResume() {
-        fetchRentList()
         super.onResume()
+        if(rentList.isEmpty()) fetchRentList()
     }
 
-    private var rentList = ArrayList<RentHistoryResponse.RentData>()
 
     private fun fetchRentList() {
+        if (!networkHandler.hasNetworkConnection()){
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
         rentList.clear()
         apiClient.getApiService(requireContext()).getRentList(key).enqueue(object : Callback<RentHistoryResponse>{
             override fun onResponse(call: Call<RentHistoryResponse>, response: Response<RentHistoryResponse>) {
-                binding.progressBar.visibility = View.GONE
-                val rentHistory = response.body()!!.data
+                networkHandler.handleResponse(
+                    response,
+                    onSuccess = { result ->
+                        if(result.success == true){
+                            binding.progressBar.visibility = View.GONE
+                            val rentHistory = response.body()!!.data
 
-                if (response.isSuccessful){
-                    //rentList.addAll(rentHistory)
-                    rentList = ArrayList(rentHistory)
-                    showRentList()
-                }
-                else{
+                            if (response.isSuccessful){
+                                //rentList.addAll(rentHistory)
+                                rentList = ArrayList(rentHistory)
+                                showRentList()
+                            }
+                            else{
+                                networkHandler.showToast("Tidak ada daftar riwayat peminjaman. Silahkan pinjam buku.")
+                            }
+                        }
+                    },
+                    onError = { errorMessage ->
+                        networkHandler.showToast("Gagal mengambil data riwayat peminjaman: $errorMessage ")
+                    }
 
-                }
+                )
             }
 
             override fun onFailure(call: Call<RentHistoryResponse>, t: Throwable) {
                 binding.progressBar.visibility = View.GONE
-                Toast.makeText(requireContext(), "Gagal mengambil data karena ${t.message}", Toast.LENGTH_SHORT).show()
+                val errorMessage = networkHandler.handleNetworkError(t)
+                networkHandler.showToast(errorMessage)
             }
         })
     }
 
     private fun showRentList() {
-
         val layoutManager = LinearLayoutManager(activity)
         layoutManager.orientation = LinearLayoutManager.VERTICAL
         rvRent.layoutManager = layoutManager

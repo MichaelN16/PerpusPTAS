@@ -3,7 +3,6 @@ package com.perkantas.perpusptas_new.activity
 import android.app.ProgressDialog
 import android.content.Intent
 import android.os.Bundle
-import android.util.Log
 import android.util.Patterns
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
@@ -13,6 +12,7 @@ import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityLoginBinding
+import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -24,6 +24,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
+    private lateinit var networkHandler: NetworkHandler
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +33,7 @@ class LoginActivity : AppCompatActivity() {
 
         apiClient = ApiClient()
         sessionManager = SessionManager(this)
+        networkHandler = NetworkHandler(this)
 
         //init progress dialog, will show while login User
         progressDialog = ProgressDialog(this)
@@ -95,38 +97,45 @@ class LoginActivity : AppCompatActivity() {
     }
 
     private fun loginUser() {
+        // Check network connectivity before making the request
+        if (!networkHandler.hasNetworkConnection()) {
+            progressDialog.dismiss()
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
         progressDialog.setMessage("Mencoba Login...")
         progressDialog.show()
-
-        /*startActivity(Intent(this@LoginActivity, MainActivity::class.java))
-        progressDialog.dismiss()*/
 
         apiClient.getApiService(this).login(LoginRequest(email = email, password = password))
             .enqueue(object : Callback<LoginResponse> {
                 override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
                     progressDialog.dismiss()
-                    Toast.makeText(this@LoginActivity,"Gagal masuk akun karena ${t.message} ", Toast.LENGTH_SHORT).show()
+                    val errorMessage = networkHandler.handleNetworkError(t)
+                    networkHandler.showToast(errorMessage)
                 }
 
                 override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
-                    if (response.isSuccessful) {
-                        val loginResponse = response.body()
-                        if (loginResponse?.statusCode == true && loginResponse.dataLog?.authToken != null) {
-                            // Login success
-                            sessionManager.saveDataLog(loginResponse.dataLog)
+                    networkHandler.handleResponse(
+                        response,
+                        onSuccess = { loginResponse ->
+                            if (loginResponse.dataLog?.authToken != null) {
+                                // Login success
+                                sessionManager.saveDataLog(loginResponse.dataLog)
+                                progressDialog.dismiss()
+                                networkHandler.showToast("Berhasil Masuk akun, selamat datang " + loginResponse.dataLog.name)
+                                startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                                finish()
+                            } else {
+                                progressDialog.dismiss()
+                                networkHandler.showToast("Gagal masuk akun")
+                            }
+                        },
+                        onError = { errorMessage ->
                             progressDialog.dismiss()
-                            Toast.makeText(this@LoginActivity, "Berhasil Masuk akun, selamat datang " + loginResponse.dataLog.name, Toast.LENGTH_LONG).show()
-                            startActivity(Intent(this@LoginActivity, MainActivity::class.java))
-                            finish()
-                        } else {
-                            progressDialog.dismiss()
-                            Toast.makeText(this@LoginActivity, "Gagal masuk akun", Toast.LENGTH_LONG).show()
+                            networkHandler.showToast(errorMessage)
                         }
-                    } else {
-                        //response failure untuk salah password/koneksi error/dll
-                        progressDialog.dismiss()
-                        Toast.makeText(this@LoginActivity, "Gagal masuk akun. Code: ${response.code()}", Toast.LENGTH_LONG).show()
-                    }
+                    )
                 }
             })
     }
