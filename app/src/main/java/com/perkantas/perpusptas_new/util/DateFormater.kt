@@ -14,7 +14,7 @@ fun dateFormatConverter(date: Date?, format: String): String {
             SimpleDateFormat(format, Locale.getDefault()).format(it)
         } catch (e: Exception) {
             e.printStackTrace()
-            null
+            ""
         }
     } ?: ""
 }
