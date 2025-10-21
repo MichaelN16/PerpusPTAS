@@ -17,7 +17,7 @@ import java.lang.ref.WeakReference
 
 class AdapterBook(
     var data: ArrayList<BookResponse.DataBook>,
-    private var filterList: ArrayList<BookResponse.DataBook> = arrayListOf(),
+    private var filterList: ArrayList<BookResponse.DataBook> = ArrayList(data),
     private val listener: OnAdapterListener)
     : RecyclerView.Adapter<RecyclerView.ViewHolder>(), Filterable {
 
