@@ -2,8 +2,8 @@ package com.perkantas.perpusptas_new.retrofit
 
 import android.content.Context
 import com.google.gson.GsonBuilder
-import com.perkantas.perpusptas_new.auth.AuthInterceptor
 import com.perkantas.perpusptas_new.Constants
+import com.perkantas.perpusptas_new.auth.AuthInterceptor
 import okhttp3.OkHttpClient
 import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Retrofit

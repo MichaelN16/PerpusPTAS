@@ -1,8 +1,8 @@
 package com.perkantas.perpusptas_new.activity
 
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
 import android.view.View
+import androidx.appcompat.app.AppCompatActivity
 import com.bumptech.glide.Glide
 import com.perkantas.perpusptas_new.Constants
 import com.perkantas.perpusptas_new.R

@@ -7,7 +7,6 @@ import androidx.recyclerview.widget.RecyclerView
 import com.perkantas.perpusptas_new.databinding.ItemNotificationBinding
 import com.perkantas.perpusptas_new.model.NotificationResponse
 import com.perkantas.perpusptas_new.util.getIntervalFromTimestamp
-import java.util.*
 
 class AdapterNotification (private var data : MutableList<NotificationResponse.Data> = mutableListOf(), private val listener: OnAdapterListener)
     : RecyclerView.Adapter<AdapterNotification.Holder>() {

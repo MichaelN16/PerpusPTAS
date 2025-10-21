@@ -8,11 +8,11 @@ import android.widget.Filterable
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
-import com.perkantas.perpusptas_new.activity.FilterBook
 import com.perkantas.perpusptas_new.Constants
-import com.perkantas.perpusptas_new.model.BookResponse
 import com.perkantas.perpusptas_new.R
+import com.perkantas.perpusptas_new.activity.FilterBook
 import com.perkantas.perpusptas_new.databinding.RowBookListBinding
+import com.perkantas.perpusptas_new.model.BookResponse
 import java.lang.ref.WeakReference
 
 class AdapterBook(

@@ -1,8 +1,8 @@
 package com.perkantas.perpusptas_new.activity
 
 import android.content.Intent
-import androidx.appcompat.app.AppCompatActivity
 import android.os.Bundle
+import androidx.appcompat.app.AppCompatActivity
 import com.perkantas.perpusptas_new.databinding.ActivityVerificationBinding
 
 class VerificationActivity : AppCompatActivity() {
