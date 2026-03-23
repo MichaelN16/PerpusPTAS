@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="140dp"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    app:cardBackgroundColor="@color/white"
+    android:layout_margin="5dp"
+    app:cardCornerRadius="5dp"
+    app:cardElevation="5dp"
+    app:contentPadding="5dp">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+        
+        <!-- Book Cover Placeholder -->
+        <View
+            android:id="@+id/bookRl"
+            android:layout_width="100dp"
+            android:layout_height="140dp"
+            android:background="#E0E0E0"
+            android:layout_marginEnd="5dp"/>
+
+        <!-- Title Placeholder -->
+        <View
+            android:id="@+id/titleTv"
+            android:layout_width="match_parent"
+            android:layout_height="24dp"
+            android:layout_toEndOf="@id/bookRl"
+            android:background="#E0E0E0"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- Description Placeholder 1 -->
+        <View
+            android:id="@+id/desc1"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_toEndOf="@id/bookRl"
+            android:layout_below="@id/titleTv"
+            android:background="#E0E0E0"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="8dp"/>
+
+        <!-- Description Placeholder 2 -->
+        <View
+            android:id="@+id/desc2"
+            android:layout_width="match_parent"
+            android:layout_height="16dp"
+            android:layout_toEndOf="@id/bookRl"
+            android:layout_below="@id/desc1"
+            android:background="#E0E0E0"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="50dp"/>
+
+        <!-- Footer Placeholders -->
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_toEndOf="@id/bookRl"
+            android:layout_alignParentBottom="true"
+            android:layout_marginBottom="4dp">
+            
+            <View
+                android:layout_width="60dp"
+                android:layout_height="14dp"
+                android:background="#E0E0E0"
+                android:layout_alignParentStart="true" />
+                
+            <View
+                android:layout_width="40dp"
+                android:layout_height="14dp"
+                android:background="#E0E0E0"
+                android:layout_centerHorizontal="true" />
+                
+            <View
+                android:layout_width="80dp"
+                android:layout_height="14dp"
+                android:background="#E0E0E0"
+                android:layout_alignParentEnd="true"
+                android:layout_marginEnd="8dp" />
+        </RelativeLayout>
+
+    </RelativeLayout>
+</androidx.cardview.widget.CardView>

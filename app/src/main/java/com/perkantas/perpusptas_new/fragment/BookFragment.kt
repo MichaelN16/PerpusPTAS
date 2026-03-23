@@ -119,7 +119,6 @@ class BookFragment : Fragment() {
         })
 
         setSwipeRefresh()
-        loadBooks(false)
 
         return binding.root
     }
@@ -139,7 +138,8 @@ class BookFragment : Fragment() {
     private fun loadBooks(isOnRefresh: Boolean) {
         // Check network connectivity before making the request
         if (!networkHandler.hasNetworkConnection()) {
-            binding.progressBar.visibility = View.GONE
+            binding.shimmerFrameLayout.visibility = View.GONE
+            binding.shimmerFrameLayout.stopShimmer()
             networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
             isLoading = false
             binding.swipeToRefresh.isRefreshing = false
@@ -147,7 +147,11 @@ class BookFragment : Fragment() {
         }
 
         isLoading = true
-        if (!isOnRefresh) binding.progressBar.visibility = View.VISIBLE
+        if (!isOnRefresh) {
+            binding.booksRv.visibility = View.GONE
+            binding.shimmerFrameLayout.visibility = View.VISIBLE
+            binding.shimmerFrameLayout.startShimmer()
+        }
 
         val apiService = apiClient.getApiService(requireContext())
         val call: Call<BookResponse> = apiService.getBookIndex(page, totalPages, categoryId)
@@ -157,7 +161,8 @@ class BookFragment : Fragment() {
                 networkHandler.handleResponse(
                     response,
                     onSuccess = { bookResponse ->
-                        binding.progressBar.visibility = View.GONE
+                        binding.shimmerFrameLayout.visibility = View.GONE
+                        binding.shimmerFrameLayout.stopShimmer()
                         totalPages = bookResponse.pagination.totalPages
                         val books = bookResponse.dataBook
 
@@ -194,7 +199,8 @@ class BookFragment : Fragment() {
                         }
                     },
                     onError = { errorMessage ->
-                        binding.progressBar.visibility = View.GONE
+                        binding.shimmerFrameLayout.visibility = View.GONE
+                        binding.shimmerFrameLayout.stopShimmer()
                         networkHandler.showToast("Gagal memuat data: $errorMessage")
                     }
                 )
@@ -203,7 +209,8 @@ class BookFragment : Fragment() {
             }
 
             override fun onFailure(call: Call<BookResponse>, t: Throwable) {
-                binding.progressBar.visibility = View.GONE
+                binding.shimmerFrameLayout.visibility = View.GONE
+                binding.shimmerFrameLayout.stopShimmer()
                 val errorMessage = networkHandler.handleNetworkError(t)
                 networkHandler.showToast(errorMessage)
                 isLoading = false

@@ -77,4 +77,7 @@ dependencies {
     
     // Coroutines for background processing
     implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
+
+    // Shimmer effect for lazy loading
+    implementation 'com.facebook.shimmer:shimmer:0.5.0'
 }
