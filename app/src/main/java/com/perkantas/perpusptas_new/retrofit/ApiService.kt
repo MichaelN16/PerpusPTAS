@@ -43,6 +43,12 @@ interface ApiService {
         @Query("category") category: Int? = null
     ): Call<BookResponse>
 
+    @GET(Constants.SEARCH_URL)
+    fun searchBooks(
+        @Query("title") title: String,
+        @Query("page") page: Int? = 1
+    ): Call<BookResponse>
+
     // get user profile
     @GET(Constants.PROFILE_URL)
     fun getUserProfile(): Call<MyProfileResponse>

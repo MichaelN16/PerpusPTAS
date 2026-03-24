@@ -8,6 +8,38 @@
     android:background="@drawable/back01"
     tools:context=".fragment.LibraryFragment">
 
+    <!-- Search Bar Container -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_margin="10dp"
+        android:gravity="center_vertical">
+
+        <EditText
+            android:id="@+id/searchEt"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:background="@color/white"
+            android:drawableStart="@drawable/ic_search_gray"
+            android:drawablePadding="8dp"
+            android:hint="Cari buku..."
+            android:padding="10dp"
+            android:maxLines="1"
+            android:inputType="text"
+            android:textColor="@color/black"
+            android:textColorHint="@color/gray01" />
+
+        <Button
+            android:id="@+id/searchBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:textColor="@color/white"
+            android:text="Cari" />
+    </LinearLayout>
+
     <!--Show book categories-->
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/tabLayout"

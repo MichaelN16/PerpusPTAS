@@ -10,12 +10,14 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.activityViewModels
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.perkantas.perpusptas_new.activity.BookDetailActivity
 import com.perkantas.perpusptas_new.activity.VerificationActivity
 import com.perkantas.perpusptas_new.adapter.AdapterBook
 import com.perkantas.perpusptas_new.auth.SessionManager
+import com.perkantas.perpusptas_new.shared.SharedSearchViewModel
 import com.perkantas.perpusptas_new.databinding.FragmentBookBinding
 import com.perkantas.perpusptas_new.model.BookResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
@@ -32,6 +34,7 @@ class BookFragment : Fragment() {
     private lateinit var sessionManager:SessionManager
     private lateinit var layoutManager: LinearLayoutManager
     private lateinit var networkHandler: NetworkHandler
+    private val sharedViewModel: SharedSearchViewModel by activityViewModels()
 
     private var categoryId = 0
     private var category = ""
@@ -105,18 +108,17 @@ class BookFragment : Fragment() {
             }
         })
 
-        // Search functionality
-        binding.searchEt.addTextChangedListener(object : TextWatcher {
-            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                try {
-                    adapterBook.filter.filter(s)
-                } catch (e: Exception) {
-                    Log.d("Response", "Search exception : ${e.message}")
+        // Search functionality updated via SharedViewModel
+        sharedViewModel.searchQuery.observe(viewLifecycleOwner) { query ->
+            try {
+                if (::adapterBook.isInitialized) {
+                    page = 1
+                    loadBooks(true)
                 }
+            } catch (e: Exception) {
+                Log.d("Response", "Search exception : ${e.message}")
             }
-            override fun afterTextChanged(s: Editable?) {}
-        })
+        }
 
         setSwipeRefresh()
 
@@ -153,8 +155,13 @@ class BookFragment : Fragment() {
             binding.shimmerFrameLayout.startShimmer()
         }
 
+        val searchQuery = sharedViewModel.searchQuery.value?.takeIf { it.isNotEmpty() }
         val apiService = apiClient.getApiService(requireContext())
-        val call: Call<BookResponse> = apiService.getBookIndex(page, totalPages, categoryId)
+        val call: Call<BookResponse> = if (searchQuery != null) {
+            apiService.searchBooks(searchQuery, page)
+        } else {
+            apiService.getBookIndex(page, totalPages, categoryId)
+        }
 
         call?.enqueue(object : Callback<BookResponse> {
             override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
@@ -174,11 +181,9 @@ class BookFragment : Fragment() {
                         }
 
                         if (page == 1 && filteredBooks.isEmpty()) {
-                            binding.searchEt.visibility = View.GONE
                             binding.booksRv.visibility = View.GONE
                             binding.noItemTv.visibility = View.VISIBLE
                         } else {
-                            binding.searchEt.visibility = View.VISIBLE
                             binding.booksRv.visibility = View.VISIBLE
                             binding.noItemTv.visibility = View.GONE
 

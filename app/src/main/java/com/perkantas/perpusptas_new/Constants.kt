@@ -8,6 +8,7 @@ object Constants {
     const val PROFILE_URL = "/api/myProfile"
     const val CATEGORY_URL = "/api/categories"
     const val INDEX_URL = "/api/index"
+    const val SEARCH_URL = "/api/search"
     const val PROFILE_CHECK = "/api/checkProfile"
     const val RENT_URL = "/api/rent"
     const val NOTIFICATION_URL = "/api/notifications"

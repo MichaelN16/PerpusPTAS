@@ -5,6 +5,13 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import android.content.Context
+import android.text.Editable
+import android.text.TextWatcher
+import android.view.KeyEvent
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import androidx.fragment.app.activityViewModels
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
@@ -13,6 +20,7 @@ import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentLibraryBinding
 import com.perkantas.perpusptas_new.model.CategoryResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
+import com.perkantas.perpusptas_new.shared.SharedSearchViewModel
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
@@ -25,6 +33,7 @@ class LibraryFragment : Fragment() {
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
+    private val sharedViewModel: SharedSearchViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -39,6 +48,20 @@ class LibraryFragment : Fragment() {
 
         viewPager = binding.viewPager
         tabLayout = binding.tabLayout
+
+        binding.searchBtn.setOnClickListener {
+            val query = binding.searchEt.text.toString().trim()
+            sharedViewModel.setSearchQuery(query)
+            
+            // Jika user menekan tombol cari, otomatis pindah ke tab "Semua" (index 0) agar pencarian global
+            if (query.isNotEmpty() && viewPager.currentItem != 0) {
+                viewPager.currentItem = 0
+            }
+
+            // Hide keyboard
+            val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+            imm.hideSoftInputFromWindow(binding.searchEt.windowToken, 0)
+        }
 
         loadCategories()
 
