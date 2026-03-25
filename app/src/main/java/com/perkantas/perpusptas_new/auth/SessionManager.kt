@@ -14,13 +14,38 @@ class SessionManager(context: Context) {
         .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
         .build()
 
-    private val prefs = EncryptedSharedPreferences.create(
-        context,
-        context.getString(R.string.app_name),
-        masterKey,
-        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-    )
+    private val prefs = try {
+        EncryptedSharedPreferences.create(
+            context,
+            context.getString(R.string.app_name),
+            masterKey,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        )
+    } catch (e: Exception) {
+        // Handling corrupted keys / Keystore Exception on reinstall
+        e.printStackTrace()
+        // Delete the corrupted shared preferences file manually
+        val fileName = context.getString(R.string.app_name)
+        context.getSharedPreferences(fileName, Context.MODE_PRIVATE).edit().clear().apply()
+        try {
+            val prefFile = java.io.File(context.applicationInfo.dataDir + "/shared_prefs/" + fileName + ".xml")
+            if (prefFile.exists()) {
+                prefFile.delete()
+            }
+        } catch (ex: Exception) {
+            ex.printStackTrace()
+        }
+        
+        // Recreate it after deletion
+        EncryptedSharedPreferences.create(
+            context,
+            fileName,
+            masterKey,
+            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+        )
+    }
 
     companion object{
         const val USER_TOKEN = "user_token"
