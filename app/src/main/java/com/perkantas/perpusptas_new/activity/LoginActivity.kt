@@ -16,6 +16,7 @@ import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import com.google.firebase.messaging.FirebaseMessaging
 import com.perkantas.perpusptas_new.R
 
 class LoginActivity : AppCompatActivity() {
@@ -113,15 +114,26 @@ class LoginActivity : AppCompatActivity() {
         progressDialog.setMessage("Mencoba Login...")
         progressDialog.show()
 
-        apiClient.getApiService(this).login(LoginRequest(email = email, password = password))
-            .enqueue(object : Callback<LoginResponse> {
-                override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                    progressDialog.dismiss()
-                    val errorMessage = networkHandler.handleNetworkError(t)
-                    networkHandler.showToast(errorMessage)
-                }
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            val fcmToken = if (task.isSuccessful) {
+                task.result
+            } else {
+                sessionManager.fetchFcmToken()
+            }
+            
+            if (fcmToken != null) {
+                sessionManager.saveFcmToken(fcmToken)
+            }
 
-                override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+            apiClient.getApiService(this@LoginActivity).login(LoginRequest(email = email, password = password, fcm_token = fcmToken))
+                .enqueue(object : Callback<LoginResponse> {
+                    override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
+                        progressDialog.dismiss()
+                        val errorMessage = networkHandler.handleNetworkError(t)
+                        networkHandler.showToast(errorMessage)
+                    }
+
+                    override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                     networkHandler.handleResponse(
                         response,
                         onSuccess = { loginResponse ->
@@ -144,5 +156,6 @@ class LoginActivity : AppCompatActivity() {
                     )
                 }
             })
+        }
     }
 }

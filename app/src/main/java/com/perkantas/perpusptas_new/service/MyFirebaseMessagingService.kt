@@ -45,8 +45,10 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
     }
 
     private fun sendRegistrationToServer(token: String?) {
-        // TODO: Implement this method to send token to your app server.
-        // e.g., sessionManager.saveFcmToken(token) or ApiClient.updateFcmToken(token)
+        if (token != null) {
+            val sessionManager = com.perkantas.perpusptas_new.auth.SessionManager(this)
+            sessionManager.saveFcmToken(token)
+        }
     }
 
     private fun sendNotification(title: String, messageBody: String) {

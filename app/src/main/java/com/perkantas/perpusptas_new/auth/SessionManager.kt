@@ -51,6 +51,7 @@ class SessionManager(context: Context) {
         const val USER_TOKEN = "user_token"
         const val USER_NAME = "user_name"
         const val USER_DATA = "user"
+        const val FCM_TOKEN = "fcm_token"
     }
 
     fun saveDataLog(data: LoginResponse.DataLog){
@@ -77,6 +78,16 @@ class SessionManager(context: Context) {
     //func to fetch auth token
     fun fetchAuthToken(): String?{
         return prefs.getString(USER_TOKEN, null)
+    }
+
+    fun saveFcmToken(token: String){
+        val editor = prefs.edit()
+        editor.putString(FCM_TOKEN, token)
+        editor.apply()
+    }
+
+    fun fetchFcmToken(): String?{
+        return prefs.getString(FCM_TOKEN, null)
     }
 
     fun fetchDataLog(): LoginResponse.DataLog{
@@ -117,6 +128,7 @@ class SessionManager(context: Context) {
         editor.remove(USER_TOKEN)
         editor.remove(USER_NAME)
         editor.remove(USER_DATA)
+        editor.remove(FCM_TOKEN)
         editor.apply()
     }
 

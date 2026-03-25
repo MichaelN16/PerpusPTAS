@@ -7,5 +7,8 @@ data class LoginRequest(
     var email: String,
 
     @SerializedName("password")
-    var password: String
+    var password: String,
+
+    @SerializedName("fcm_token")
+    var fcm_token: String? = null
 )
