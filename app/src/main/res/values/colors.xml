@@ -10,4 +10,20 @@
     <color name="gray01">#C5C5C5</color>
     <color name="gray02">#777777</color>
     <color name="gray03">#EDEDED</color>
+
+    <!-- Modern Auth Palette -->
+    <color name="auth_gradient_start">#1A237E</color>
+    <color name="auth_gradient_center">#283593</color>
+    <color name="auth_gradient_end">#1565C0</color>
+    <color name="auth_card_bg">#33FFFFFF</color>
+    <color name="auth_input_bg">#1AFFFFFF</color>
+    <color name="auth_input_stroke">#40FFFFFF</color>
+    <color name="auth_input_stroke_focused">#80FFFFFF</color>
+    <color name="auth_text_primary">#FFFFFFFF</color>
+    <color name="auth_text_secondary">#B3FFFFFF</color>
+    <color name="auth_text_hint">#66FFFFFF</color>
+    <color name="auth_button_start">#FF6D00</color>
+    <color name="auth_button_end">#FF9100</color>
+    <color name="auth_accent">#FFAB40</color>
+    <color name="auth_divider">#1AFFFFFF</color>
 </resources>

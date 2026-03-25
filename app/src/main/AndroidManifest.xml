@@ -41,19 +41,23 @@
             android:exported="false" />
         <activity
             android:name=".activity.RegisterActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.PerpusPTAS.Auth" />
         <activity
             android:name=".activity.ProfileEditActivity"
             android:exported="false" />
         <activity
             android:name=".activity.LoginActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.PerpusPTAS.Auth" />
         <activity
             android:name=".activity.LandingActivity"
-            android:exported="false" />
+            android:exported="false"
+            android:theme="@style/Theme.PerpusPTAS.Auth" />
         <activity
             android:name=".activity.SplashActivity"
-            android:exported="true">
+            android:exported="true"
+            android:theme="@style/Theme.PerpusPTAS.Auth">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 

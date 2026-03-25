@@ -13,4 +13,14 @@
         <item name="android:statusBarColor" tools:targetApi="l">?attr/colorPrimaryVariant</item>
         <!-- Customize your theme here. -->
     </style>
-</resources>
+
+    <!-- Auth screens theme (Splash, Login, Register) -->
+    <style name="Theme.PerpusPTAS.Auth" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/auth_gradient_start</item>
+        <item name="colorPrimaryVariant">@color/auth_gradient_start</item>
+        <item name="colorOnPrimary">@color/white</item>
+        <item name="colorSecondary">@color/auth_accent</item>
+        <item name="android:statusBarColor" tools:targetApi="l">@android:color/transparent</item>
+        <item name="android:windowTranslucentStatus">true</item>
+    </style>
+</resources>
