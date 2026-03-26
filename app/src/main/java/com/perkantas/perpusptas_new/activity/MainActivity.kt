@@ -7,6 +7,9 @@ import android.os.Build
 import android.os.Bundle
 import android.view.Menu
 import android.view.MenuItem
+import android.view.ViewGroup
+import android.view.animation.OvershootInterpolator
+import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
@@ -14,6 +17,7 @@ import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.FragmentManager
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.R as MaterialR
 import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityMainBinding
@@ -93,23 +97,28 @@ class MainActivity : AppCompatActivity() {
         menu = bottomNavigationView.menu
         menuItem = menu.getItem(0)
         menuItem.isChecked = true
+        animateSelectedIcon(0)
 
-        bottomNavigationView.setOnNavigationItemSelectedListener { item ->
+        bottomNavigationView.setOnItemSelectedListener { item ->
             when(item.itemId){
                 R.id.navigation_library->{
                     callFragment(0, fragmentLibrary)
+                    true
                 }
                 R.id.navigation_history->{
                     callFragment(1, fragmentHistory)
+                    true
                 }
                 R.id.navigation_notifications->{
                     callFragment(2, fragmentNotification)
+                    true
                 }
                 R.id.navigation_account->{
                     callFragment(3, fragmentAccount)
+                    true
                 }
+                else -> false
             }
-            false
         }
     }
 
@@ -118,7 +127,12 @@ class MainActivity : AppCompatActivity() {
             // Allow access to the fragment if the user is logged in or if it's the LibraryFragment (index 0)
             menuItem = menu.getItem(index)
             menuItem.isChecked = true
-            fm.beginTransaction().hide(active).show(fragment).commit()
+            animateSelectedIcon(index)
+            fm.beginTransaction()
+                .setCustomAnimations(android.R.anim.fade_in, android.R.anim.fade_out)
+                .hide(active)
+                .show(fragment)
+                .commit()
             active = fragment
         } else {
             // Handle the case where the user is not logged in and attempting to access other fragments
@@ -131,5 +145,28 @@ class MainActivity : AppCompatActivity() {
 
     private fun showToast(message: String) {
         Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    private fun animateSelectedIcon(index: Int) {
+        val menuView = bottomNavigationView.getChildAt(0) as? ViewGroup ?: return
+        val itemView = menuView.getChildAt(index) as? ViewGroup ?: return
+        val iconView = itemView.findViewById<ImageView>(MaterialR.id.navigation_bar_item_icon_view) ?: return
+
+        iconView.animate().cancel()
+        iconView.scaleX = 0.92f
+        iconView.scaleY = 0.92f
+        iconView.animate()
+            .scaleX(1.12f)
+            .scaleY(1.12f)
+            .setDuration(120)
+            .setInterpolator(OvershootInterpolator(1.1f))
+            .withEndAction {
+                iconView.animate()
+                    .scaleX(1f)
+                    .scaleY(1f)
+                    .setDuration(120)
+                    .start()
+            }
+            .start()
     }
 }

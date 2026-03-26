@@ -49,4 +49,13 @@
     <color name="home_tab_unselected_text">#275A9D</color>
     <color name="home_tab_selected_stroke">#F08A2A</color>
     <color name="home_tab_unselected_stroke">#C7D7EE</color>
+
+    <!-- Bottom navigation (blue theme + orange accent) -->
+    <color name="bottom_nav_surface_top">#F5FAFF</color>
+    <color name="bottom_nav_surface_bottom">#EEF4FF</color>
+    <color name="bottom_nav_stroke">#CDDCF5</color>
+    <color name="bottom_nav_item_active">#E57A16</color>
+    <color name="bottom_nav_item_inactive">#3466AB</color>
+    <color name="bottom_nav_indicator">#FFF0DF</color>
+    <color name="bottom_nav_ripple">#2EE57A16</color>
 </resources>
