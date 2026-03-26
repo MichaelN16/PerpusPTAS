@@ -11,8 +11,10 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.activity.BookDetailActivity
 import com.perkantas.perpusptas_new.activity.VerificationActivity
 import com.perkantas.perpusptas_new.adapter.AdapterBook
@@ -109,11 +111,12 @@ class BookFragment : Fragment() {
         })
 
         // Search functionality updated via SharedViewModel
-        sharedViewModel.searchQuery.observe(viewLifecycleOwner) { query ->
+        sharedViewModel.searchQuery.observe(viewLifecycleOwner) {
             try {
                 if (::adapterBook.isInitialized) {
                     page = 1
-                    loadBooks(true)
+                    adapterBook.updateBooks(arrayListOf()) // clear current list so no jump on search
+                    loadBooks(false) // Give it false so it shows Shimmer
                 }
             } catch (e: Exception) {
                 Log.d("Response", "Search exception : ${e.message}")
@@ -126,6 +129,12 @@ class BookFragment : Fragment() {
     }
 
     private fun setSwipeRefresh() {
+        binding.swipeToRefresh.setColorSchemeColors(
+            ContextCompat.getColor(requireContext(), R.color.home_swipe_fg)
+        )
+        binding.swipeToRefresh.setProgressBackgroundColorSchemeColor(
+            ContextCompat.getColor(requireContext(), R.color.home_swipe_bg)
+        )
         binding.swipeToRefresh.setOnRefreshListener {
             page = 1
             loadBooks(true)
@@ -138,6 +147,8 @@ class BookFragment : Fragment() {
     }
 
     private fun loadBooks(isOnRefresh: Boolean) {
+        if (isLoading) return
+        
         // Check network connectivity before making the request
         if (!networkHandler.hasNetworkConnection()) {
             binding.shimmerFrameLayout.visibility = View.GONE
@@ -163,7 +174,7 @@ class BookFragment : Fragment() {
             apiService.getBookIndex(page, totalPages, categoryId)
         }
 
-        call?.enqueue(object : Callback<BookResponse> {
+        call.enqueue(object : Callback<BookResponse> {
             override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
                 networkHandler.handleResponse(
                     response,

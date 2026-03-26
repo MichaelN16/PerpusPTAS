@@ -26,4 +26,27 @@
     <color name="auth_button_end">#FF9100</color>
     <color name="auth_accent">#FFAB40</color>
     <color name="auth_divider">#1AFFFFFF</color>
+
+    <!-- Home / Book list palette (aligned with auth blue-orange direction) -->
+    <color name="home_background">#F3F7FF</color>
+    <color name="home_card_bg">#FFFFFFFF</color>
+    <color name="home_card_stroke">#DCE6F4</color>
+    <color name="home_text_primary">#112744</color>
+    <color name="home_text_secondary">#5C6F88</color>
+    <color name="home_text_muted">#7D8EA5</color>
+    <color name="home_swipe_bg">#E6EEFF</color>
+    <color name="home_swipe_fg">#1E56AB</color>
+    <color name="home_stock_bg">#E7F1FF</color>
+    <color name="home_stock_text">#1F5EB8</color>
+    <color name="home_category_bg">#FFF1E0</color>
+    <color name="home_category_text">#D66A00</color>
+    <color name="home_shimmer_block">#DCE6F5</color>
+    <color name="home_surface_blue">#F7FAFF</color>
+    <color name="home_surface_border">#D8E5FA</color>
+    <color name="home_tab_selected_bg">#FF8A1F</color>
+    <color name="home_tab_selected_text">#FFFFFFFF</color>
+    <color name="home_tab_unselected_bg">#EAF1FF</color>
+    <color name="home_tab_unselected_text">#275A9D</color>
+    <color name="home_tab_selected_stroke">#F08A2A</color>
+    <color name="home_tab_unselected_stroke">#C7D7EE</color>
 </resources>

@@ -1,102 +1,136 @@
 <?xml version="1.0" encoding="utf-8"?>
 <androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="140dp"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="8dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="8dp"
+    android:layout_marginBottom="8dp"
     app:cardBackgroundColor="@color/white"
-    android:layout_margin="5dp"
-    app:cardCornerRadius="5dp"
-    app:cardElevation="5dp"
-    app:contentPadding="5dp">
+    app:cardCornerRadius="16dp"
+    app:cardElevation="6dp"
+    app:cardUseCompatPadding="true">
 
-    <RelativeLayout
+    <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
-        <!--To show pdf and progress for pdf load-->
-        <RelativeLayout
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <FrameLayout
             android:id="@+id/bookRl"
-            android:layout_width="100dp"
-            android:layout_height="140dp"
-            android:background="@color/gray02"
-            android:layout_marginEnd="5dp">
-            <!--Book View-->
+            android:layout_width="96dp"
+            android:layout_height="136dp"
+            android:background="@drawable/bg_book_cover_placeholder"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
+
             <ImageView
                 android:id="@+id/coverBook"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"/>
+                android:layout_height="match_parent"
+                android:scaleType="centerCrop"/>
+
             <ProgressBar
                 android:id="@+id/progressBar"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
                 android:visibility="visible"/>
-        </RelativeLayout>
+        </FrameLayout>
 
-        <!--TextView: Book Title-->
         <TextView
             android:id="@+id/titleTv"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.MaterialComponents.Headline6"
             android:text="Judul Buku"
-            android:layout_toEndOf="@id/bookRl"
-            android:maxLines="1"/>
+            android:textColor="@color/home_text_primary"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            android:maxLines="2"
+            android:ellipsize="end"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/bookRl"
+            app:layout_constraintTop_toTopOf="@id/bookRl"
+            android:layout_marginStart="12dp"/>
 
-        <!--TextView: Book Description-->
         <TextView
             android:id="@+id/descriptionTv"
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.MaterialComponents.Body2"
             android:text="Deskripsi Buku"
-            android:layout_toEndOf="@id/bookRl"
-            android:layout_below="@id/titleTv"
-            android:maxLines="3"
-            android:layout_marginTop="8dp"
-            android:ellipsize="end"/>
+            android:textColor="@color/home_text_secondary"
+            android:textSize="13sp"
+            android:maxLines="2"
+            android:ellipsize="end"
+            android:layout_marginTop="6dp"
+            app:layout_constraintBottom_toTopOf="@id/stockTv"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="@id/titleTv"
+            app:layout_constraintTop_toBottomOf="@id/titleTv"
+            app:layout_constraintVertical_bias="0"/>
 
-        <!--TextView: keterangan Stock-->
         <TextView
             android:id="@+id/stockTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.MaterialComponents.Caption"
-            android:text="Stok : "
-            android:layout_toEndOf="@id/bookRl"
-            android:layout_alignParentBottom="true"
-            android:maxLines="1"/>
+            android:text="Stok"
+            android:textColor="@color/home_text_muted"
+            android:textSize="12sp"
+            app:layout_constraintBottom_toBottomOf="@id/bookRl"
+            app:layout_constraintStart_toStartOf="@id/titleTv"/>
 
-        <!--TextView: Stock-->
         <TextView
             android:id="@+id/stockCountTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.MaterialComponents.Caption"
-            android:layout_toEndOf="@id/stockTv"
             android:text="N/A"
-            android:layout_alignParentBottom="true"
-            android:maxLines="1"/>
+            android:textColor="@color/home_stock_text"
+            android:textSize="12sp"
+            android:textStyle="bold"
+            android:background="@drawable/bg_book_stock_chip"
+            android:paddingStart="8dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="4dp"
+            android:layout_marginStart="6dp"
+            app:layout_constraintBottom_toBottomOf="@id/stockTv"
+            app:layout_constraintStart_toEndOf="@id/stockTv"
+            app:layout_constraintTop_toTopOf="@id/stockTv"/>
 
-        <!--TextView: Book Code-->
         <TextView
             android:id="@+id/codeBookTv"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.MaterialComponents.Caption"
             android:text="XXXX"
-            android:layout_toStartOf="@id/categoryTv"
-            android:layout_toEndOf="@id/stockCountTv"
-            android:layout_alignParentBottom="true"
-            android:textAlignment="center"/>
+            android:textColor="@color/home_text_muted"
+            android:textSize="12sp"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:gravity="end"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="8dp"
+            app:layout_constraintBottom_toBottomOf="@id/categoryTv"
+            app:layout_constraintEnd_toStartOf="@id/categoryTv"
+            app:layout_constraintStart_toEndOf="@id/stockCountTv"
+            app:layout_constraintTop_toTopOf="@id/categoryTv"/>
 
-        <!--TextView: Book Category-->
         <TextView
             android:id="@+id/categoryTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            style="@style/TextAppearance.MaterialComponents.Caption"
             android:text="Kategori"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentBottom="true"
-            android:maxLines="1"/>
-    </RelativeLayout>
+            android:textColor="@color/home_category_text"
+            android:textSize="11sp"
+            android:textStyle="bold"
+            android:maxLines="1"
+            android:background="@drawable/bg_book_category_chip"
+            android:paddingStart="10dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="10dp"
+            android:paddingBottom="4dp"
+            app:layout_constraintBottom_toBottomOf="@id/bookRl"
+            app:layout_constraintEnd_toEndOf="parent"/>
+    </androidx.constraintlayout.widget.ConstraintLayout>
 </androidx.cardview.widget.CardView>
