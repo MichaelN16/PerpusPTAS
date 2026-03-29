@@ -50,6 +50,30 @@
     <color name="home_tab_selected_stroke">#F08A2A</color>
     <color name="home_tab_unselected_stroke">#C7D7EE</color>
 
+    <!-- History screen palette -->
+    <color name="history_page_top">#E9F2FF</color>
+    <color name="history_page_bottom">#F8FBFF</color>
+    <color name="history_header_start">#1E4E8C</color>
+    <color name="history_header_end">#2E6CB7</color>
+    <color name="history_header_title">#FFFFFFFF</color>
+    <color name="history_header_subtitle">#D7E8FF</color>
+    <color name="history_tab_shell_bg">#F4F8FF</color>
+    <color name="history_tab_shell_stroke">#D3E0F3</color>
+    <color name="history_cover_bg">#DDE8F8</color>
+    <color name="history_cover_stroke">#C8D8EF</color>
+    <color name="history_status_bg">#E4F0FF</color>
+    <color name="history_status_text">#1F5EB8</color>
+    <color name="history_category_bg">#FFF0DC</color>
+    <color name="history_category_text">#D16A04</color>
+    <color name="history_empty_bg">#F2F7FF</color>
+    <color name="history_empty_stroke">#D2E1F6</color>
+    <color name="history_tab_bg_selected">#1F5FB3</color>
+    <color name="history_tab_bg_unselected">#EAF2FF</color>
+    <color name="history_tab_stroke_selected">#1F5FB3</color>
+    <color name="history_tab_stroke_unselected">#CCDAF1</color>
+    <color name="history_tab_text_selected">#FFFFFFFF</color>
+    <color name="history_tab_text_unselected">#2D5E98</color>
+
     <!-- Bottom navigation (blue theme + orange accent) -->
     <color name="bottom_nav_surface_top">#F5FAFF</color>
     <color name="bottom_nav_surface_bottom">#EEF4FF</color>
