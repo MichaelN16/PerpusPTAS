@@ -8,8 +8,10 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
+import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.activity.NotificationDetailActivity
 import com.perkantas.perpusptas_new.adapter.AdapterNotification
 import com.perkantas.perpusptas_new.auth.SessionManager
@@ -29,6 +31,16 @@ class NotificationFragment : Fragment() {
     private lateinit var rvNotification:RecyclerView
     private lateinit var adapterNotification: AdapterNotification
     private lateinit var networkHandler: NetworkHandler
+    private var currentNotifications: List<NotificationResponse.Data> = emptyList()
+    private var isMarkingAll = false
+    private val markAllTimeoutRunnable = Runnable {
+        if (isMarkingAll) {
+            isMarkingAll = false
+            binding.progressBar.visibility = View.GONE
+            updateMarkAllButton(getUnreadCount())
+            networkHandler.showToast("Gagal memproses baca semua. Silakan coba lagi.")
+        }
+    }
     private val handler = Handler(Looper.getMainLooper())
     private val refreshRunnable = object : Runnable {
         override fun run() {
@@ -73,11 +85,25 @@ class NotificationFragment : Fragment() {
             fetchNotification()
         }
         setSwipeRefresh()
+        setMarkAllButton()
 
         return view
     }
 
+    private fun setMarkAllButton() {
+        binding.markAllBtn.setOnClickListener {
+            markAllNotificationsAsRead()
+        }
+    }
+
     private fun setSwipeRefresh() {
+        binding.swipeToRefresh.setColorSchemeColors(
+            ContextCompat.getColor(requireContext(), R.color.home_swipe_fg),
+            ContextCompat.getColor(requireContext(), R.color.home_tab_selected_bg)
+        )
+        binding.swipeToRefresh.setProgressBackgroundColorSchemeColor(
+            ContextCompat.getColor(requireContext(), R.color.home_swipe_bg)
+        )
         binding.swipeToRefresh.setOnRefreshListener {
             fetchNotification()
             binding.swipeToRefresh.isRefreshing = false
@@ -97,6 +123,7 @@ class NotificationFragment : Fragment() {
         super.onPause()
         // Stop auto-refresh when fragment is no longer visible
         handler.removeCallbacks(refreshRunnable)
+        handler.removeCallbacks(markAllTimeoutRunnable)
     }
 
     private fun fetchNotificationsIfActive() {
@@ -109,6 +136,10 @@ class NotificationFragment : Fragment() {
     private fun fetchNotification() {
         if (!networkHandler.hasNetworkConnection()) {
             binding.progressBar.visibility = View.GONE
+            if (isMarkingAll) {
+                isMarkingAll = false
+                updateMarkAllButton(getUnreadCount())
+            }
             networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
             return
         }
@@ -116,6 +147,10 @@ class NotificationFragment : Fragment() {
         apiClient.getApiService(requireContext()).getNotification().enqueue(object : Callback<NotificationResponse>{
             override fun onFailure(call: Call<NotificationResponse>, t: Throwable) {
                 binding.progressBar.visibility = View.GONE
+                if (isMarkingAll) {
+                    isMarkingAll = false
+                    updateMarkAllButton(getUnreadCount())
+                }
                 val errorMessage = networkHandler.handleNetworkError(t)
                 networkHandler.showToast(errorMessage)
                 return
@@ -129,6 +164,10 @@ class NotificationFragment : Fragment() {
                         showNotification(notificationResponse.data)
                     },
                     onError = { errorMessage ->
+                        if (isMarkingAll) {
+                            isMarkingAll = false
+                            updateMarkAllButton(getUnreadCount())
+                        }
                         networkHandler.showToast(errorMessage)
                     }
                 )
@@ -137,16 +176,108 @@ class NotificationFragment : Fragment() {
     }
 
     private fun showNotification(notificationData: List<NotificationResponse.Data>) {
+        currentNotifications = notificationData
+        val unreadCount = notificationData.count { it.read_at == null }
+        binding.notificationCountTv.text = "${notificationData.size} notifikasi • $unreadCount belum dibaca"
+        updateMarkAllButton(unreadCount)
+
         if (notificationData.isEmpty()){
             rvNotification.visibility = View.GONE
-            binding.noItemTv.visibility = View.VISIBLE
+            binding.emptyStateContainer.visibility = View.VISIBLE
         } else {
-            binding.noItemTv.visibility = View.GONE
+            binding.emptyStateContainer.visibility = View.GONE
             rvNotification.visibility = View.VISIBLE
 
             // Use the new updateData method instead of creating a new adapter
             adapterNotification.updateData(notificationData)
         }
 
+    }
+
+    private fun updateMarkAllButton(unreadCount: Int) {
+        when {
+            isMarkingAll -> {
+                binding.markAllBtn.visibility = View.VISIBLE
+                binding.markAllBtn.isEnabled = false
+                binding.markAllBtn.text = "Memproses..."
+            }
+            unreadCount > 0 -> {
+                binding.markAllBtn.visibility = View.VISIBLE
+                binding.markAllBtn.isEnabled = true
+                binding.markAllBtn.text = "Baca Semua"
+            }
+            else -> {
+                binding.markAllBtn.visibility = View.GONE
+                binding.markAllBtn.isEnabled = false
+                binding.markAllBtn.text = "Baca Semua"
+            }
+        }
+    }
+
+    private fun markAllNotificationsAsRead() {
+        if (isMarkingAll) return
+
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
+        val unreadNotifications = currentNotifications.filter { it.read_at == null }
+        if (unreadNotifications.isEmpty()) {
+            networkHandler.showToast("Semua notifikasi sudah terbaca")
+            return
+        }
+
+        isMarkingAll = true
+        binding.progressBar.visibility = View.VISIBLE
+        updateMarkAllButton(unreadNotifications.size)
+        handler.postDelayed(markAllTimeoutRunnable, 15000)
+
+        val total = unreadNotifications.size
+        var completed = 0
+        var failed = 0
+
+        unreadNotifications.forEach { notification ->
+            apiClient.getApiService(requireContext()).sendReadMark(notification.id)
+                .enqueue(object : Callback<NotificationResponse> {
+                    override fun onFailure(call: Call<NotificationResponse>, t: Throwable) {
+                        failed += 1
+                        completed += 1
+                        finishMarkAllIfNeeded(total, completed, failed)
+                    }
+
+                    override fun onResponse(
+                        call: Call<NotificationResponse>,
+                        response: Response<NotificationResponse>
+                    ) {
+                        if (!response.isSuccessful) {
+                            failed += 1
+                        }
+                        completed += 1
+                        finishMarkAllIfNeeded(total, completed, failed)
+                    }
+                })
+        }
+    }
+
+    private fun finishMarkAllIfNeeded(total: Int, completed: Int, failed: Int) {
+        if (completed < total) return
+
+        handler.removeCallbacks(markAllTimeoutRunnable)
+        isMarkingAll = false
+        binding.progressBar.visibility = View.GONE
+        updateMarkAllButton(getUnreadCount())
+
+        if (failed == 0) {
+            networkHandler.showToast("Semua notifikasi sudah ditandai terbaca")
+        } else {
+            networkHandler.showToast("Sebagian notifikasi gagal ditandai terbaca")
+        }
+
+        fetchNotification()
+    }
+
+    private fun getUnreadCount(): Int {
+        return currentNotifications.count { it.read_at == null }
     }
 }

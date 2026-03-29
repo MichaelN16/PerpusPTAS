@@ -104,4 +104,26 @@
     <color name="profile_button_text_disabled">#ECF3FF</color>
     <color name="profile_action_text_pressed">#C65E06</color>
     <color name="profile_action_text_disabled">#BDAE9C</color>
+
+    <!-- Notification screen palette -->
+    <color name="notification_page_top">#EAF3FF</color>
+    <color name="notification_page_bottom">#F8FBFF</color>
+    <color name="notification_header_start">#1C4B88</color>
+    <color name="notification_header_end">#2B6BB7</color>
+    <color name="notification_header_title">#FFFFFFFF</color>
+    <color name="notification_header_subtitle">#D6E8FF</color>
+    <color name="notification_chip_bg">#FFF0DE</color>
+    <color name="notification_chip_text">#CF6908</color>
+    <color name="notification_surface_bg">#FFFFFFFF</color>
+    <color name="notification_surface_stroke">#D3E2F6</color>
+    <color name="notification_empty_icon">#4A77B1</color>
+    <color name="notification_empty_title">#183D66</color>
+    <color name="notification_empty_desc">#6883A4</color>
+    <color name="notification_unread_indicator_top">#FFAA45</color>
+    <color name="notification_unread_indicator_bottom">#E47212</color>
+    <color name="notification_unread_chip_bg">#FFF2E5</color>
+    <color name="notification_unread_chip_text">#C76506</color>
+    <color name="notification_time_bg">#EAF2FF</color>
+    <color name="notification_time_text">#2E5F9A</color>
+    <color name="notification_progress">#1F5FB3</color>
 </resources>

@@ -1,6 +1,7 @@
 package com.perkantas.perpusptas_new.adapter
 
 import android.view.LayoutInflater
+import android.view.View
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
@@ -27,9 +28,13 @@ class AdapterNotification (private var data : MutableList<NotificationResponse.D
 
         // Update UI based on read status
         if (notification.read_at != null) {
-            holder.itemView.alpha = 0.7f // Mark as read by reducing opacity
+            holder.itemView.alpha = 0.92f
+            holder.binding.unreadIndicator.visibility = View.INVISIBLE
+            holder.binding.statusChip.visibility = View.GONE
         } else {
-            holder.itemView.alpha = 1.0f // Unread notification
+            holder.itemView.alpha = 1.0f
+            holder.binding.unreadIndicator.visibility = View.VISIBLE
+            holder.binding.statusChip.visibility = View.VISIBLE
         }
 
         holder.itemView.setOnClickListener {

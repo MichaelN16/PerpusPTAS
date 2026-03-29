@@ -2,6 +2,7 @@ package com.perkantas.perpusptas_new.activity
 
 import android.os.Bundle
 import androidx.appcompat.app.AppCompatActivity
+import java.util.Locale
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityNotificationDetailBinding
 import com.perkantas.perpusptas_new.model.NotificationResponse
@@ -26,7 +27,7 @@ class NotificationDetailActivity : AppCompatActivity() {
         sessionManager = SessionManager(this)
 
         binding.backBtn.setOnClickListener {
-            onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
 
         notificationData = intent.getSerializableExtra("dataNotification") as NotificationResponse.Data
@@ -34,6 +35,9 @@ class NotificationDetailActivity : AppCompatActivity() {
         binding.titleTv.text = notificationData.data.title
         binding.messageTv.text = notificationData.data.message
         binding.timestampTv.text = getIntervalFromTimestamp(notificationData.created_at)
+        binding.typeTv.text = notificationData.data.type.replaceFirstChar {
+            if (it.isLowerCase()) it.titlecase(Locale.getDefault()) else it.toString()
+        }
 
         readMark()
     }
