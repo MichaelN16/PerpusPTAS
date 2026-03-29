@@ -53,10 +53,6 @@ class AccountFragment : Fragment() {
         binding.aboutAppTv.setOnClickListener{
             openAboutAppDialog()
         }
-
-        binding.updateBtn.setOnClickListener {
-            startActivity(Intent(activity, ProfileEditActivity::class.java))
-        }
         return binding.root
     }
 
@@ -67,6 +63,7 @@ class AccountFragment : Fragment() {
 
         val dialog = builder.create()
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.attributes?.windowAnimations = R.style.WindowAnimationPerpusPTASDialogModern
 
         // Fill data dynamically if needed
         val appName = dialogView.findViewById<TextView>(R.id.appName)
@@ -86,14 +83,19 @@ class AccountFragment : Fragment() {
     }
 
     private fun openPasswordChangeDialog() {
-        val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
-        builder
-            .setTitle("Ganti Password")
-            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian password!")
-            .setPositiveButton("Oke") {dialog, which ->
-                dialog.dismiss()
-            }
-        val dialog: AlertDialog = builder.create()
+        val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_password_change, null)
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setView(dialogView)
+
+        val dialog = builder.create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.attributes?.windowAnimations = R.style.WindowAnimationPerpusPTASDialogModern
+
+        val btnClose = dialogView.findViewById<Button>(R.id.passwordDialogCloseBtn)
+        btnClose.setOnClickListener {
+            dialog.dismiss()
+        }
+
         dialog.show()
     }
 

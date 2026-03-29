@@ -58,4 +58,26 @@
     <color name="bottom_nav_item_inactive">#3466AB</color>
     <color name="bottom_nav_indicator">#FFF0DF</color>
     <color name="bottom_nav_ripple">#2EE57A16</color>
+
+    <!-- Profile screen (2026 blue-orange accessibility palette) -->
+    <color name="profile_bg">#EFF5FF</color>
+    <color name="profile_card_bg">#FFFFFFFF</color>
+    <color name="profile_card_stroke">#D1E1F6</color>
+    <color name="profile_info_item_bg">#F7FAFF</color>
+    <color name="profile_text_primary">#0F2B4D</color>
+    <color name="profile_text_secondary">#627996</color>
+    <color name="profile_label_text">#2D527D</color>
+    <color name="profile_value_text">#163A63</color>
+    <color name="profile_header_subtitle">#D6E6FF</color>
+    <color name="profile_action_text">#E26F0D</color>
+    <color name="profile_link">#1E5FB3</color>
+    <color name="profile_button_disabled">#B8CCE7</color>
+    <color name="profile_button_stroke">#ED9A4A</color>
+    <color name="profile_button_pressed_start">#E16300</color>
+    <color name="profile_button_pressed_end">#F28F1B</color>
+    <color name="profile_button_focused_start">#EA7109</color>
+    <color name="profile_button_focused_end">#FFA32B</color>
+    <color name="profile_button_text_disabled">#ECF3FF</color>
+    <color name="profile_action_text_pressed">#C65E06</color>
+    <color name="profile_action_text_disabled">#BDAE9C</color>
 </resources>

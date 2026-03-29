@@ -28,4 +28,9 @@
         <item name="android:textStyle">normal</item>
         <item name="android:fontFamily">sans-serif</item>
     </style>
+
+    <style name="WindowAnimationPerpusPTASDialogModern">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter_modern</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit_modern</item>
+    </style>
 </resources>

@@ -40,11 +40,6 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
 
         loadArrayComponent()
 
-        //handle click, go back
-        binding.backBtn.setOnClickListener {
-            onBackPressed()
-        }
-
         //handle update profile
         binding.updateBtn.setOnClickListener {
             updateProfile()
