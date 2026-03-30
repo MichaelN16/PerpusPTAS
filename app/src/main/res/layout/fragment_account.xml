@@ -302,6 +302,19 @@
                 android:textSize="16sp"
                 app:cornerRadius="18dp" />
 
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/logoutBtn"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#D32F2F"
+                android:fontFamily="sans-serif-medium"
+                android:text="Keluar"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:cornerRadius="18dp" />
+
             <TextView
                 android:id="@+id/aboutAppTv"
                 android:layout_width="wrap_content"

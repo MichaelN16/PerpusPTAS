@@ -53,7 +53,28 @@ class AccountFragment : Fragment() {
         binding.aboutAppTv.setOnClickListener{
             openAboutAppDialog()
         }
+
+        binding.logoutBtn.setOnClickListener {
+            showLogoutConfirmationDialog()
+        }
         return binding.root
+    }
+
+    private fun showLogoutConfirmationDialog() {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setTitle("Konfirmasi Logout")
+        builder.setMessage("Apakah Anda yakin ingin keluar?")
+        builder.setPositiveButton("Ya") { _, _ ->
+            sessionManager.clearUserData()
+            val intent = Intent(requireContext(), com.perkantas.perpusptas_new.activity.LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            requireActivity().finish()
+        }
+        builder.setNegativeButton("Batal") { dialog, _ ->
+            dialog.dismiss()
+        }
+        builder.show()
     }
 
     private fun openAboutAppDialog() {
