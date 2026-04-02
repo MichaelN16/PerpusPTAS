@@ -50,7 +50,7 @@ class BookDetailActivity : AppCompatActivity() {
 
         //handle back button
         binding.backBtn.setOnClickListener {
-            onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
 
         // Retrieve the data from the intent
