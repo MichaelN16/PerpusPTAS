@@ -5,14 +5,22 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
+import android.content.Context
+import android.view.inputmethod.EditorInfo
+import android.view.inputmethod.InputMethodManager
+import android.widget.TextView
+import androidx.core.content.ContextCompat
+import androidx.fragment.app.activityViewModels
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
+import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.adapter.LibraryPagerAdapter
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentLibraryBinding
 import com.perkantas.perpusptas_new.model.CategoryResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
+import com.perkantas.perpusptas_new.shared.SharedSearchViewModel
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
@@ -25,6 +33,7 @@ class LibraryFragment : Fragment() {
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
+    private val sharedViewModel: SharedSearchViewModel by activityViewModels()
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -37,8 +46,24 @@ class LibraryFragment : Fragment() {
         apiClient = ApiClient()
         networkHandler = NetworkHandler(requireContext())
 
+        val fullName = sessionManager.fetchDataLog().name.trim()
+        binding.welcomeTv.text = if (fullName.isNotEmpty()) {
+            "Halo, $fullName"
+        } else {
+            "Halo, User"
+        }
+
         viewPager = binding.viewPager
         tabLayout = binding.tabLayout
+
+        binding.searchEt.setOnEditorActionListener { _, actionId, _ ->
+            if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                performSearch()
+                true
+            } else {
+                false
+            }
+        }
 
         loadCategories()
 
@@ -84,8 +109,66 @@ class LibraryFragment : Fragment() {
         viewPager.adapter = adapter
 
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
-            // Customize tab labels based on your category data
             tab.text = categoryList[position].category
         }.attach()
+
+        setupCategoryChipTabs(categoryList)
+    }
+
+    private fun setupCategoryChipTabs(categoryList: ArrayList<CategoryResponse.DataCat>) {
+        for (index in 0 until tabLayout.tabCount) {
+            val tab = tabLayout.getTabAt(index) ?: continue
+            val chipContainer = layoutInflater.inflate(R.layout.item_library_category_chip, tabLayout, false)
+            val chipText = chipContainer.findViewById<TextView>(R.id.chipText)
+            chipText.text = categoryList[index].category
+            tab.customView = chipContainer
+        }
+
+        updateCategoryChipSelection(tabLayout.selectedTabPosition)
+
+        tabLayout.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) {
+                updateCategoryChipSelection(tab.position)
+            }
+
+            override fun onTabUnselected(tab: TabLayout.Tab) {
+                updateCategoryChipSelection(tabLayout.selectedTabPosition)
+            }
+
+            override fun onTabReselected(tab: TabLayout.Tab) {
+                updateCategoryChipSelection(tab.position)
+            }
+        })
+    }
+
+    private fun updateCategoryChipSelection(selectedPosition: Int) {
+        for (index in 0 until tabLayout.tabCount) {
+            val chip = tabLayout.getTabAt(index)?.customView?.findViewById<TextView>(R.id.chipText) ?: continue
+            val isSelected = index == selectedPosition
+
+            chip.setBackgroundResource(
+                if (isSelected) R.drawable.tab_background_selected
+                else R.drawable.tab_background_unselected
+            )
+            chip.setTextColor(
+                ContextCompat.getColor(
+                    requireContext(),
+                    if (isSelected) R.color.home_tab_selected_text else R.color.home_tab_unselected_text
+                )
+            )
+        }
+    }
+
+    private fun performSearch() {
+        val query = binding.searchEt.text.toString().trim()
+        sharedViewModel.setSearchQuery(query)
+
+        // Saat mencari, arahkan ke tab "Semua" agar hasil lebih lengkap.
+        if (query.isNotEmpty() && viewPager.currentItem != 0) {
+            viewPager.currentItem = 0
+        }
+
+        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
+        imm.hideSoftInputFromWindow(binding.searchEt.windowToken, 0)
     }
 }

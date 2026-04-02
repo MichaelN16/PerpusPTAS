@@ -6,4 +6,31 @@
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">20%</item>
     </style>
+
+    <style name="Widget.PerpusPTAS.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView.Colored">
+        <item name="itemIconSize">24dp</item>
+        <item name="itemIconTint">@color/bottom_nav_item_tint</item>
+        <item name="itemTextColor">@color/bottom_nav_item_tint</item>
+        <item name="itemBackground">@android:color/transparent</item>
+        <item name="itemRippleColor">@color/bottom_nav_ripple</item>
+        <item name="itemTextAppearanceActive">@style/TextAppearance.PerpusPTAS.BottomNav.Active</item>
+        <item name="itemTextAppearanceInactive">@style/TextAppearance.PerpusPTAS.BottomNav.Inactive</item>
+    </style>
+
+    <style name="TextAppearance.PerpusPTAS.BottomNav.Active" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+    </style>
+
+    <style name="TextAppearance.PerpusPTAS.BottomNav.Inactive" parent="TextAppearance.MaterialComponents.Caption">
+        <item name="android:textSize">11sp</item>
+        <item name="android:textStyle">normal</item>
+        <item name="android:fontFamily">sans-serif</item>
+    </style>
+
+    <style name="WindowAnimationPerpusPTASDialogModern">
+        <item name="android:windowEnterAnimation">@anim/dialog_enter_modern</item>
+        <item name="android:windowExitAnimation">@anim/dialog_exit_modern</item>
+    </style>
 </resources>

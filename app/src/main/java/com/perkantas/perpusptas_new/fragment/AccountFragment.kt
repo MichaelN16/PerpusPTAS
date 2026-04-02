@@ -54,10 +54,27 @@ class AccountFragment : Fragment() {
             openAboutAppDialog()
         }
 
-        binding.updateBtn.setOnClickListener {
-            startActivity(Intent(activity, ProfileEditActivity::class.java))
+        binding.logoutBtn.setOnClickListener {
+            showLogoutConfirmationDialog()
         }
         return binding.root
+    }
+
+    private fun showLogoutConfirmationDialog() {
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setTitle("Konfirmasi Logout")
+        builder.setMessage("Apakah Anda yakin ingin keluar?")
+        builder.setPositiveButton("Ya") { _, _ ->
+            sessionManager.clearUserData()
+            val intent = Intent(requireContext(), com.perkantas.perpusptas_new.activity.LoginActivity::class.java)
+            intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
+            startActivity(intent)
+            requireActivity().finish()
+        }
+        builder.setNegativeButton("Batal") { dialog, _ ->
+            dialog.dismiss()
+        }
+        builder.show()
     }
 
     private fun openAboutAppDialog() {
@@ -67,6 +84,7 @@ class AccountFragment : Fragment() {
 
         val dialog = builder.create()
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.attributes?.windowAnimations = R.style.WindowAnimationPerpusPTASDialogModern
 
         // Fill data dynamically if needed
         val appName = dialogView.findViewById<TextView>(R.id.appName)
@@ -86,14 +104,19 @@ class AccountFragment : Fragment() {
     }
 
     private fun openPasswordChangeDialog() {
-        val builder: AlertDialog.Builder = AlertDialog.Builder(requireContext())
-        builder
-            .setTitle("Ganti Password")
-            .setMessage("Silahkan hubungi Admin Perpustakaan untuk mengajukan penggantian password!")
-            .setPositiveButton("Oke") {dialog, which ->
-                dialog.dismiss()
-            }
-        val dialog: AlertDialog = builder.create()
+        val dialogView = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_password_change, null)
+        val builder = AlertDialog.Builder(requireContext())
+        builder.setView(dialogView)
+
+        val dialog = builder.create()
+        dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
+        dialog.window?.attributes?.windowAnimations = R.style.WindowAnimationPerpusPTASDialogModern
+
+        val btnClose = dialogView.findViewById<Button>(R.id.passwordDialogCloseBtn)
+        btnClose.setOnClickListener {
+            dialog.dismiss()
+        }
+
         dialog.show()
     }
 

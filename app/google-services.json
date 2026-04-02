@@ -1,14 +1,13 @@
 {
   "project_info": {
-    "project_number": "716660842297",
-    "firebase_url": "https://perpusptasnew-default-rtdb.asia-southeast1.firebasedatabase.app",
-    "project_id": "perpusptasnew",
-    "storage_bucket": "perpusptasnew.appspot.com"
+    "project_number": "1007786092249",
+    "project_id": "laravel-android-push-perpus",
+    "storage_bucket": "laravel-android-push-perpus.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:716660842297:android:8ab33110e84808417e52e8",
+        "mobilesdk_app_id": "1:1007786092249:android:50ad293f5022f7d1fac0c8",
         "android_client_info": {
           "package_name": "com.perkantas.perpusptas_new"
         }
@@ -16,7 +15,7 @@
       "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyBesR8lZfPcdru29yWmdFBv85Pk6yDq60M"
+          "current_key": "AIzaSyDvsCIfw9U1FvuSZ8u4o3gKbOc54hjX6ps"
         }
       ],
       "services": {

@@ -154,12 +154,14 @@ class RentListFragment : Fragment() {
         if (mappedRentList.isEmpty()) {
             // Hide the RecyclerView
             rvRent.visibility = View.GONE
-            binding.searchEt.visibility = View.GONE
+            // Keep search input shell visible so outlined style remains consistent.
+            binding.searchInputLayout.visibility = View.VISIBLE
             // Show a message indicating no items for this status
             binding.noItemTv.visibility = View.VISIBLE
         } else {
             // Show the RecyclerView if there are items
             rvRent.visibility = View.VISIBLE
+            binding.searchInputLayout.visibility = View.VISIBLE
             // Hide the message TextView
             binding.noItemTv.visibility = View.GONE
 

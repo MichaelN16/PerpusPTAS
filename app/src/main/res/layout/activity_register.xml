@@ -1,143 +1,233 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@drawable/back01"
+    android:background="@drawable/bg_gradient_auth"
+    android:fitsSystemWindows="true"
     tools:context=".activity.RegisterActivity">
-
-    <RelativeLayout
-        android:id="@+id/toolbarRL"
-        android:layout_width="match_parent"
-        android:layout_height="250dp"
-        android:background="@drawable/shape_toolbar01">
-        <ImageButton
-            android:id="@+id/backBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:background="@android:color/transparent"
-            android:layout_margin="10dp"
-            android:padding="10dp"
-            android:src="@drawable/ic_back_white"/>
-        <ImageView
-            android:id="@+id/iconIv"
-            android:layout_width="110dp"
-            android:layout_height="110dp"
-            android:src="@drawable/logo"
-            android:layout_marginTop="40dp"
-            android:layout_centerHorizontal="true"/>
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/iconIv"
-            android:layout_marginTop="10dp"
-            android:text="Buat Akun Baru"
-            android:textColor="@color/white"
-            android:textSize="28sp"
-            android:fontFamily="sans-serif-condensed"
-            android:layout_centerHorizontal="true"/>
-    </RelativeLayout>
 
     <ScrollView
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_marginStart="40dp"
-        android:layout_marginEnd="40dp"
-        android:layout_marginTop="225dp">
+        android:fillViewport="true"
+        android:scrollbars="none">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="vertical">
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/nameTil"
+            android:orientation="vertical"
+            android:gravity="center_horizontal"
+            android:paddingStart="28dp"
+            android:paddingEnd="28dp"
+            android:paddingTop="60dp"
+            android:paddingBottom="24dp">
+
+            <!-- Back Button -->
+            <ImageButton
+                android:id="@+id/backBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start"
+                android:layout_marginBottom="12dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_back_white"
+                android:contentDescription="Back"
+                android:scaleType="centerInside"
+                android:padding="8dp" />
+
+            <!-- Logo -->
+            <ImageView
+                android:id="@+id/iconIv"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:layout_marginTop="4dp"
+                android:src="@drawable/logo"
+                android:contentDescription="Logo" />
+
+            <!-- Title -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Buat Akun Baru"
+                android:textColor="@color/auth_text_primary"
+                android:textSize="26sp"
+                android:fontFamily="sans-serif-medium" />
+
+            <!-- Subtitle -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="Daftar untuk mulai menggunakan Perpus PTAS"
+                android:textColor="@color/auth_text_secondary"
+                android:textSize="14sp"
+                android:fontFamily="sans-serif-light" />
+
+            <!-- Form Card -->
+            <LinearLayout
+                android:id="@+id/formCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:hintEnabled="false">
-                <EditText
-                    android:id="@+id/nameEt"
+                android:layout_marginTop="28dp"
+                android:orientation="vertical"
+                android:background="@drawable/bg_card_auth"
+                android:padding="24dp">
+
+                <!-- Name Field -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Nama Lengkap"
+                    android:textColor="@color/auth_text_secondary"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/nameTil"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/shape_edittext01"
-                    android:drawableStart="@drawable/ic_person_gray"
-                    android:drawablePadding="10dp"
-                    android:hint="Nama"
-                    android:inputType="textCapWords"
-                    android:padding="10dp"
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/gray01"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    app:hintEnabled="false"
+                    app:boxBackgroundMode="none">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/emailTil"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                app:hintEnabled="false">
-                <EditText
-                    android:id="@+id/emailEt"
+                    <EditText
+                        android:id="@+id/nameEt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_input_modern"
+                        android:drawableStart="@drawable/ic_person_gray"
+                        android:drawablePadding="12dp"
+                        android:hint="Nama Anda"
+                        android:inputType="textCapWords"
+                        android:padding="14dp"
+                        android:textColor="@color/auth_text_primary"
+                        android:textColorHint="@color/auth_text_hint"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Email Field -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Email"
+                    android:textColor="@color/auth_text_secondary"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/emailTil"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/shape_edittext01"
-                    android:drawableStart="@drawable/ic_email_gray"
-                    android:drawablePadding="10dp"
-                    android:hint="Email"
-                    android:inputType="textNoSuggestions|textEmailAddress"
-                    android:padding="10dp"
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/gray01"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    app:hintEnabled="false"
+                    app:boxBackgroundMode="none">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/passwordTil"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                app:passwordToggleEnabled="true"
-                app:hintEnabled="false">
-                <EditText
-                    android:id="@+id/passwordEt"
+                    <EditText
+                        android:id="@+id/emailEt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_input_modern"
+                        android:drawableStart="@drawable/ic_email_gray"
+                        android:drawablePadding="12dp"
+                        android:hint="nama@email.com"
+                        android:inputType="textNoSuggestions|textEmailAddress"
+                        android:padding="14dp"
+                        android:textColor="@color/auth_text_primary"
+                        android:textColorHint="@color/auth_text_hint"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Password Field -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Password"
+                    android:textColor="@color/auth_text_secondary"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/passwordTil"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/shape_edittext01"
-                    android:drawableStart="@drawable/ic_lock_gray"
-                    android:drawablePadding="10dp"
-                    android:hint="Password"
-                    android:inputType="textPassword"
-                    android:padding="10dp"
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/gray01"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    app:passwordToggleEnabled="true"
+                    app:passwordToggleTint="@color/auth_text_hint"
+                    app:hintEnabled="false"
+                    app:boxBackgroundMode="none">
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:id="@+id/cPasswordTil"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="5dp"
-                app:passwordToggleEnabled="true"
-                app:hintEnabled="false">
-                <EditText
-                    android:id="@+id/cPasswordEt"
+                    <EditText
+                        android:id="@+id/passwordEt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_input_modern"
+                        android:drawableStart="@drawable/ic_lock_gray"
+                        android:drawablePadding="12dp"
+                        android:hint="Buat password"
+                        android:inputType="textPassword"
+                        android:padding="14dp"
+                        android:textColor="@color/auth_text_primary"
+                        android:textColorHint="@color/auth_text_hint"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Confirm Password Field -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="Konfirmasi Password"
+                    android:textColor="@color/auth_text_secondary"
+                    android:textSize="13sp"
+                    android:fontFamily="sans-serif-medium"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/cPasswordTil"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:background="@drawable/shape_edittext01"
-                    android:drawableStart="@drawable/ic_lock_gray"
-                    android:drawablePadding="10dp"
-                    android:hint="Konfirmasi Password"
-                    android:inputType="textPassword"
-                    android:padding="10dp"
-                    android:textColor="@color/black"
-                    android:textColorHint="@color/gray01"/>
-            </com.google.android.material.textfield.TextInputLayout>
+                    app:passwordToggleEnabled="true"
+                    app:passwordToggleTint="@color/auth_text_hint"
+                    app:hintEnabled="false"
+                    app:boxBackgroundMode="none">
 
-            <Button
-                android:id="@+id/registerBtn"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/shape_button01"
-                android:layout_marginTop="20dp"
-                android:text="Daftar Akun"
-                android:textColor="@color/white" />
+                    <EditText
+                        android:id="@+id/cPasswordEt"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_input_modern"
+                        android:drawableStart="@drawable/ic_lock_gray"
+                        android:drawablePadding="12dp"
+                        android:hint="Ulangi password"
+                        android:inputType="textPassword"
+                        android:padding="14dp"
+                        android:textColor="@color/auth_text_primary"
+                        android:textColorHint="@color/auth_text_hint"
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <!-- Register Button -->
+                <Button
+                    android:id="@+id/registerBtn"
+                    android:layout_width="match_parent"
+                    android:layout_height="52dp"
+                    android:layout_marginTop="24dp"
+                    android:background="@drawable/bg_button_primary"
+                    android:text="Daftar Akun"
+                    android:textColor="@color/white"
+                    android:textSize="16sp"
+                    android:textAllCaps="false"
+                    android:fontFamily="sans-serif-medium"
+                    android:letterSpacing="0.02"
+                    android:stateListAnimator="@null" />
+
+            </LinearLayout>
+
         </LinearLayout>
     </ScrollView>
-</RelativeLayout>
+</FrameLayout>

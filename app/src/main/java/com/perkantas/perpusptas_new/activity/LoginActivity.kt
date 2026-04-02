@@ -16,6 +16,8 @@ import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import com.google.firebase.messaging.FirebaseMessaging
+import com.perkantas.perpusptas_new.R
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -34,6 +36,10 @@ class LoginActivity : AppCompatActivity() {
         apiClient = ApiClient()
         sessionManager = SessionManager(this)
         networkHandler = NetworkHandler(this)
+
+        // Slide-up animation for form card
+        val slideUp = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up)
+        binding.formCard.startAnimation(slideUp)
 
         //init progress dialog, will show while login User
         progressDialog = ProgressDialog(this)
@@ -65,6 +71,7 @@ class LoginActivity : AppCompatActivity() {
             onBackPressed()
         }
     }
+
 
     private fun openForgotPasswordDialog() {
         val builder: AlertDialog.Builder = AlertDialog.Builder(this)
@@ -107,15 +114,26 @@ class LoginActivity : AppCompatActivity() {
         progressDialog.setMessage("Mencoba Login...")
         progressDialog.show()
 
-        apiClient.getApiService(this).login(LoginRequest(email = email, password = password))
-            .enqueue(object : Callback<LoginResponse> {
-                override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
-                    progressDialog.dismiss()
-                    val errorMessage = networkHandler.handleNetworkError(t)
-                    networkHandler.showToast(errorMessage)
-                }
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            val fcmToken = if (task.isSuccessful) {
+                task.result
+            } else {
+                sessionManager.fetchFcmToken()
+            }
+            
+            if (fcmToken != null) {
+                sessionManager.saveFcmToken(fcmToken)
+            }
 
-                override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+            apiClient.getApiService(this@LoginActivity).login(LoginRequest(email = email, password = password, fcm_token = fcmToken))
+                .enqueue(object : Callback<LoginResponse> {
+                    override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
+                        progressDialog.dismiss()
+                        val errorMessage = networkHandler.handleNetworkError(t)
+                        networkHandler.showToast(errorMessage)
+                    }
+
+                    override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
                     networkHandler.handleResponse(
                         response,
                         onSuccess = { loginResponse ->
@@ -138,5 +156,6 @@ class LoginActivity : AppCompatActivity() {
                     )
                 }
             })
+        }
     }
 }

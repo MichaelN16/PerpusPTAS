@@ -10,4 +10,120 @@
     <color name="gray01">#C5C5C5</color>
     <color name="gray02">#777777</color>
     <color name="gray03">#EDEDED</color>
+
+    <!-- Modern Auth Palette -->
+    <color name="auth_gradient_start">#1A237E</color>
+    <color name="auth_gradient_center">#283593</color>
+    <color name="auth_gradient_end">#1565C0</color>
+    <color name="auth_card_bg">#33FFFFFF</color>
+    <color name="auth_input_bg">#1AFFFFFF</color>
+    <color name="auth_input_stroke">#40FFFFFF</color>
+    <color name="auth_input_stroke_focused">#80FFFFFF</color>
+    <color name="auth_text_primary">#FFFFFFFF</color>
+    <color name="auth_text_secondary">#B3FFFFFF</color>
+    <color name="auth_text_hint">#66FFFFFF</color>
+    <color name="auth_button_start">#FF6D00</color>
+    <color name="auth_button_end">#FF9100</color>
+    <color name="auth_accent">#FFAB40</color>
+    <color name="auth_divider">#1AFFFFFF</color>
+
+    <!-- Home / Book list palette (aligned with auth blue-orange direction) -->
+    <color name="home_background">#F3F7FF</color>
+    <color name="home_card_bg">#FFFFFFFF</color>
+    <color name="home_card_stroke">#DCE6F4</color>
+    <color name="home_text_primary">#112744</color>
+    <color name="home_text_secondary">#5C6F88</color>
+    <color name="home_text_muted">#7D8EA5</color>
+    <color name="home_swipe_bg">#E6EEFF</color>
+    <color name="home_swipe_fg">#1E56AB</color>
+    <color name="home_stock_bg">#E7F1FF</color>
+    <color name="home_stock_text">#1F5EB8</color>
+    <color name="home_category_bg">#FFF1E0</color>
+    <color name="home_category_text">#D66A00</color>
+    <color name="home_shimmer_block">#DCE6F5</color>
+    <color name="home_surface_blue">#F7FAFF</color>
+    <color name="home_surface_border">#D8E5FA</color>
+    <color name="home_tab_selected_bg">#FF8A1F</color>
+    <color name="home_tab_selected_text">#FFFFFFFF</color>
+    <color name="home_tab_unselected_bg">#EAF1FF</color>
+    <color name="home_tab_unselected_text">#275A9D</color>
+    <color name="home_tab_selected_stroke">#F08A2A</color>
+    <color name="home_tab_unselected_stroke">#C7D7EE</color>
+
+    <!-- History screen palette -->
+    <color name="history_page_top">#E9F2FF</color>
+    <color name="history_page_bottom">#F8FBFF</color>
+    <color name="history_header_start">#1E4E8C</color>
+    <color name="history_header_end">#2E6CB7</color>
+    <color name="history_header_title">#FFFFFFFF</color>
+    <color name="history_header_subtitle">#D7E8FF</color>
+    <color name="history_tab_shell_bg">#F4F8FF</color>
+    <color name="history_tab_shell_stroke">#D3E0F3</color>
+    <color name="history_cover_bg">#DDE8F8</color>
+    <color name="history_cover_stroke">#C8D8EF</color>
+    <color name="history_status_bg">#E4F0FF</color>
+    <color name="history_status_text">#1F5EB8</color>
+    <color name="history_category_bg">#FFF0DC</color>
+    <color name="history_category_text">#D16A04</color>
+    <color name="history_empty_bg">#F2F7FF</color>
+    <color name="history_empty_stroke">#D2E1F6</color>
+    <color name="history_tab_bg_selected">#1F5FB3</color>
+    <color name="history_tab_bg_unselected">#EAF2FF</color>
+    <color name="history_tab_stroke_selected">#1F5FB3</color>
+    <color name="history_tab_stroke_unselected">#CCDAF1</color>
+    <color name="history_tab_text_selected">#FFFFFFFF</color>
+    <color name="history_tab_text_unselected">#2D5E98</color>
+
+    <!-- Bottom navigation (blue theme + orange accent) -->
+    <color name="bottom_nav_surface_top">#F5FAFF</color>
+    <color name="bottom_nav_surface_bottom">#EEF4FF</color>
+    <color name="bottom_nav_stroke">#CDDCF5</color>
+    <color name="bottom_nav_item_active">#E57A16</color>
+    <color name="bottom_nav_item_inactive">#3466AB</color>
+    <color name="bottom_nav_indicator">#FFF0DF</color>
+    <color name="bottom_nav_ripple">#2EE57A16</color>
+
+    <!-- Profile screen (2026 blue-orange accessibility palette) -->
+    <color name="profile_bg">#EFF5FF</color>
+    <color name="profile_card_bg">#FFFFFFFF</color>
+    <color name="profile_card_stroke">#D1E1F6</color>
+    <color name="profile_info_item_bg">#F7FAFF</color>
+    <color name="profile_text_primary">#0F2B4D</color>
+    <color name="profile_text_secondary">#627996</color>
+    <color name="profile_label_text">#2D527D</color>
+    <color name="profile_value_text">#163A63</color>
+    <color name="profile_header_subtitle">#D6E6FF</color>
+    <color name="profile_action_text">#E26F0D</color>
+    <color name="profile_link">#1E5FB3</color>
+    <color name="profile_button_disabled">#B8CCE7</color>
+    <color name="profile_button_stroke">#ED9A4A</color>
+    <color name="profile_button_pressed_start">#E16300</color>
+    <color name="profile_button_pressed_end">#F28F1B</color>
+    <color name="profile_button_focused_start">#EA7109</color>
+    <color name="profile_button_focused_end">#FFA32B</color>
+    <color name="profile_button_text_disabled">#ECF3FF</color>
+    <color name="profile_action_text_pressed">#C65E06</color>
+    <color name="profile_action_text_disabled">#BDAE9C</color>
+
+    <!-- Notification screen palette -->
+    <color name="notification_page_top">#EAF3FF</color>
+    <color name="notification_page_bottom">#F8FBFF</color>
+    <color name="notification_header_start">#1C4B88</color>
+    <color name="notification_header_end">#2B6BB7</color>
+    <color name="notification_header_title">#FFFFFFFF</color>
+    <color name="notification_header_subtitle">#D6E8FF</color>
+    <color name="notification_chip_bg">#FFF0DE</color>
+    <color name="notification_chip_text">#CF6908</color>
+    <color name="notification_surface_bg">#FFFFFFFF</color>
+    <color name="notification_surface_stroke">#D3E2F6</color>
+    <color name="notification_empty_icon">#4A77B1</color>
+    <color name="notification_empty_title">#183D66</color>
+    <color name="notification_empty_desc">#6883A4</color>
+    <color name="notification_unread_indicator_top">#FFAA45</color>
+    <color name="notification_unread_indicator_bottom">#E47212</color>
+    <color name="notification_unread_chip_bg">#FFF2E5</color>
+    <color name="notification_unread_chip_text">#C76506</color>
+    <color name="notification_time_bg">#EAF2FF</color>
+    <color name="notification_time_text">#2E5F9A</color>
+    <color name="notification_progress">#1F5FB3</color>
 </resources>

@@ -4,10 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.google.android.material.tabs.TabLayoutMediator
+import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.adapter.HistoryPagerAdapter
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentHistoryBinding
@@ -56,5 +59,18 @@ class HistoryFragment : Fragment() {
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
             tab.text = rentStatusList[position].value // Set the tab text to the rent status value
         }.attach()
+
+        applyTabSpacing()
+    }
+
+    private fun applyTabSpacing() {
+        val tabStrip = tabLayout.getChildAt(0) as? ViewGroup ?: return
+        val spacing = resources.getDimensionPixelSize(R.dimen.history_tab_spacing)
+
+        for (i in 0 until tabStrip.childCount) {
+            tabStrip.getChildAt(i).updateLayoutParams<LinearLayout.LayoutParams> {
+                marginEnd = if (i == tabStrip.childCount - 1) 0 else spacing
+            }
+        }
     }
 }

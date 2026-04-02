@@ -1,210 +1,337 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@drawable/back01"
+    android:background="@color/profile_bg"
     tools:context=".fragment.AccountFragment">
 
     <View
-        android:layout_width="match_parent"
-        android:layout_height="165dp"
-        android:background="@drawable/back02"/>
+        android:id="@+id/profileHeaderBg"
+        android:layout_width="0dp"
+        android:layout_height="240dp"
+        android:background="@drawable/bg_profile_header"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <View
-        android:layout_width="match_parent"
-        android:layout_height="match_parent"
-        android:layout_marginTop="180dp"/>
+    <TextView
+        android:id="@+id/profileHeaderTitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="24dp"
+        android:layout_marginTop="32dp"
+        android:fontFamily="sans-serif-medium"
+        android:text="Profil Saya"
+        android:textColor="@color/white"
+        android:textSize="26sp"
+        android:textStyle="bold"
+        android:elevation="8dp"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
-    <com.google.android.material.imageview.ShapeableImageView
-        android:id="@+id/profileIv"
-        android:layout_width="120dp"
-        android:layout_height="120dp"
+    <TextView
+        android:id="@+id/profileHeaderSubtitleTv"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Kelola data personal dengan cepat dan nyaman"
+        android:textColor="@color/profile_header_subtitle"
+        android:textSize="14sp"
+        android:elevation="8dp"
+        app:layout_constraintStart_toStartOf="@id/profileHeaderTitleTv"
+        app:layout_constraintTop_toBottomOf="@id/profileHeaderTitleTv" />
+
+    <!-- Floating Profile Card -->
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/profileCardMcv"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="20dp"
         android:layout_marginTop="120dp"
-        android:layout_centerHorizontal="true"
-        android:background="@color/white"
-        android:src="@drawable/ic_person_gray"
-        android:scaleType="centerCrop"
-        app:shapeAppearanceOverlay="@style/styleRoundedCornersImage"/>
+        android:layout_marginEnd="20dp"
+        app:cardBackgroundColor="@color/profile_card_bg"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="12dp"
+        app:strokeColor="@color/profile_card_stroke"
+        app:strokeWidth="1dp"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
 
-    <!--Name-->
-    <TextView
-        android:id="@+id/nameTv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/profileIv"
-        android:layout_centerHorizontal="true"
-        android:layout_marginTop="8dp"
-        android:text="Nama Lengkap"
-        android:textColor="@color/black"
-        android:textSize="18sp"
-        android:textStyle="bold" />
-
-    <!--Email-->
-    <TextView
-        android:id="@+id/emailTv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/nameTv"
-        android:layout_marginTop="8dp"
-        android:text="abc@example.com"
-        android:layout_centerHorizontal="true"
-        android:textSize="12sp"
-        android:textColor="@color/black"/>
-
-    <LinearLayout
-        android:id="@+id/infoLl"
-        android:background="@drawable/white_background"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/emailTv"
-        android:orientation="vertical"
-        android:layout_marginTop="10dp"
-        android:layout_marginStart="10dp"
-        android:layout_marginEnd="10dp"
-        android:padding="10dp">
-        <!--Address-->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_margin="5dp">
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingStart="14dp"
+            android:paddingTop="14dp"
+            android:paddingEnd="14dp"
+            android:paddingBottom="14dp">
+
+            <com.google.android.material.imageview.ShapeableImageView
+                android:id="@+id/profileIv"
+                android:layout_width="80dp"
+                android:layout_height="80dp"
+                android:background="@drawable/bg_profile_avatar_ring"
+                android:padding="2dp"
+                android:scaleType="centerCrop"
+                android:src="@drawable/ic_person_gray"
+                app:shapeAppearanceOverlay="@style/styleRoundedCornersImage" />
+
             <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="Alamat :"
-                android:layout_weight="1"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
-            <TextView
-                android:id="@+id/addressTv"
+                android:id="@+id/nameTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Alamat Rumah"
-                android:textAlignment="viewEnd"/>
-        </LinearLayout>
+                android:layout_marginTop="8dp"
+                android:fontFamily="sans-serif-medium"
+                android:gravity="center"
+                android:text="Nama Lengkap"
+                android:textColor="@color/profile_text_primary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
-        <!--Birth Info-->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_margin="5dp">
             <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="Tempat/Tgl Lahir :"
-                android:layout_weight="1"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
-            <TextView
-                android:id="@+id/birthPlaceTv"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Tempat"
-                android:textAlignment="viewEnd"/>
-            <TextView
-                android:id="@+id/birthDateTv"
+                android:id="@+id/emailTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:text="dd/MM/yyyy"
-                android:textAlignment="viewEnd"/>
-        </LinearLayout>
+                android:layout_marginTop="2dp"
+                android:gravity="center"
+                android:text="abc@example.com"
+                android:textColor="@color/profile_text_secondary"
+                android:textSize="12sp" />
 
-        <!--Phone-->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_margin="5dp">
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="Nomor Telepon :"
-                android:layout_weight="1"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
-            <TextView
-                android:id="@+id/phoneTv"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="1234567890"
-                android:textAlignment="viewEnd"/>
-        </LinearLayout>
-
-        <!--Component-->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_margin="5dp">
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="Komponen :"
-                android:layout_weight="1"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
-            <TextView
-                android:id="@+id/componentTv"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="Asal Komponen"
-                android:textAlignment="viewEnd"/>
-        </LinearLayout>
-
-        <!--Component-->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:layout_margin="5dp">
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:text="Password :"
-                android:layout_weight="1"
-                android:textColor="@color/black"
-                android:textStyle="bold"
-                android:textSize="12sp"/>
-            <TextView
+            <com.google.android.material.button.MaterialButton
                 android:id="@+id/passwordTv"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
+                android:layout_width="wrap_content"
+                android:layout_height="40dp"
+                android:layout_marginTop="10dp"
+                android:backgroundTint="@color/auth_button_start"
+                android:fontFamily="sans-serif-medium"
                 android:text="Ganti Password"
-                android:textAlignment="viewEnd"/>
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="13sp"
+                app:cornerRadius="12dp" />
+
         </LinearLayout>
-    </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
 
-    <Button
-        android:id="@+id/updateBtn"
-        android:layout_width="300dp"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/infoLl"
-        android:layout_marginTop="15dp"
-        android:layout_centerHorizontal="true"
-        android:background="@drawable/shape_button01"
-        android:text="Ubah Profil"/>
+    <!-- Scrollable Content Area -->
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/profileScroll"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:elevation="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/profileCardMcv">
 
-    <TextView
-        android:id="@+id/aboutAppTv"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_below="@id/updateBtn"
-        android:text="Tentang Aplikasi"
-        android:layout_centerHorizontal="true"
-        android:textColor="@color/black"
-        android:layout_marginTop="15dp"/>
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="20dp"
+            android:paddingEnd="20dp"
+            android:paddingBottom="24dp">
 
-</RelativeLayout>
+            <LinearLayout
+                android:id="@+id/infoLl"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:background="@drawable/bg_profile_main_card"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Informasi Personal"
+                    android:textColor="@color/profile_text_primary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_profile_info_item"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Alamat"
+                        android:textColor="@color/profile_label_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/addressTv"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="Alamat Rumah"
+                        android:textColor="@color/profile_value_text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_profile_info_item"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Tempat/Tgl Lahir"
+                        android:textColor="@color/profile_label_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:id="@+id/birthPlaceTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:maxWidth="120dp"
+                            android:text="Tempat"
+                            android:textColor="@color/profile_value_text"
+                            android:textSize="14sp" />
+
+                        <TextView
+                            android:id="@+id/birthDateTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="6dp"
+                            android:text="dd/MM/yyyy"
+                            android:textColor="@color/profile_value_text"
+                            android:textSize="14sp" />
+                    </LinearLayout>
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="10dp"
+                    android:background="@drawable/bg_profile_info_item"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Nomor Telepon"
+                        android:textColor="@color/profile_label_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/phoneTv"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="1234567890"
+                        android:textColor="@color/profile_value_text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_profile_info_item"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="12dp">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="Komponen"
+                        android:textColor="@color/profile_label_text"
+                        android:textSize="13sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/componentTv"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:gravity="end"
+                        android:text="Asal Komponen"
+                        android:textColor="@color/profile_value_text"
+                        android:textSize="14sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/updateBtn"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:backgroundTint="@color/auth_button_start"
+                android:fontFamily="sans-serif-medium"
+                android:text="Ubah Profil"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:cornerRadius="18dp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/logoutBtn"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="12dp"
+                android:backgroundTint="#D32F2F"
+                android:fontFamily="sans-serif-medium"
+                android:text="Keluar"
+                android:textAllCaps="false"
+                android:textColor="@color/white"
+                android:textSize="16sp"
+                app:cornerRadius="18dp" />
+
+            <TextView
+                android:id="@+id/aboutAppTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="14dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="44dp"
+                android:padding="6dp"
+                android:text="Tentang Aplikasi"
+                android:textColor="@color/auth_button_start"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

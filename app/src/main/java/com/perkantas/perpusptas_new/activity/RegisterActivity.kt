@@ -15,6 +15,7 @@ import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
+import com.perkantas.perpusptas_new.R
 
 class RegisterActivity : AppCompatActivity() {
     private lateinit var binding: ActivityRegisterBinding
@@ -36,6 +37,10 @@ class RegisterActivity : AppCompatActivity() {
         apiClient = ApiClient()
         sessionManager = SessionManager(this)
         networkHandler = NetworkHandler(this)
+
+        // Slide-up animation for form card
+        val slideUp = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up)
+        binding.formCard.startAnimation(slideUp)
 
         //handle click, back btn
         binding.backBtn.setOnClickListener {

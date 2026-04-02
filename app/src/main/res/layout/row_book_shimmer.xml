@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.cardview.widget.CardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="6dp"
+    android:layout_marginTop="8dp"
+    android:layout_marginEnd="6dp"
+    android:layout_marginBottom="4dp"
+    app:cardBackgroundColor="@color/home_card_bg"
+    app:cardCornerRadius="18dp"
+    app:cardElevation="3dp"
+    app:cardUseCompatPadding="true"
+    app:strokeColor="@color/home_card_stroke"
+    app:strokeWidth="1dp">
+
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="12dp">
+
+        <View
+            android:id="@+id/bookRl"
+            android:layout_width="96dp"
+            android:layout_height="136dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent"/>
+
+        <View
+            android:id="@+id/titleTv"
+            android:layout_width="0dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginEnd="16dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/bookRl"
+            app:layout_constraintTop_toTopOf="@id/bookRl"/>
+
+        <View
+            android:id="@+id/desc1"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginEnd="24dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/bookRl"
+            app:layout_constraintTop_toBottomOf="@id/titleTv"/>
+
+        <View
+            android:id="@+id/desc2"
+            android:layout_width="0dp"
+            android:layout_height="16dp"
+            android:layout_marginStart="12dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginEnd="70dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toEndOf="@id/bookRl"
+            app:layout_constraintTop_toBottomOf="@id/desc1"/>
+
+        <View
+            android:id="@+id/footerLeft"
+            android:layout_width="66dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="12dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintBottom_toBottomOf="@id/bookRl"
+            app:layout_constraintStart_toEndOf="@id/bookRl"/>
+
+        <View
+            android:id="@+id/footerCenter"
+            android:layout_width="72dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="10dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintBottom_toBottomOf="@id/footerLeft"
+            app:layout_constraintStart_toEndOf="@id/footerLeft"
+            app:layout_constraintTop_toTopOf="@id/footerLeft"/>
+
+        <View
+            android:layout_width="84dp"
+            android:layout_height="22dp"
+            android:background="@drawable/bg_home_shimmer_block"
+            app:layout_constraintBottom_toBottomOf="@id/footerLeft"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintTop_toTopOf="@id/footerLeft"/>
+
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</androidx.cardview.widget.CardView>

@@ -3,22 +3,22 @@
 
     <item
         android:id="@+id/navigation_library"
-        android:icon="@drawable/ic_library_white"
+        android:icon="@drawable/ic_nav_library_selector"
         android:title="Perpustakaan" />
 
     <item
         android:id="@+id/navigation_history"
-        android:icon="@drawable/ic_history_white"
+        android:icon="@drawable/ic_nav_history_selector"
         android:title="Riwayat" />
 
     <item
         android:id="@+id/navigation_notifications"
-        android:icon="@drawable/ic_notif_white"
+        android:icon="@drawable/ic_nav_notifications_selector"
         android:title="Notifikasi" />
 
     <item
         android:id="@+id/navigation_account"
-        android:icon="@drawable/ic_person_white"
-        android:title="Akun" />
+        android:icon="@drawable/ic_nav_account_selector"
+        android:title="Profil" />
 
 </menu>

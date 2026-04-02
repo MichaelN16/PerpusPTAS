@@ -5,7 +5,7 @@ import java.io.Serializable
 
 data class BookResponse(
     @SerializedName("success")
-    val success: Int,
+    val success: com.google.gson.JsonElement,
 
     @SerializedName("message")
     val message: String,
