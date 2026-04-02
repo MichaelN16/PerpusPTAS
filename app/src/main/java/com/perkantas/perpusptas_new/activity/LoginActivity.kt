@@ -33,6 +33,7 @@ class LoginActivity : AppCompatActivity() {
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
+    private lateinit var googleSignInClient: GoogleSignInClient
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -182,9 +183,27 @@ class LoginActivity : AppCompatActivity() {
             val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
             try {
                 val account = task.getResult(ApiException::class.java)
-                val idToken = account?.idToken
-                if (idToken != null) {
-                    loginWithGoogleBackend(idToken)
+                val googleIdToken = account?.idToken
+                if (googleIdToken != null) {
+                    // Sign into Firebase Auth first to get a Firebase ID Token
+                    val credential = com.google.firebase.auth.GoogleAuthProvider.getCredential(googleIdToken, null)
+                    com.google.firebase.auth.FirebaseAuth.getInstance()
+                        .signInWithCredential(credential)
+                        .addOnSuccessListener { authResult ->
+                            authResult.user?.getIdToken(true)?.addOnSuccessListener { tokenResult ->
+                                val firebaseIdToken = tokenResult.token
+                                if (firebaseIdToken != null) {
+                                    loginWithGoogleBackend(firebaseIdToken)
+                                } else {
+                                    networkHandler.showToast("Gagal mendapatkan Firebase ID Token")
+                                }
+                            }?.addOnFailureListener {
+                                networkHandler.showToast("Gagal mendapatkan token: ${it.message}")
+                            }
+                        }
+                        .addOnFailureListener { e ->
+                            networkHandler.showToast("Firebase auth gagal: ${e.message}")
+                        }
                 } else {
                     networkHandler.showToast("Gagal mendapatkan ID Token dari Google")
                 }

@@ -201,20 +201,27 @@
                 </LinearLayout>
 
                 <!-- Google Login Button -->
-                <Button
+                <com.google.android.material.button.MaterialButton
                     android:id="@+id/googleLoginBtn"
                     android:layout_width="match_parent"
-                    android:layout_height="52dp"
-                    android:background="@drawable/bg_input_modern"
+                    android:layout_height="56dp"
                     android:text="Masuk dengan Google"
-                    android:textColor="@color/auth_text_primary"
-                    android:textSize="14sp"
+                    android:textColor="#3C4043"
+                    android:textSize="15sp"
+                    android:letterSpacing="0.01"
                     android:textAllCaps="false"
                     android:fontFamily="sans-serif-medium"
-                    android:drawableStart="@drawable/ic_google"
-                    android:paddingStart="24dp"
-                    android:paddingEnd="24dp"
-                    android:stateListAnimator="@null" />
+                    app:icon="@drawable/ic_google"
+                    app:iconTint="@null"
+                    app:iconGravity="textStart"
+                    app:iconPadding="12dp"
+                    app:backgroundTint="@color/white"
+                    app:cornerRadius="12dp"
+                    app:rippleColor="#1F000000"
+                    app:strokeColor="#DADCE0"
+                    app:strokeWidth="1dp"
+                    android:stateListAnimator="@null"
+                    app:elevation="2dp" />
 
             </LinearLayout>
 
