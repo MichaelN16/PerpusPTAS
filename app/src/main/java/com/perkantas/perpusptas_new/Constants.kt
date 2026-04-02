@@ -4,6 +4,7 @@ object Constants {
     // WARNING: Do not commit local/test URLs to production. Use HTTPS and the production domain.
     const val BASE_URL = "https://perpustakaan.perkantas-semarang.org"
     const val LOGIN_URL = "/api/login"
+    const val LOGIN_GOOGLE_URL = "/api/login/google"
     const val REGISTER_URL = "/api/register"
     const val PROFILE_URL = "/api/myProfile"
     const val CATEGORY_URL = "/api/categories"

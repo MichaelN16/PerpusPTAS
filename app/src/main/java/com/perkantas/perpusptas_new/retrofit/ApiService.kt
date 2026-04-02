@@ -31,6 +31,10 @@ interface ApiService {
     @POST(Constants.LOGIN_URL)
     fun login (@Body request: LoginRequest): Call<LoginResponse>
 
+    //login with google
+    @POST(Constants.LOGIN_GOOGLE_URL)
+    fun loginGoogle (@Body request: com.perkantas.perpusptas_new.model.GoogleLoginRequest): Call<LoginResponse>
+
     //register
     @POST(Constants.REGISTER_URL)
     fun register(@Body request: RegisterRequest): Call<RegisterResponse>

@@ -12,7 +12,20 @@
           "package_name": "com.perkantas.perpusptas_new"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "1007786092249-tk6uaegstm3ili8bivf7q16iru3tjaj6.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.perkantas.perpusptas_new",
+            "certificate_hash": "4fac7653caac0656681655a0a47ce657385bb9ee"
+          }
+        },
+        {
+          "client_id": "1007786092249-ennkmhr95918vurpqtdbj2lkeu2um771.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyDvsCIfw9U1FvuSZ8u4o3gKbOc54hjX6ps"
@@ -20,7 +33,12 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1007786092249-ennkmhr95918vurpqtdbj2lkeu2um771.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
         }
       }
     }

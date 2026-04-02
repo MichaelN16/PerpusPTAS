@@ -18,6 +18,12 @@ import retrofit2.Callback
 import retrofit2.Response
 import com.google.firebase.messaging.FirebaseMessaging
 import com.perkantas.perpusptas_new.R
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions
+import com.google.android.gms.auth.api.signin.GoogleSignInClient
+import com.google.android.gms.common.api.ApiException
+import androidx.activity.result.contract.ActivityResultContracts
+import com.perkantas.perpusptas_new.model.GoogleLoginRequest
 
 class LoginActivity : AppCompatActivity() {
     private lateinit var binding: ActivityLoginBinding
@@ -40,6 +46,18 @@ class LoginActivity : AppCompatActivity() {
         // Slide-up animation for form card
         val slideUp = android.view.animation.AnimationUtils.loadAnimation(this, R.anim.slide_up)
         binding.formCard.startAnimation(slideUp)
+
+        // Setup Google Sign In
+        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+            .requestIdToken(getString(R.string.default_web_client_id))
+            .requestEmail()
+            .build()
+        googleSignInClient = GoogleSignIn.getClient(this, gso)
+
+        binding.googleLoginBtn.setOnClickListener {
+            val signInIntent = googleSignInClient.signInIntent
+            googleSignInLauncher.launch(signInIntent)
+        }
 
         //init progress dialog, will show while login User
         progressDialog = ProgressDialog(this)
@@ -156,6 +174,72 @@ class LoginActivity : AppCompatActivity() {
                     )
                 }
             })
+        }
+    }
+
+    private val googleSignInLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == RESULT_OK) {
+            val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+            try {
+                val account = task.getResult(ApiException::class.java)
+                val idToken = account?.idToken
+                if (idToken != null) {
+                    loginWithGoogleBackend(idToken)
+                } else {
+                    networkHandler.showToast("Gagal mendapatkan ID Token dari Google")
+                }
+            } catch (e: ApiException) {
+                networkHandler.showToast("Google sign in gagal: ${e.message}")
+            }
+        }
+    }
+
+    private fun loginWithGoogleBackend(idToken: String) {
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
+        progressDialog.setMessage("Mencoba Login dengan Google...")
+        progressDialog.show()
+
+        FirebaseMessaging.getInstance().token.addOnCompleteListener { task ->
+            val fcmToken = if (task.isSuccessful) task.result else sessionManager.fetchFcmToken()
+            
+            if (fcmToken != null) {
+                sessionManager.saveFcmToken(fcmToken)
+            }
+
+            apiClient.getApiService(this).loginGoogle(GoogleLoginRequest(idToken = idToken, fcmToken = fcmToken))
+                .enqueue(object : Callback<LoginResponse> {
+                    override fun onFailure(call: Call<LoginResponse>, t: Throwable) {
+                        progressDialog.dismiss()
+                        val errorMessage = networkHandler.handleNetworkError(t)
+                        networkHandler.showToast(errorMessage)
+                    }
+
+                    override fun onResponse(call: Call<LoginResponse>, response: Response<LoginResponse>) {
+                        networkHandler.handleResponse(
+                            response,
+                            onSuccess = { loginResponse ->
+                                if (loginResponse.dataLog?.authToken != null) {
+                                    sessionManager.saveDataLog(loginResponse.dataLog)
+                                    progressDialog.dismiss()
+                                    networkHandler.showToast("Berhasil masuk dengan Google, selamat datang " + loginResponse.dataLog.name)
+                                    startActivity(Intent(this@LoginActivity, MainActivity::class.java))
+                                    finish()
+                                } else {
+                                    progressDialog.dismiss()
+                                    networkHandler.showToast("Gagal masuk dengan akun Google")
+                                }
+                            },
+                            onError = { errorMessage ->
+                                progressDialog.dismiss()
+                                networkHandler.showToast(errorMessage)
+                            }
+                        )
+                    }
+                })
         }
     }
 }

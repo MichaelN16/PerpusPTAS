@@ -82,7 +82,11 @@ dependencies {
     // Shimmer effect for lazy loading
     implementation 'com.facebook.shimmer:shimmer:0.5.0'
 
-    // Firebase Cloud Messaging
+    // Firebase Cloud Messaging & Auth
     implementation platform('com.google.firebase:firebase-bom:33.1.2')
     implementation 'com.google.firebase:firebase-messaging-ktx'
+    implementation 'com.google.firebase:firebase-auth-ktx'
+    
+    // Google Sign In
+    implementation 'com.google.android.gms:play-services-auth:21.0.0'
 }

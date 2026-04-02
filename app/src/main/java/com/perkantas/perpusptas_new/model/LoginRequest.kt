@@ -12,3 +12,11 @@ data class LoginRequest(
     @SerializedName("fcm_token")
     var fcm_token: String? = null
 )
+
+data class GoogleLoginRequest(
+    @SerializedName("id_token")
+    var idToken: String,
+
+    @SerializedName("fcm_token")
+    var fcmToken: String? = null
+)
