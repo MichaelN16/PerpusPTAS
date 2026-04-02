@@ -2,20 +2,32 @@ package com.perkantas.perpusptas_new.activity
 
 import android.content.Intent
 import android.os.Bundle
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.widget.Button
+import android.widget.EditText
+import android.widget.ImageView
+import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
+import androidx.recyclerview.widget.LinearLayoutManager
 import com.bumptech.glide.Glide
+import com.google.android.material.button.MaterialButton
 import com.perkantas.perpusptas_new.Constants
 import com.perkantas.perpusptas_new.R
+import com.perkantas.perpusptas_new.adapter.AdapterReview
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityBookDetailBinding
 import com.perkantas.perpusptas_new.model.BookResponse
+import com.perkantas.perpusptas_new.model.DeleteReviewResponse
+import com.perkantas.perpusptas_new.model.MyReviewResponse
 import com.perkantas.perpusptas_new.model.ProfileCheckResponse
 import com.perkantas.perpusptas_new.model.RentRequest
 import com.perkantas.perpusptas_new.model.RentResponse
+import com.perkantas.perpusptas_new.model.ReviewRequest
+import com.perkantas.perpusptas_new.model.ReviewResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import retrofit2.Call
@@ -28,6 +40,10 @@ class BookDetailActivity : AppCompatActivity() {
     private lateinit var sessionManager: SessionManager
     private lateinit var networkHandler: NetworkHandler
     private lateinit var bookData: BookResponse.DataBook
+
+    private var reviewAdapter: AdapterReview? = null
+    private var myExistingReview: ReviewResponse.ReviewItem? = null
+    private var currentUserId: Int? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -42,6 +58,8 @@ class BookDetailActivity : AppCompatActivity() {
         if (sessionManager.isLoggedIn()) {
             // Fetch the user profile and book data
             userProfileCheck()
+            // Get current user ID for review ownership check
+            loadCurrentUserId()
         } else {
             // Redirect to the login screen
             startActivity(Intent(this, LoginActivity::class.java))
@@ -77,6 +95,17 @@ class BookDetailActivity : AppCompatActivity() {
         } else {
             binding.progressBar.visibility = View.GONE
         }
+
+        // Setup review section
+        setupReviewSection()
+
+        // Load reviews (public, no auth needed)
+        loadReviews(bookData.id)
+
+        // Load user's existing review if logged in
+        if (sessionManager.isLoggedIn()) {
+            loadMyReview(bookData.id)
+        }
     }
 
     override fun onResume() {
@@ -86,6 +115,287 @@ class BookDetailActivity : AppCompatActivity() {
             // Fetch the user profile again when activity resumes to reflect any profile updates
             userProfileCheck()
         }
+    }
+
+    private fun loadCurrentUserId() {
+        val userData = sessionManager.fetchUserData()
+        currentUserId = userData?.id
+    }
+
+    private fun setupReviewSection() {
+        // Setup RecyclerView
+        binding.reviewsRv.layoutManager = LinearLayoutManager(this)
+        binding.reviewsRv.isNestedScrollingEnabled = false
+
+        // Write review button
+        binding.writeReviewBtn.setOnClickListener {
+            if (sessionManager.isLoggedIn()) {
+                showAddReviewDialog()
+            } else {
+                networkHandler.showToast("Silakan login terlebih dahulu untuk menulis ulasan.")
+            }
+        }
+    }
+
+    private fun loadReviews(bookId: Int) {
+        apiClient.getApiService(this).getBookReviews(bookId)
+            .enqueue(object : Callback<ReviewResponse> {
+                override fun onResponse(
+                    call: Call<ReviewResponse>,
+                    response: Response<ReviewResponse>
+                ) {
+                    if (response.isSuccessful && response.body() != null) {
+                        val reviewData = response.body()!!.data
+                        if (reviewData != null) {
+                            updateReviewUI(reviewData)
+                        }
+                    }
+                }
+
+                override fun onFailure(call: Call<ReviewResponse>, t: Throwable) {
+                    // Silently fail for reviews - not critical
+                }
+            })
+    }
+
+    private fun updateReviewUI(data: ReviewResponse.ReviewData) {
+        // Update average rating text
+        binding.averageRatingTv.text = String.format("%.1f", data.averageRating)
+
+        // Update total reviews count
+        binding.totalReviewsTv.text = "${data.totalReviews} ulasan"
+
+        // Update average stars
+        val avgStars = listOf(
+            binding.avgStar1, binding.avgStar2, binding.avgStar3,
+            binding.avgStar4, binding.avgStar5
+        )
+        val roundedRating = Math.round(data.averageRating)
+        avgStars.forEachIndexed { index, imageView ->
+            if (index < roundedRating) {
+                imageView.setImageResource(R.drawable.ic_star_filled)
+            } else {
+                imageView.setImageResource(R.drawable.ic_star_empty)
+            }
+        }
+
+        // Update distribution bars
+        val total = data.totalReviews.coerceAtLeast(1)
+        val dist = data.distribution
+        binding.ratingBar5.progress = ((dist["5"] ?: 0) * 100) / total
+        binding.ratingBar4.progress = ((dist["4"] ?: 0) * 100) / total
+        binding.ratingBar3.progress = ((dist["3"] ?: 0) * 100) / total
+        binding.ratingBar2.progress = ((dist["2"] ?: 0) * 100) / total
+        binding.ratingBar1.progress = ((dist["1"] ?: 0) * 100) / total
+
+        // Update review list
+        if (data.reviews.isNotEmpty()) {
+            binding.emptyReviewTv.visibility = View.GONE
+            binding.reviewsRv.visibility = View.VISIBLE
+
+            if (reviewAdapter == null) {
+                reviewAdapter = AdapterReview(
+                    data.reviews,
+                    currentUserId,
+                    onDeleteClick = { review -> showDeleteConfirmation(review) }
+                )
+                binding.reviewsRv.adapter = reviewAdapter
+            } else {
+                reviewAdapter?.updateData(data.reviews)
+            }
+        } else {
+            binding.emptyReviewTv.visibility = View.VISIBLE
+            binding.reviewsRv.visibility = View.GONE
+        }
+    }
+
+    private fun loadMyReview(bookId: Int) {
+        apiClient.getApiService(this).getMyReview(bookId)
+            .enqueue(object : Callback<MyReviewResponse> {
+                override fun onResponse(
+                    call: Call<MyReviewResponse>,
+                    response: Response<MyReviewResponse>
+                ) {
+                    if (response.isSuccessful && response.body() != null) {
+                        myExistingReview = response.body()!!.data
+                        // Update button text if already reviewed
+                        if (myExistingReview != null) {
+                            binding.writeReviewBtn.text = "Edit Ulasan Saya"
+                        }
+                    }
+                }
+
+                override fun onFailure(call: Call<MyReviewResponse>, t: Throwable) {
+                    // Silently fail
+                }
+            })
+    }
+
+    private fun showAddReviewDialog() {
+        val dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_add_review, null)
+        val builder = AlertDialog.Builder(this)
+        builder.setView(dialogView)
+
+        val dialog = builder.create()
+        dialog.window?.setBackgroundDrawableResource(R.drawable.bg_dialog_rounded)
+        dialog.show()
+
+        // Get dialog views
+        val stars = listOf(
+            dialogView.findViewById<ImageView>(R.id.dialogStar1),
+            dialogView.findViewById<ImageView>(R.id.dialogStar2),
+            dialogView.findViewById<ImageView>(R.id.dialogStar3),
+            dialogView.findViewById<ImageView>(R.id.dialogStar4),
+            dialogView.findViewById<ImageView>(R.id.dialogStar5)
+        )
+        val ratingLabelTv = dialogView.findViewById<TextView>(R.id.ratingLabelTv)
+        val reviewEditText = dialogView.findViewById<EditText>(R.id.reviewEditText)
+        val charCountTv = dialogView.findViewById<TextView>(R.id.charCountTv)
+        val cancelBtn = dialogView.findViewById<MaterialButton>(R.id.cancelBtn)
+        val submitBtn = dialogView.findViewById<MaterialButton>(R.id.submitBtn)
+
+        var selectedRating = 0
+
+        val ratingLabels = arrayOf(
+            "Ketuk bintang untuk memberi rating",
+            "Sangat Buruk",
+            "Buruk",
+            "Cukup",
+            "Bagus",
+            "Sangat Bagus"
+        )
+
+        // Pre-fill if editing existing review
+        myExistingReview?.let { existing ->
+            selectedRating = existing.rating
+            reviewEditText.setText(existing.review ?: "")
+            charCountTv.text = "${existing.review?.length ?: 0}/1000"
+            ratingLabelTv.text = ratingLabels[selectedRating]
+            // Update stars
+            stars.forEachIndexed { index, iv ->
+                if (index < selectedRating) {
+                    iv.setImageResource(R.drawable.ic_star_filled)
+                } else {
+                    iv.setImageResource(R.drawable.ic_star_empty)
+                }
+            }
+        }
+
+        // Star click listeners
+        stars.forEachIndexed { index, imageView ->
+            imageView.setOnClickListener {
+                selectedRating = index + 1
+                ratingLabelTv.text = ratingLabels[selectedRating]
+                stars.forEachIndexed { i, iv ->
+                    if (i < selectedRating) {
+                        iv.setImageResource(R.drawable.ic_star_filled)
+                    } else {
+                        iv.setImageResource(R.drawable.ic_star_empty)
+                    }
+                }
+            }
+        }
+
+        // Character counter
+        reviewEditText.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                charCountTv.text = "${s?.length ?: 0}/1000"
+            }
+        })
+
+        // Cancel
+        cancelBtn.setOnClickListener {
+            dialog.dismiss()
+        }
+
+        // Submit
+        submitBtn.setOnClickListener {
+            if (selectedRating == 0) {
+                networkHandler.showToast("Silakan pilih rating bintang terlebih dahulu.")
+                return@setOnClickListener
+            }
+
+            val reviewText = reviewEditText.text.toString().trim().ifEmpty { null }
+            submitReview(bookData.id, selectedRating, reviewText)
+            dialog.dismiss()
+        }
+    }
+
+    private fun submitReview(bookId: Int, rating: Int, reviewText: String?) {
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
+        val request = ReviewRequest(bookId, rating, reviewText)
+        apiClient.getApiService(this).submitReview(request)
+            .enqueue(object : Callback<MyReviewResponse> {
+                override fun onResponse(
+                    call: Call<MyReviewResponse>,
+                    response: Response<MyReviewResponse>
+                ) {
+                    if (response.isSuccessful && response.body() != null) {
+                        networkHandler.showToast("Ulasan berhasil disimpan!")
+                        myExistingReview = response.body()!!.data
+                        binding.writeReviewBtn.text = "Edit Ulasan Saya"
+                        // Refresh reviews list
+                        loadReviews(bookId)
+                    } else {
+                        networkHandler.showToast("Gagal menyimpan ulasan. Silakan coba lagi.")
+                    }
+                }
+
+                override fun onFailure(call: Call<MyReviewResponse>, t: Throwable) {
+                    val errorMessage = networkHandler.handleNetworkError(t)
+                    networkHandler.showToast(errorMessage)
+                }
+            })
+    }
+
+    private fun showDeleteConfirmation(review: ReviewResponse.ReviewItem) {
+        AlertDialog.Builder(this)
+            .setTitle("Hapus Ulasan")
+            .setMessage("Apakah Anda yakin ingin menghapus ulasan Anda?")
+            .setPositiveButton("Hapus") { dialog, _ ->
+                deleteReview(review.id)
+                dialog.dismiss()
+            }
+            .setNegativeButton("Batal") { dialog, _ ->
+                dialog.dismiss()
+            }
+            .show()
+    }
+
+    private fun deleteReview(reviewId: Int) {
+        if (!networkHandler.hasNetworkConnection()) {
+            networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
+            return
+        }
+
+        apiClient.getApiService(this).deleteReview(reviewId)
+            .enqueue(object : Callback<DeleteReviewResponse> {
+                override fun onResponse(
+                    call: Call<DeleteReviewResponse>,
+                    response: Response<DeleteReviewResponse>
+                ) {
+                    if (response.isSuccessful) {
+                        networkHandler.showToast("Ulasan berhasil dihapus.")
+                        myExistingReview = null
+                        binding.writeReviewBtn.text = "Tulis Ulasan"
+                        // Refresh reviews
+                        loadReviews(bookData.id)
+                    } else {
+                        networkHandler.showToast("Gagal menghapus ulasan.")
+                    }
+                }
+
+                override fun onFailure(call: Call<DeleteReviewResponse>, t: Throwable) {
+                    val errorMessage = networkHandler.handleNetworkError(t)
+                    networkHandler.showToast(errorMessage)
+                }
+            })
     }
 
     private fun userProfileCheck() {

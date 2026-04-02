@@ -269,7 +269,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
-                android:layout_marginBottom="18dp"
                 app:cardBackgroundColor="@color/home_card_bg"
                 app:cardCornerRadius="22dp"
                 app:cardElevation="0dp"
@@ -302,6 +301,311 @@
                         android:text="Deskripsi buku..."
                         android:textColor="@color/home_text_secondary"
                         android:textSize="14sp" />
+                </LinearLayout>
+            </androidx.cardview.widget.CardView>
+
+            <!-- Review Section -->
+            <androidx.cardview.widget.CardView
+                android:id="@+id/reviewCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="18dp"
+                app:cardBackgroundColor="@color/home_card_bg"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:cardUseCompatPadding="false"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/synopsisCard">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <!-- Section header -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <TextView
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:fontFamily="sans-serif-medium"
+                            android:text="Ulasan Pengguna"
+                            android:textColor="@color/home_text_primary"
+                            android:textSize="18sp" />
+
+                        <TextView
+                            android:id="@+id/totalReviewsTv"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="0 ulasan"
+                            android:textColor="@color/home_text_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <!-- Average rating summary -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <!-- Big average number -->
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:gravity="center"
+                            android:orientation="vertical"
+                            android:paddingEnd="20dp">
+
+                            <TextView
+                                android:id="@+id/averageRatingTv"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="sans-serif-medium"
+                                android:text="0.0"
+                                android:textColor="@color/home_text_primary"
+                                android:textSize="40sp" />
+
+                            <!-- Average stars -->
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:orientation="horizontal">
+
+                                <ImageView
+                                    android:id="@+id/avgStar1"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:src="@drawable/ic_star_empty" />
+
+                                <ImageView
+                                    android:id="@+id/avgStar2"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="2dp"
+                                    android:src="@drawable/ic_star_empty" />
+
+                                <ImageView
+                                    android:id="@+id/avgStar3"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="2dp"
+                                    android:src="@drawable/ic_star_empty" />
+
+                                <ImageView
+                                    android:id="@+id/avgStar4"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="2dp"
+                                    android:src="@drawable/ic_star_empty" />
+
+                                <ImageView
+                                    android:id="@+id/avgStar5"
+                                    android:layout_width="16dp"
+                                    android:layout_height="16dp"
+                                    android:layout_marginStart="2dp"
+                                    android:src="@drawable/ic_star_empty" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <!-- Rating distribution bars -->
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+
+                            <!-- 5 stars -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="12dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="5"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
+
+                                <ProgressBar
+                                    android:id="@+id/ratingBar5"
+                                    style="@android:style/Widget.ProgressBar.Horizontal"
+                                    android:layout_width="0dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:max="100"
+                                    android:progress="0"
+                                    android:progressDrawable="@drawable/bg_rating_bar_progress" />
+                            </LinearLayout>
+
+                            <!-- 4 stars -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="12dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="4"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
+
+                                <ProgressBar
+                                    android:id="@+id/ratingBar4"
+                                    style="@android:style/Widget.ProgressBar.Horizontal"
+                                    android:layout_width="0dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:max="100"
+                                    android:progress="0"
+                                    android:progressDrawable="@drawable/bg_rating_bar_progress" />
+                            </LinearLayout>
+
+                            <!-- 3 stars -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="12dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="3"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
+
+                                <ProgressBar
+                                    android:id="@+id/ratingBar3"
+                                    style="@android:style/Widget.ProgressBar.Horizontal"
+                                    android:layout_width="0dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:max="100"
+                                    android:progress="0"
+                                    android:progressDrawable="@drawable/bg_rating_bar_progress" />
+                            </LinearLayout>
+
+                            <!-- 2 stars -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="12dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="2"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
+
+                                <ProgressBar
+                                    android:id="@+id/ratingBar2"
+                                    style="@android:style/Widget.ProgressBar.Horizontal"
+                                    android:layout_width="0dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:max="100"
+                                    android:progress="0"
+                                    android:progressDrawable="@drawable/bg_rating_bar_progress" />
+                            </LinearLayout>
+
+                            <!-- 1 star -->
+                            <LinearLayout
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="4dp"
+                                android:gravity="center_vertical"
+                                android:orientation="horizontal">
+
+                                <TextView
+                                    android:layout_width="12dp"
+                                    android:layout_height="wrap_content"
+                                    android:gravity="center"
+                                    android:text="1"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
+
+                                <ProgressBar
+                                    android:id="@+id/ratingBar1"
+                                    style="@android:style/Widget.ProgressBar.Horizontal"
+                                    android:layout_width="0dp"
+                                    android:layout_height="8dp"
+                                    android:layout_marginStart="6dp"
+                                    android:layout_weight="1"
+                                    android:max="100"
+                                    android:progress="0"
+                                    android:progressDrawable="@drawable/bg_rating_bar_progress" />
+                            </LinearLayout>
+                        </LinearLayout>
+                    </LinearLayout>
+
+                    <!-- Write review button -->
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/writeReviewBtn"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="48dp"
+                        android:layout_marginTop="18dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Tulis Ulasan"
+                        android:textAllCaps="false"
+                        android:textColor="@color/auth_button_start"
+                        android:textSize="14sp"
+                        app:cornerRadius="14dp"
+                        app:strokeColor="@color/auth_button_start"
+                        app:strokeWidth="1.5dp"
+                        app:icon="@drawable/ic_edit_white"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconTint="@color/auth_button_start" />
+
+                    <!-- Empty state text -->
+                    <TextView
+                        android:id="@+id/emptyReviewTv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:text="Belum ada ulasan. Jadilah yang pertama!"
+                        android:textColor="@color/home_text_muted"
+                        android:textSize="13sp"
+                        android:visibility="visible" />
+
+                    <!-- Review list -->
+                    <androidx.recyclerview.widget.RecyclerView
+                        android:id="@+id/reviewsRv"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:nestedScrollingEnabled="false"
+                        android:visibility="gone" />
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 

@@ -17,8 +17,13 @@ import com.perkantas.perpusptas_new.model.RegisterResponse
 import com.perkantas.perpusptas_new.model.RentHistoryResponse
 import com.perkantas.perpusptas_new.model.RentRequest
 import com.perkantas.perpusptas_new.model.RentResponse
+import com.perkantas.perpusptas_new.model.ReviewRequest
+import com.perkantas.perpusptas_new.model.ReviewResponse
+import com.perkantas.perpusptas_new.model.MyReviewResponse
+import com.perkantas.perpusptas_new.model.DeleteReviewResponse
 import retrofit2.Call
 import retrofit2.http.Body
+import retrofit2.http.DELETE
 import retrofit2.http.Field
 import retrofit2.http.FormUrlEncoded
 import retrofit2.http.GET
@@ -95,4 +100,25 @@ interface ApiService {
     fun passwordReset(
         @Field("email") email:String
     ) : Call<PasswordResetResponse>
+
+    // Book Reviews
+    @GET("${Constants.REVIEW_URL}/{book_id}")
+    fun getBookReviews(
+        @Path("book_id") bookId: Int
+    ): Call<ReviewResponse>
+
+    @POST(Constants.REVIEW_URL)
+    fun submitReview(
+        @Body request: ReviewRequest
+    ): Call<MyReviewResponse>
+
+    @GET("${Constants.REVIEW_URL}/{book_id}/my-review")
+    fun getMyReview(
+        @Path("book_id") bookId: Int
+    ): Call<MyReviewResponse>
+
+    @DELETE("${Constants.REVIEW_URL}/{review_id}")
+    fun deleteReview(
+        @Path("review_id") reviewId: Int
+    ): Call<DeleteReviewResponse>
 }

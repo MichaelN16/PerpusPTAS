@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:paddingVertical="14dp">
+
+    <!-- Divider top (hidden for first item) -->
+    <View
+        android:id="@+id/reviewDivider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginBottom="14dp"
+        android:background="@color/review_divider" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal">
+
+        <!-- Avatar circle with initial -->
+        <TextView
+            android:id="@+id/avatarTv"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_review_avatar"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="center"
+            android:text="A"
+            android:textColor="@color/review_avatar_text"
+            android:textSize="16sp" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <!-- User name -->
+            <TextView
+                android:id="@+id/userNameTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:fontFamily="sans-serif-medium"
+                android:maxLines="1"
+                android:text="Nama Pengguna"
+                android:textColor="@color/home_text_primary"
+                android:textSize="14sp" />
+
+            <!-- Stars + date row -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/star1"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:src="@drawable/ic_star_filled" />
+
+                <ImageView
+                    android:id="@+id/star2"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/ic_star_filled" />
+
+                <ImageView
+                    android:id="@+id/star3"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/ic_star_filled" />
+
+                <ImageView
+                    android:id="@+id/star4"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/ic_star_empty" />
+
+                <ImageView
+                    android:id="@+id/star5"
+                    android:layout_width="14dp"
+                    android:layout_height="14dp"
+                    android:layout_marginStart="1dp"
+                    android:src="@drawable/ic_star_empty" />
+
+                <TextView
+                    android:id="@+id/dateTv"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:text="01 Jan 2026"
+                    android:textColor="@color/review_text_date"
+                    android:textSize="11sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <!-- Delete button (only visible for own reviews) -->
+        <ImageButton
+            android:id="@+id/deleteBtn"
+            android:layout_width="32dp"
+            android:layout_height="32dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="Hapus"
+            android:padding="6dp"
+            android:src="@drawable/ic_delete_white"
+            android:tint="@color/review_delete_text"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <!-- Review text -->
+    <TextView
+        android:id="@+id/reviewTextTv"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:layout_marginStart="52dp"
+        android:lineSpacingExtra="3dp"
+        android:text="Ulasan buku..."
+        android:textColor="@color/home_text_secondary"
+        android:textSize="13sp" />
+</LinearLayout>

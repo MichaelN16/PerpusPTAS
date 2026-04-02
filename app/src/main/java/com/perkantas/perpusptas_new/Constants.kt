@@ -16,4 +16,6 @@ object Constants {
     const val NOTIFICATION_URL_READ = "/api/notifications/{id}"
     const val PASSWORD_CHANGE_URL = "/api/change-password-dummy"
     const val PASSWORD_RESET = "/api/forgot-password"
+    const val REVIEW_URL = "/api/reviews"
+    const val MY_REVIEW_URL = "/api/reviews/{book_id}/my-review"
 }

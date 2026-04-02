@@ -126,4 +126,17 @@
     <color name="notification_time_bg">#EAF2FF</color>
     <color name="notification_time_text">#2E5F9A</color>
     <color name="notification_progress">#1F5FB3</color>
+
+    <!-- Review/Rating palette -->
+    <color name="review_star_filled">#FFB300</color>
+    <color name="review_star_empty">#DCE6F4</color>
+    <color name="review_bar_bg">#EAF1FF</color>
+    <color name="review_bar_fill">#FFB300</color>
+    <color name="review_text_date">#7D8EA5</color>
+    <color name="review_avatar_bg">#E3EDFF</color>
+    <color name="review_avatar_text">#1E56AB</color>
+    <color name="review_divider">#EDF2FA</color>
+    <color name="review_input_bg">#F5F8FF</color>
+    <color name="review_input_stroke">#D1DDEF</color>
+    <color name="review_delete_text">#D32F2F</color>
 </resources>
