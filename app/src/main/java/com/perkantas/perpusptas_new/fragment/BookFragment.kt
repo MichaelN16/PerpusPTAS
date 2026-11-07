@@ -13,11 +13,14 @@ import androidx.fragment.app.Fragment
 import androidx.fragment.app.activityViewModels
 import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.recyclerview.widget.ConcatAdapter
 import androidx.recyclerview.widget.RecyclerView
 import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.activity.BookDetailActivity
 import com.perkantas.perpusptas_new.activity.VerificationActivity
 import com.perkantas.perpusptas_new.adapter.AdapterBook
+import com.perkantas.perpusptas_new.adapter.AdapterBookListHeader
+import com.perkantas.perpusptas_new.adapter.AdapterSections
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.shared.SharedSearchViewModel
 import com.perkantas.perpusptas_new.databinding.FragmentBookBinding
@@ -35,6 +38,9 @@ class BookFragment : Fragment() {
     private lateinit var apiClient:ApiClient
     private lateinit var sessionManager:SessionManager
     private lateinit var layoutManager: LinearLayoutManager
+    private lateinit var sectionAdapter: AdapterSections
+    private lateinit var bookListHeaderAdapter: AdapterBookListHeader
+    private lateinit var combinedAdapter: ConcatAdapter
     private lateinit var networkHandler: NetworkHandler
     private val sharedViewModel: SharedSearchViewModel by activityViewModels()
 
@@ -77,31 +83,28 @@ class BookFragment : Fragment() {
         layoutManager = LinearLayoutManager(activity)
         rvBook.layoutManager = layoutManager
 
+        sectionAdapter = AdapterSections { openBookDetail(it) }
+
         adapterBook = AdapterBook(arrayListOf(), arrayListOf(), object : AdapterBook.OnAdapterListener{
             override fun onClick(data: BookResponse.DataBook) {
-                if(sessionManager.isLoggedIn()){
-                    val intent = Intent(requireContext(), BookDetailActivity::class.java)
-                    intent.putExtra("dataBook", data)
-                    startActivity(intent)
-                } else {
-                    Toast.makeText(requireContext(), "Silahkan log in untuk menggunakan fitur ini", Toast.LENGTH_SHORT).show()
-                    startActivity(Intent(requireContext(), VerificationActivity::class.java))
-                }
+                openBookDetail(data)
             }
 
         })
 
-        rvBook.adapter = adapterBook
+        bookListHeaderAdapter = AdapterBookListHeader()
+        combinedAdapter = ConcatAdapter(sectionAdapter, bookListHeaderAdapter, adapterBook)
+        rvBook.adapter = combinedAdapter
 
         ///endless scrolling
         rvBook.addOnScrollListener(object : RecyclerView.OnScrollListener(){
             override fun onScrolled(recyclerView: RecyclerView, dx: Int, dy: Int) {
-                val visibleItemCount = layoutManager.childCount
-                val pastVisibleItem = layoutManager.findFirstVisibleItemPosition()
-                val total = adapterBook.itemCount
+                val lastVisiblePosition = layoutManager.findLastVisibleItemPosition()
+                val firstBookPosition = sectionAdapter.itemCount + bookListHeaderAdapter.itemCount
+                val lastBookPosition = firstBookPosition + adapterBook.itemCount - 1
 
                 if(!isLoading && page < totalPages){
-                    if (visibleItemCount + pastVisibleItem >= total){
+                    if (lastVisiblePosition >= lastBookPosition){
                         page++
                         loadBooks(false)
                     }
@@ -125,7 +128,20 @@ class BookFragment : Fragment() {
 
         setSwipeRefresh()
 
+        if (category == "Semua") loadSections()
+
         return binding.root
+    }
+
+    private fun openBookDetail(data: BookResponse.DataBook) {
+        if (sessionManager.isLoggedIn()) {
+            val intent = Intent(requireContext(), BookDetailActivity::class.java)
+            intent.putExtra("dataBook", data)
+            startActivity(intent)
+        } else {
+            Toast.makeText(requireContext(), "Silahkan log in untuk menggunakan fitur ini", Toast.LENGTH_SHORT).show()
+            startActivity(Intent(requireContext(), VerificationActivity::class.java))
+        }
     }
 
     private fun setSwipeRefresh() {
@@ -139,6 +155,33 @@ class BookFragment : Fragment() {
             page = 1
             loadBooks(true)
         }
+    }
+
+    private fun loadSections() {
+        if (!networkHandler.hasNetworkConnection()) return
+
+        apiClient.getApiService(requireContext()).getSections()
+            .enqueue(object : Callback<com.perkantas.perpusptas_new.model.SectionResponse> {
+                override fun onResponse(
+                    call: Call<com.perkantas.perpusptas_new.model.SectionResponse>,
+                    response: Response<com.perkantas.perpusptas_new.model.SectionResponse>
+                ) {
+                    networkHandler.handleResponse(
+                        response,
+                        onSuccess = { sectionResponse ->
+                            sectionAdapter.updateSections(sectionResponse.data)
+                        },
+                        onError = { networkHandler.showToast(it) }
+                    )
+                }
+
+                override fun onFailure(
+                    call: Call<com.perkantas.perpusptas_new.model.SectionResponse>,
+                    t: Throwable
+                ) {
+                    networkHandler.showToast(networkHandler.handleNetworkError(t))
+                }
+            })
     }
 
     override fun onResume() {

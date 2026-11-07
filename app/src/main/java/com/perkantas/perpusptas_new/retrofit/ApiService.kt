@@ -3,6 +3,7 @@ package com.perkantas.perpusptas_new.retrofit
 import com.perkantas.perpusptas_new.Constants
 import com.perkantas.perpusptas_new.model.BookResponse
 import com.perkantas.perpusptas_new.model.CategoryResponse
+import com.perkantas.perpusptas_new.model.SectionResponse
 import com.perkantas.perpusptas_new.model.LoginRequest
 import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.model.MyProfileRequest
@@ -65,6 +66,9 @@ interface ApiService {
     //get category for viewPager tab
     @GET(Constants.CATEGORY_URL)
     fun getCategories(): Call<CategoryResponse>
+
+    @GET(Constants.SECTION_URL)
+    fun getSections(): Call<SectionResponse>
 
     //update user info
     @POST(Constants.PROFILE_URL)
