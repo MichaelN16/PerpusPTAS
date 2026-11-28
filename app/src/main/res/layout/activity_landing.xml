@@ -33,8 +33,7 @@
             android:text="Perpus PTAS"
             android:textColor="@color/auth_text_primary"
             android:textSize="28sp"
-            android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.03" />
+            android:fontFamily="sans-serif-medium" />
 
         <!-- Welcome Text -->
         <TextView
@@ -65,7 +64,6 @@
             android:textSize="16sp"
             android:textAllCaps="false"
             android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.02"
             android:stateListAnimator="@null" />
 
         <Button
@@ -79,7 +77,6 @@
             android:textSize="16sp"
             android:textAllCaps="false"
             android:fontFamily="sans-serif-medium"
-            android:letterSpacing="0.02"
             android:stateListAnimator="@null" />
 
         <TextView

@@ -33,18 +33,18 @@
             android:layout_height="40dp"
             android:background="@drawable/bg_back_button_simple"
             android:contentDescription="Kembali"
-            android:padding="10dp"
+            android:padding="8dp"
             android:src="@drawable/ic_back_white"
             android:tint="@color/home_tab_selected_bg" />
 
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_marginStart="10dp"
+            android:layout_marginStart="12dp"
+            android:fontFamily="sans-serif-medium"
             android:text="Detail Buku"
             android:textColor="@color/white"
-            android:textSize="21sp"
-            android:textStyle="bold" />
+            android:textSize="21sp" />
     </LinearLayout>
 
     <androidx.core.widget.NestedScrollView
@@ -70,7 +70,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="26dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -144,7 +144,7 @@
                                     android:layout_height="wrap_content"
                                     android:background="@drawable/bg_book_category_chip"
                                     android:paddingHorizontal="12dp"
-                                    android:paddingVertical="7dp"
+                                    android:paddingVertical="4dp"
                                     android:text="Kategori"
                                     android:textColor="@color/home_category_text"
                                     android:textSize="12sp"
@@ -156,8 +156,9 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginStart="8dp"
                                     android:background="@drawable/bg_book_stock_chip"
+                                    android:fontFeatureSettings="tnum"
                                     android:paddingHorizontal="12dp"
-                                    android:paddingVertical="7dp"
+                                    android:paddingVertical="4dp"
                                     android:text="0"
                                     android:textColor="@color/home_stock_text"
                                     android:textSize="12sp"
@@ -190,8 +191,8 @@
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginTop="18dp"
-                        android:layout_marginBottom="14dp"
+                        android:layout_marginTop="16dp"
+                        android:layout_marginBottom="16dp"
                         android:background="@color/home_card_stroke" />
 
                     <TextView
@@ -237,7 +238,7 @@
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
+                            android:layout_marginTop="12dp"
                             android:orientation="horizontal">
 
                             <TextView
@@ -268,9 +269,9 @@
                 android:id="@+id/synopsisCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="16dp"
                 app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="22dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -296,9 +297,9 @@
                         android:id="@+id/descriptionTv"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="8dp"
                         android:lineSpacingExtra="4dp"
-                        android:text="Deskripsi buku..."
+                        android:text="Deskripsi buku"
                         android:textColor="@color/home_text_secondary"
                         android:textSize="14sp" />
                 </LinearLayout>
@@ -309,10 +310,10 @@
                 android:id="@+id/reviewCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
-                android:layout_marginBottom="18dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="16dp"
                 app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="22dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
                 app:layout_constraintEnd_toEndOf="parent"
@@ -345,6 +346,7 @@
                             android:id="@+id/totalReviewsTv"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFeatureSettings="tnum"
                             android:text="0 ulasan"
                             android:textColor="@color/home_text_muted"
                             android:textSize="12sp" />
@@ -371,6 +373,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:fontFamily="sans-serif-medium"
+                                android:fontFeatureSettings="tnum"
                                 android:text="0.0"
                                 android:textColor="@color/home_text_primary"
                                 android:textSize="40sp" />
@@ -572,13 +575,13 @@
                         style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                         android:layout_width="match_parent"
                         android:layout_height="48dp"
-                        android:layout_marginTop="18dp"
+                        android:layout_marginTop="16dp"
                         android:fontFamily="sans-serif-medium"
                         android:text="Tulis Ulasan"
                         android:textAllCaps="false"
                         android:textColor="@color/auth_button_start"
                         android:textSize="14sp"
-                        app:cornerRadius="14dp"
+                        app:cornerRadius="12dp"
                         app:strokeColor="@color/auth_button_start"
                         app:strokeWidth="1.5dp"
                         app:icon="@drawable/ic_edit_white"
@@ -593,7 +596,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:gravity="center"
-                        android:text="Belum ada ulasan. Jadilah yang pertama!"
+                        android:text="Belum ada ulasan. Jadilah yang pertama"
                         android:textColor="@color/home_text_muted"
                         android:textSize="13sp"
                         android:visibility="visible" />
@@ -618,7 +621,7 @@
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/home_card_bg"
         app:cardCornerRadius="0dp"
-        app:cardElevation="10dp"
+        app:cardElevation="2dp"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent">
@@ -629,8 +632,8 @@
             android:background="@color/home_card_bg"
             android:orientation="horizontal"
             android:paddingHorizontal="16dp"
-            android:paddingTop="14dp"
-            android:paddingBottom="20dp">
+            android:paddingTop="12dp"
+            android:paddingBottom="16dp">
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/rentBookBtn"
@@ -642,10 +645,10 @@
                 android:textAllCaps="false"
                 android:textColor="@color/white"
                 android:textSize="16sp"
-                app:cornerRadius="18dp"
+                app:cornerRadius="12dp"
                 app:icon="@drawable/ic_book_white"
                 app:iconGravity="textStart"
-                app:iconPadding="10dp" />
+                app:iconPadding="8dp" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

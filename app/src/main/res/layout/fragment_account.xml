@@ -26,7 +26,6 @@
         android:text="Profil Saya"
         android:textColor="@color/white"
         android:textSize="26sp"
-        android:textStyle="bold"
         android:elevation="8dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -35,7 +34,7 @@
         android:id="@+id/profileHeaderSubtitleTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         android:text="Kelola data personal dengan cepat dan nyaman"
         android:textColor="@color/profile_header_subtitle"
         android:textSize="14sp"
@@ -52,8 +51,8 @@
         android:layout_marginTop="120dp"
         android:layout_marginEnd="20dp"
         app:cardBackgroundColor="@color/profile_card_bg"
-        app:cardCornerRadius="24dp"
-        app:cardElevation="12dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp"
         app:strokeColor="@color/profile_card_stroke"
         app:strokeWidth="1dp"
         app:layout_constraintEnd_toEndOf="parent"
@@ -65,10 +64,7 @@
             android:layout_height="wrap_content"
             android:gravity="center_horizontal"
             android:orientation="vertical"
-            android:paddingStart="14dp"
-            android:paddingTop="14dp"
-            android:paddingEnd="14dp"
-            android:paddingBottom="14dp">
+            android:padding="16dp">
 
             <com.google.android.material.imageview.ShapeableImageView
                 android:id="@+id/profileIv"
@@ -89,16 +85,15 @@
                 android:gravity="center"
                 android:text="Nama Lengkap"
                 android:textColor="@color/profile_text_primary"
-                android:textSize="18sp"
-                android:textStyle="bold" />
+                android:textSize="18sp" />
 
             <TextView
                 android:id="@+id/emailTv"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
+                android:layout_marginTop="4dp"
                 android:gravity="center"
-                android:text="abc@example.com"
+                android:text="nama@perpusptas.org"
                 android:textColor="@color/profile_text_secondary"
                 android:textSize="12sp" />
 
@@ -106,7 +101,7 @@
                 android:id="@+id/passwordTv"
                 android:layout_width="wrap_content"
                 android:layout_height="40dp"
-                android:layout_marginTop="10dp"
+                android:layout_marginTop="12dp"
                 android:backgroundTint="@color/auth_button_start"
                 android:fontFamily="sans-serif-medium"
                 android:text="Ganti Password"

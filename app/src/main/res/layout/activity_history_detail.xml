@@ -12,10 +12,10 @@
         android:layout_width="0dp"
         android:layout_height="100dp"
         android:layout_marginStart="16dp"
-        android:layout_marginTop="14dp"
+        android:layout_marginTop="16dp"
         android:layout_marginEnd="16dp"
         android:background="@drawable/bg_history_header_card"
-        android:paddingHorizontal="14dp"
+        android:paddingHorizontal="16dp"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
@@ -27,7 +27,7 @@
             android:layout_centerVertical="true"
             android:background="@drawable/bg_back_button_simple"
             android:contentDescription="Kembali"
-            android:padding="10dp"
+            android:padding="8dp"
             android:src="@drawable/ic_back_white"
             android:tint="@color/home_tab_selected_bg" />
 
@@ -41,10 +41,10 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="Detail Peminjaman"
                 android:textColor="@android:color/white"
-                android:textSize="19sp"
-                android:textStyle="bold" />
+                android:textSize="19sp" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -79,7 +79,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
                 app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="18dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
                 <LinearLayout
@@ -112,19 +112,20 @@
                         android:id="@+id/titleTv"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="14dp"
+                        android:layout_marginTop="16dp"
+                        android:fontFamily="sans-serif-medium"
                         android:gravity="center"
                         android:maxLines="2"
                         android:text="Judul Buku"
                         android:textColor="@color/home_text_primary"
-                        android:textSize="20sp"
-                        android:textStyle="bold" />
+                        android:textSize="20sp" />
 
                     <TextView
                         android:id="@+id/bookIndTv"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
+                        android:layout_marginTop="4dp"
+                        android:fontFeatureSettings="tnum"
                         android:text="N/A"
                         android:textColor="@color/home_text_muted"
                         android:textSize="13sp" />
@@ -132,7 +133,7 @@
                     <LinearLayout
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:gravity="center"
                         android:orientation="horizontal">
 
@@ -141,12 +142,12 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:background="@drawable/bg_history_status_chip"
+                            android:fontFamily="sans-serif-medium"
                             android:paddingHorizontal="12dp"
-                            android:paddingVertical="5dp"
+                            android:paddingVertical="4dp"
                             android:text="Status"
                             android:textColor="@color/history_status_text"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textSize="12sp" />
 
                         <TextView
                             android:id="@+id/categoryTv"
@@ -154,12 +155,12 @@
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
                             android:background="@drawable/bg_history_category_chip"
+                            android:fontFamily="sans-serif-medium"
                             android:paddingHorizontal="12dp"
-                            android:paddingVertical="5dp"
+                            android:paddingVertical="4dp"
                             android:text="Kategori"
                             android:textColor="@color/history_category_text"
-                            android:textSize="12sp"
-                            android:textStyle="bold" />
+                            android:textSize="12sp" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -168,7 +169,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="@color/home_card_bg"
-                app:cardCornerRadius="18dp"
+                app:cardCornerRadius="16dp"
                 app:cardElevation="2dp">
 
                 <LinearLayout
@@ -180,15 +181,15 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
                         android:text="Timeline Peminjaman"
                         android:textColor="@color/home_text_primary"
-                        android:textSize="16sp"
-                        android:textStyle="bold" />
+                        android:textSize="16sp" />
 
                     <View
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:background="@color/history_empty_stroke" />
 
                     <TextView
@@ -232,16 +233,17 @@
                             android:id="@+id/rentTv"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
                             android:text="N/A"
                             android:textColor="@color/home_text_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -258,16 +260,17 @@
                             android:id="@+id/dueTv"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
                             android:text="N/A"
                             android:textColor="@color/home_text_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textSize="13sp" />
                     </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
+                        android:layout_marginTop="12dp"
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
@@ -284,10 +287,11 @@
                             android:id="@+id/returnTv"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
+                            android:fontFeatureSettings="tnum"
                             android:text="N/A"
                             android:textColor="@color/home_text_primary"
-                            android:textSize="13sp"
-                            android:textStyle="bold" />
+                            android:textSize="13sp" />
                     </LinearLayout>
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
@@ -300,14 +304,14 @@
         android:layout_height="wrap_content"
         android:layout_marginStart="16dp"
         android:layout_marginEnd="16dp"
-        android:layout_marginBottom="14dp"
+        android:layout_marginBottom="16dp"
         android:background="@drawable/bg_history_empty_state"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
         android:padding="12dp"
-        android:text="Harap kembalikan buku tepat waktu!"
+        android:text="Harap kembalikan buku tepat waktu"
         android:textColor="@color/home_text_secondary"
         android:textSize="14sp"
-        android:textStyle="bold"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent" />

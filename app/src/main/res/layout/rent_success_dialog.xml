@@ -3,7 +3,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:padding="15dp">
+    android:padding="24dp">
 
     <ImageView
         android:id="@+id/image_success"
@@ -16,28 +16,28 @@
         android:id="@+id/text_success_message"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Pengajuan Berhasil!"
+        android:text="Pengajuan Berhasil"
         android:textSize="18sp"
         android:layout_gravity="center"
         android:textColor="@android:color/black"
         android:layout_marginTop="16dp"
-        android:textStyle="bold"/>
+        android:fontFamily="sans-serif-medium"/>
 
     <TextView
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Silahkan konfirmasi kepada staff kantor untuk mengambil buku. Cek pada halaman Riwayat untuk informasi lebih lengkap"
+        android:text="Silakan konfirmasi kepada staf kantor untuk mengambil buku. Cek pada halaman Riwayat untuk informasi lebih lengkap."
         android:textSize="15sp"
         android:layout_gravity="center"
         android:textAlignment="center"
         android:textColor="@android:color/black"
-        android:layout_marginTop="5dp"/>
+        android:layout_marginTop="8dp"/>
     <Button
         android:id="@+id/confirmBtn"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Konfirmasi"
-        android:layout_marginTop="18dp"
+        android:layout_marginTop="16dp"
         android:layout_gravity="center"/>
 
 </LinearLayout>

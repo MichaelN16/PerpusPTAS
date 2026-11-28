@@ -1,6 +1,6 @@
 <resources>
     <string name="app_name">Perpustakaan Perkantas Semarang</string>
-    <string name="new_user_signup">Belum Memiliki Akun? Silahkan Daftar!</string>
+    <string name="new_user_signup">Belum memiliki akun? Silakan daftar</string>
     <string name="selected_item">Komponen :</string>
 
     <string-array name="komponen">

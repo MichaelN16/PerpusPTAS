@@ -23,7 +23,7 @@
         android:text="Halo, User"
         android:textColor="@color/white"
         android:textSize="22sp"
-        android:textStyle="bold"
+        android:fontFamily="sans-serif-medium"
         android:layout_marginStart="24dp"
         android:layout_marginTop="36dp"
         app:layout_constraintStart_toStartOf="parent"
@@ -34,10 +34,9 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Mau pinjam buku apa hari ini?"
-        android:textColor="@color/white"
-        android:alpha="0.9"
+        android:textColor="@color/history_header_subtitle"
         android:textSize="14sp"
-        android:layout_marginTop="6dp"
+        android:layout_marginTop="4dp"
         app:layout_constraintStart_toStartOf="@id/welcomeTv"
         app:layout_constraintTop_toBottomOf="@id/welcomeTv"/>
 
@@ -58,8 +57,8 @@
             android:text="Jelajahi Kategori"
             android:textColor="@color/home_text_primary"
             android:textSize="16sp"
-            android:textStyle="bold"
-            android:layout_marginTop="42dp"
+            android:fontFamily="sans-serif-medium"
+            android:layout_marginTop="40dp"
             android:layout_marginStart="24dp"
             app:layout_constraintTop_toTopOf="parent"
             app:layout_constraintStart_toStartOf="parent"/>
@@ -90,7 +89,7 @@
             android:id="@+id/viewPager"
             android:layout_width="match_parent"
             android:layout_height="0dp"
-            android:layout_marginTop="6dp"
+            android:layout_marginTop="8dp"
             app:layout_constraintTop_toBottomOf="@id/tabLayout"
             app:layout_constraintBottom_toBottomOf="parent"/>
             
@@ -102,8 +101,8 @@
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:layout_marginHorizontal="24dp"
-        app:cardCornerRadius="28dp"
-        app:cardElevation="8dp"
+        app:cardCornerRadius="16dp"
+        app:cardElevation="2dp"
         app:cardBackgroundColor="@color/home_card_bg"
         app:layout_constraintTop_toTopOf="@id/surfaceBg"
         app:layout_constraintBottom_toTopOf="@id/surfaceBg">
@@ -113,11 +112,11 @@
             android:layout_height="match_parent"
             android:orientation="horizontal"
             android:gravity="center_vertical"
-            android:paddingHorizontal="20dp">
+            android:paddingHorizontal="16dp">
 
             <ImageView
-                android:layout_width="22dp"
-                android:layout_height="22dp"
+                android:layout_width="20dp"
+                android:layout_height="20dp"
                 android:src="@drawable/ic_search_gray"
                 app:tint="@color/auth_gradient_start"/>
 
@@ -127,11 +126,11 @@
                 android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:background="@null"
-                android:hint="Cari judul buku..."
+                android:hint="Cari judul buku"
                 android:textColor="@color/home_text_primary"
                 android:textColorHint="@color/home_text_muted"
                 android:textSize="15sp"
-                android:layout_marginStart="14dp"
+                android:layout_marginStart="12dp"
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"/>
