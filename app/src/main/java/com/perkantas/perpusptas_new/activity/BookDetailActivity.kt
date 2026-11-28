@@ -80,8 +80,31 @@ class BookDetailActivity : AppCompatActivity() {
         binding.categoryTv.text = bookData.category
         binding.authorTv.text = bookData.author
         binding.publisherTv.text = bookData.publisher
-        binding.stockTv.text = bookData.stock.toString()
+        if (bookData.stock > 0) {
+            binding.stockTv.text = "Tersedia: ${bookData.stock}"
+        } else {
+            binding.stockTv.text = "Stok habis"
+            binding.stockTv.setTextColor(getColor(R.color.review_delete_text))
+            binding.rentBookBtn.isEnabled = false
+            binding.rentBookBtn.alpha = 0.55f
+            binding.rentBookBtn.text = "Stok Sedang Kosong"
+        }
+
         binding.descriptionTv.text = bookData.bookDesc
+        var isSynopsisExpanded = false
+        binding.descriptionTv.post {
+            val layout = binding.descriptionTv.layout
+            val isEllipsized = layout != null && layout.lineCount > 0 &&
+                layout.getEllipsisCount(layout.lineCount - 1) > 0
+            if (isEllipsized || binding.descriptionTv.lineCount > 4) {
+                binding.toggleSynopsisTv.visibility = View.VISIBLE
+            }
+        }
+        binding.toggleSynopsisTv.setOnClickListener {
+            isSynopsisExpanded = !isSynopsisExpanded
+            binding.descriptionTv.maxLines = if (isSynopsisExpanded) Int.MAX_VALUE else 4
+            binding.toggleSynopsisTv.text = if (isSynopsisExpanded) "Tutup" else "Baca selengkapnya"
+        }
 
         // Use Glide to load the book cover asynchronously
         Glide.with(this)
@@ -182,11 +205,21 @@ class BookDetailActivity : AppCompatActivity() {
         // Update distribution bars
         val total = data.totalReviews.coerceAtLeast(1)
         val dist = data.distribution
-        binding.ratingBar5.progress = ((dist["5"] ?: 0) * 100) / total
-        binding.ratingBar4.progress = ((dist["4"] ?: 0) * 100) / total
-        binding.ratingBar3.progress = ((dist["3"] ?: 0) * 100) / total
-        binding.ratingBar2.progress = ((dist["2"] ?: 0) * 100) / total
-        binding.ratingBar1.progress = ((dist["1"] ?: 0) * 100) / total
+        val count5 = dist["5"] ?: 0
+        val count4 = dist["4"] ?: 0
+        val count3 = dist["3"] ?: 0
+        val count2 = dist["2"] ?: 0
+        val count1 = dist["1"] ?: 0
+        binding.ratingBar5.progress = (count5 * 100) / total
+        binding.ratingBar4.progress = (count4 * 100) / total
+        binding.ratingBar3.progress = (count3 * 100) / total
+        binding.ratingBar2.progress = (count2 * 100) / total
+        binding.ratingBar1.progress = (count1 * 100) / total
+        binding.ratingCount5Tv.text = count5.toString()
+        binding.ratingCount4Tv.text = count4.toString()
+        binding.ratingCount3Tv.text = count3.toString()
+        binding.ratingCount2Tv.text = count2.toString()
+        binding.ratingCount1Tv.text = count1.toString()
 
         // Update review list
         if (data.reviews.isNotEmpty()) {

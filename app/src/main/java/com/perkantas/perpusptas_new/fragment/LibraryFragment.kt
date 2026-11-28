@@ -1,6 +1,10 @@
 package com.perkantas.perpusptas_new.fragment
 
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
+import android.text.Editable
+import android.text.TextWatcher
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -34,6 +38,8 @@ class LibraryFragment : Fragment() {
     private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
     private val sharedViewModel: SharedSearchViewModel by activityViewModels()
+    private val searchHandler = Handler(Looper.getMainLooper())
+    private var searchRunnable: Runnable? = null
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
@@ -47,17 +53,44 @@ class LibraryFragment : Fragment() {
         networkHandler = NetworkHandler(requireContext())
 
         val fullName = sessionManager.fetchDataLog().name.trim()
-        binding.welcomeTv.text = if (fullName.isNotEmpty()) {
-            "Halo, $fullName"
+        binding.welcomeTv.text = "Perpustakaan"
+        binding.subtitleTv.text = if (fullName.isNotEmpty()) {
+            "$fullName · Koleksi Perkantas Semarang"
         } else {
-            "Halo, User"
+            "Koleksi Perkantas Semarang"
         }
 
         viewPager = binding.viewPager
         tabLayout = binding.tabLayout
 
+        binding.clearSearchBtn.setOnClickListener {
+            binding.searchEt.text?.clear()
+            searchRunnable?.let { searchHandler.removeCallbacks(it) }
+            sharedViewModel.setSearchQuery("")
+        }
+
+        binding.searchEt.addTextChangedListener(object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
+                val hasText = !s.isNullOrBlank()
+                binding.clearSearchBtn.visibility = if (hasText) View.VISIBLE else View.GONE
+            }
+            override fun afterTextChanged(s: Editable?) {
+                searchRunnable?.let { searchHandler.removeCallbacks(it) }
+                val query = s?.toString()?.trim().orEmpty()
+                searchRunnable = Runnable {
+                    sharedViewModel.setSearchQuery(query)
+                    if (query.isNotEmpty() && viewPager.currentItem != 0) {
+                        viewPager.currentItem = 0
+                    }
+                }
+                searchHandler.postDelayed(searchRunnable!!, 300L)
+            }
+        })
+
         binding.searchEt.setOnEditorActionListener { _, actionId, _ ->
             if (actionId == EditorInfo.IME_ACTION_SEARCH) {
+                searchRunnable?.let { searchHandler.removeCallbacks(it) }
                 performSearch()
                 true
             } else {

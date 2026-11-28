@@ -11,7 +11,7 @@
     <View
         android:id="@+id/headerBg"
         android:layout_width="match_parent"
-        android:layout_height="200dp"
+        android:layout_height="176dp"
         android:background="@drawable/bg_home_header_gradient"
         app:layout_constraintTop_toTopOf="parent"/>
 
@@ -20,12 +20,12 @@
         android:id="@+id/welcomeTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Halo, User"
+        android:text="Perpustakaan"
         android:textColor="@color/white"
         android:textSize="22sp"
         android:fontFamily="sans-serif-medium"
         android:layout_marginStart="24dp"
-        android:layout_marginTop="36dp"
+        android:layout_marginTop="28dp"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent"/>
 
@@ -33,7 +33,7 @@
         android:id="@+id/subtitleTv"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:text="Mau pinjam buku apa hari ini?"
+        android:text="Koleksi Perkantas Semarang"
         android:textColor="@color/history_header_subtitle"
         android:textSize="14sp"
         android:layout_marginTop="4dp"
@@ -45,7 +45,7 @@
         android:id="@+id/surfaceBg"
         android:layout_width="match_parent"
         android:layout_height="0dp"
-        android:layout_marginTop="140dp"
+        android:layout_marginTop="120dp"
         android:background="@drawable/bg_library_unified_surface"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent">
@@ -134,6 +134,17 @@
                 android:imeOptions="actionSearch"
                 android:inputType="text"
                 android:maxLines="1"/>
+
+            <ImageButton
+                android:id="@+id/clearSearchBtn"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Hapus pencarian"
+                android:padding="8dp"
+                android:src="@android:drawable/ic_menu_close_clear_cancel"
+                android:visibility="gone"
+                app:tint="@color/home_text_muted" />
         </LinearLayout>
     </androidx.cardview.widget.CardView>
 

@@ -29,11 +29,11 @@
 
         <ImageButton
             android:id="@+id/backBtn"
-            android:layout_width="40dp"
-            android:layout_height="40dp"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
             android:background="@drawable/bg_back_button_simple"
             android:contentDescription="Kembali"
-            android:padding="8dp"
+            android:padding="12dp"
             android:src="@drawable/ic_back_white"
             android:tint="@color/home_tab_selected_bg" />
 
@@ -64,7 +64,7 @@
             android:paddingHorizontal="20dp"
             android:paddingBottom="12dp">
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/infoCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -73,6 +73,8 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
+                app:strokeColor="@color/home_card_stroke"
+                app:strokeWidth="1dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toTopOf="parent">
@@ -136,7 +138,7 @@
                                 android:layout_width="match_parent"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="12dp"
-                                android:orientation="horizontal">
+                                android:orientation="vertical">
 
                                 <TextView
                                     android:id="@+id/categoryTv"
@@ -154,7 +156,7 @@
                                     android:id="@+id/stockTv"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="8dp"
+                                    android:layout_marginTop="8dp"
                                     android:background="@drawable/bg_book_stock_chip"
                                     android:fontFeatureSettings="tnum"
                                     android:paddingHorizontal="12dp"
@@ -169,7 +171,7 @@
                                 android:id="@+id/bookIndLabelTv"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="16dp"
+                                android:layout_marginTop="12dp"
                                 android:text="Kode Buku"
                                 android:textColor="@color/home_text_muted"
                                 android:textSize="12sp" />
@@ -263,9 +265,9 @@
                         </LinearLayout>
                     </LinearLayout>
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/synopsisCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -274,6 +276,8 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
+                app:strokeColor="@color/home_card_stroke"
+                app:strokeWidth="1dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/infoCard">
@@ -298,15 +302,29 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
+                        android:ellipsize="end"
                         android:lineSpacingExtra="4dp"
+                        android:maxLines="4"
                         android:text="Deskripsi buku"
                         android:textColor="@color/home_text_secondary"
                         android:textSize="14sp" />
+
+                    <TextView
+                        android:id="@+id/toggleSynopsisTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:paddingVertical="4dp"
+                        android:text="Baca selengkapnya"
+                        android:textColor="@color/history_status_text"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
             <!-- Review Section -->
-            <androidx.cardview.widget.CardView
+            <com.google.android.material.card.MaterialCardView
                 android:id="@+id/reviewCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -316,6 +334,8 @@
                 app:cardCornerRadius="16dp"
                 app:cardElevation="0dp"
                 app:cardUseCompatPadding="false"
+                app:strokeColor="@color/home_card_stroke"
+                app:strokeWidth="1dp"
                 app:layout_constraintEnd_toEndOf="parent"
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/synopsisCard">
@@ -438,6 +458,7 @@
                                 <TextView
                                     android:layout_width="12dp"
                                     android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
                                     android:gravity="center"
                                     android:text="5"
                                     android:textColor="@color/home_text_muted"
@@ -448,11 +469,23 @@
                                     style="@android:style/Widget.ProgressBar.Horizontal"
                                     android:layout_width="0dp"
                                     android:layout_height="8dp"
-                                    android:layout_marginStart="6dp"
+                                    android:layout_marginStart="8dp"
                                     android:layout_weight="1"
                                     android:max="100"
                                     android:progress="0"
                                     android:progressDrawable="@drawable/bg_rating_bar_progress" />
+
+                                <TextView
+                                    android:id="@+id/ratingCount5Tv"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="end"
+                                    android:minWidth="20dp"
+                                    android:text="0"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
                             </LinearLayout>
 
                             <!-- 4 stars -->
@@ -466,6 +499,7 @@
                                 <TextView
                                     android:layout_width="12dp"
                                     android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
                                     android:gravity="center"
                                     android:text="4"
                                     android:textColor="@color/home_text_muted"
@@ -476,11 +510,23 @@
                                     style="@android:style/Widget.ProgressBar.Horizontal"
                                     android:layout_width="0dp"
                                     android:layout_height="8dp"
-                                    android:layout_marginStart="6dp"
+                                    android:layout_marginStart="8dp"
                                     android:layout_weight="1"
                                     android:max="100"
                                     android:progress="0"
                                     android:progressDrawable="@drawable/bg_rating_bar_progress" />
+
+                                <TextView
+                                    android:id="@+id/ratingCount4Tv"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="end"
+                                    android:minWidth="20dp"
+                                    android:text="0"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
                             </LinearLayout>
 
                             <!-- 3 stars -->
@@ -494,6 +540,7 @@
                                 <TextView
                                     android:layout_width="12dp"
                                     android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
                                     android:gravity="center"
                                     android:text="3"
                                     android:textColor="@color/home_text_muted"
@@ -504,11 +551,23 @@
                                     style="@android:style/Widget.ProgressBar.Horizontal"
                                     android:layout_width="0dp"
                                     android:layout_height="8dp"
-                                    android:layout_marginStart="6dp"
+                                    android:layout_marginStart="8dp"
                                     android:layout_weight="1"
                                     android:max="100"
                                     android:progress="0"
                                     android:progressDrawable="@drawable/bg_rating_bar_progress" />
+
+                                <TextView
+                                    android:id="@+id/ratingCount3Tv"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="end"
+                                    android:minWidth="20dp"
+                                    android:text="0"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
                             </LinearLayout>
 
                             <!-- 2 stars -->
@@ -522,6 +581,7 @@
                                 <TextView
                                     android:layout_width="12dp"
                                     android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
                                     android:gravity="center"
                                     android:text="2"
                                     android:textColor="@color/home_text_muted"
@@ -532,11 +592,23 @@
                                     style="@android:style/Widget.ProgressBar.Horizontal"
                                     android:layout_width="0dp"
                                     android:layout_height="8dp"
-                                    android:layout_marginStart="6dp"
+                                    android:layout_marginStart="8dp"
                                     android:layout_weight="1"
                                     android:max="100"
                                     android:progress="0"
                                     android:progressDrawable="@drawable/bg_rating_bar_progress" />
+
+                                <TextView
+                                    android:id="@+id/ratingCount2Tv"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="end"
+                                    android:minWidth="20dp"
+                                    android:text="0"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
                             </LinearLayout>
 
                             <!-- 1 star -->
@@ -550,6 +622,7 @@
                                 <TextView
                                     android:layout_width="12dp"
                                     android:layout_height="wrap_content"
+                                    android:fontFeatureSettings="tnum"
                                     android:gravity="center"
                                     android:text="1"
                                     android:textColor="@color/home_text_muted"
@@ -560,11 +633,23 @@
                                     style="@android:style/Widget.ProgressBar.Horizontal"
                                     android:layout_width="0dp"
                                     android:layout_height="8dp"
-                                    android:layout_marginStart="6dp"
+                                    android:layout_marginStart="8dp"
                                     android:layout_weight="1"
                                     android:max="100"
                                     android:progress="0"
                                     android:progressDrawable="@drawable/bg_rating_bar_progress" />
+
+                                <TextView
+                                    android:id="@+id/ratingCount1Tv"
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_marginStart="8dp"
+                                    android:fontFeatureSettings="tnum"
+                                    android:gravity="end"
+                                    android:minWidth="20dp"
+                                    android:text="0"
+                                    android:textColor="@color/home_text_muted"
+                                    android:textSize="11sp" />
                             </LinearLayout>
                         </LinearLayout>
                     </LinearLayout>
@@ -610,7 +695,7 @@
                         android:nestedScrollingEnabled="false"
                         android:visibility="gone" />
                 </LinearLayout>
-            </androidx.cardview.widget.CardView>
+            </com.google.android.material.card.MaterialCardView>
 
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>

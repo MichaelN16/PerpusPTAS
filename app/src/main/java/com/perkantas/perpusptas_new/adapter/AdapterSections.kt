@@ -1,6 +1,7 @@
 package com.perkantas.perpusptas_new.adapter
 
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.ViewGroup
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
@@ -30,6 +31,19 @@ class AdapterSections(
         holder.binding.sectionBooksRv.adapter = AdapterSectionBook(listener).apply {
             updateBooks(section.books)
         }
+        holder.binding.sectionBooksRv.addOnItemTouchListener(object : RecyclerView.OnItemTouchListener {
+            override fun onInterceptTouchEvent(rv: RecyclerView, e: MotionEvent): Boolean {
+                when (e.actionMasked) {
+                    MotionEvent.ACTION_DOWN, MotionEvent.ACTION_MOVE -> {
+                        rv.parent?.requestDisallowInterceptTouchEvent(true)
+                    }
+                }
+                return false
+            }
+
+            override fun onTouchEvent(rv: RecyclerView, e: MotionEvent) {}
+            override fun onRequestDisallowInterceptTouchEvent(disallowIntercept: Boolean) {}
+        })
     }
 
     override fun getItemCount(): Int = sections.size
