@@ -53,12 +53,12 @@ class LibraryFragment : Fragment() {
         networkHandler = NetworkHandler(requireContext())
 
         val fullName = sessionManager.fetchDataLog().name.trim()
-        binding.welcomeTv.text = "Perpustakaan"
-        binding.subtitleTv.text = if (fullName.isNotEmpty()) {
-            "$fullName · Koleksi Perkantas Semarang"
+        binding.welcomeTv.text = if (fullName.isNotEmpty()) {
+            "Halo, $fullName"
         } else {
-            "Koleksi Perkantas Semarang"
+            "Halo, Sahabat PTAS"
         }
+        binding.subtitleTv.text = "Temukan buku bacaan untuk hari ini"
 
         viewPager = binding.viewPager
         tabLayout = binding.tabLayout

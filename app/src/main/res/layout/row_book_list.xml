@@ -68,27 +68,17 @@
             android:maxLines="2"
             android:ellipsize="end"
             android:layout_marginTop="4dp"
-            app:layout_constraintBottom_toTopOf="@id/stockTv"
+            app:layout_constraintBottom_toTopOf="@id/stockCountTv"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="@id/titleTv"
             app:layout_constraintTop_toBottomOf="@id/titleTv"
             app:layout_constraintVertical_bias="0"/>
 
         <TextView
-            android:id="@+id/stockTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Stok"
-            android:textColor="@color/home_text_muted"
-            android:textSize="12sp"
-            app:layout_constraintBottom_toBottomOf="@id/bookRl"
-            app:layout_constraintStart_toStartOf="@id/titleTv"/>
-
-        <TextView
             android:id="@+id/stockCountTv"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="N/A"
+            android:text="Tersedia 0"
             android:textColor="@color/home_stock_text"
             android:textSize="12sp"
             android:fontFamily="sans-serif-medium"
@@ -98,44 +88,49 @@
             android:paddingTop="4dp"
             android:paddingEnd="8dp"
             android:paddingBottom="4dp"
-            android:layout_marginStart="8dp"
-            app:layout_constraintBottom_toBottomOf="@id/stockTv"
-            app:layout_constraintStart_toEndOf="@id/stockTv"
-            app:layout_constraintTop_toTopOf="@id/stockTv"/>
+            app:layout_constraintBottom_toBottomOf="@id/bookRl"
+            app:layout_constraintStart_toStartOf="@id/titleTv"/>
 
-        <TextView
-            android:id="@+id/codeBookTv"
+        <LinearLayout
+            android:id="@+id/metaContainer"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:text="XXXX"
-            android:textColor="@color/home_text_muted"
-            android:textSize="12sp"
-            android:fontFeatureSettings="tnum"
-            android:ellipsize="end"
-            android:maxLines="1"
-            android:gravity="end"
             android:layout_marginStart="8dp"
-            android:layout_marginEnd="8dp"
-            app:layout_constraintBottom_toBottomOf="@id/categoryTv"
-            app:layout_constraintEnd_toStartOf="@id/categoryTv"
+            android:gravity="end|center_vertical"
+            android:orientation="horizontal"
+            app:layout_constraintBottom_toBottomOf="@id/stockCountTv"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toEndOf="@id/stockCountTv"
-            app:layout_constraintTop_toTopOf="@id/categoryTv"/>
+            app:layout_constraintTop_toTopOf="@id/stockCountTv">
 
-        <TextView
-            android:id="@+id/categoryTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="Kategori"
-            android:textColor="@color/home_category_text"
-            android:textSize="11sp"
-            android:fontFamily="sans-serif-medium"
-            android:maxLines="1"
-            android:background="@drawable/bg_book_category_chip"
-            android:paddingStart="8dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="8dp"
-            android:paddingBottom="4dp"
-            app:layout_constraintBottom_toBottomOf="@id/bookRl"
-            app:layout_constraintEnd_toEndOf="parent"/>
+            <ImageView
+                android:layout_width="14dp"
+                android:layout_height="14dp"
+                android:contentDescription="@null"
+                android:src="@drawable/ic_star_filled" />
+
+            <TextView
+                android:id="@+id/ratingTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:fontFamily="sans-serif-medium"
+                android:fontFeatureSettings="tnum"
+                android:text="0.0"
+                android:textColor="@color/home_text_primary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/rentCountTv"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:ellipsize="end"
+                android:fontFeatureSettings="tnum"
+                android:maxLines="1"
+                android:text="0 dipinjam"
+                android:textColor="@color/home_text_muted"
+                android:textSize="12sp" />
+        </LinearLayout>
     </androidx.constraintlayout.widget.ConstraintLayout>
 </com.google.android.material.card.MaterialCardView>

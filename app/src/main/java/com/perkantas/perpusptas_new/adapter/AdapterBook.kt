@@ -5,6 +5,7 @@ import android.view.View
 import android.view.ViewGroup
 import android.widget.Filter
 import android.widget.Filterable
+import androidx.core.content.ContextCompat
 import androidx.recyclerview.widget.DiffUtil
 import androidx.recyclerview.widget.RecyclerView
 import com.bumptech.glide.Glide
@@ -14,6 +15,7 @@ import com.perkantas.perpusptas_new.activity.FilterBook
 import com.perkantas.perpusptas_new.databinding.RowBookListBinding
 import com.perkantas.perpusptas_new.model.BookResponse
 import java.lang.ref.WeakReference
+import java.util.Locale
 
 class AdapterBook(
     var data: ArrayList<BookResponse.DataBook>,
@@ -50,11 +52,22 @@ class AdapterBook(
     override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
         if (holder is BookHolder){
             val currentBook = data[position]
+            val context = holder.itemView.context
             holder.binding.titleTv.text = currentBook.bookTitle
             holder.binding.descriptionTv.text = currentBook.bookDesc
-            holder.binding.categoryTv.text = currentBook.category
-            holder.binding.codeBookTv.text = currentBook.bookCode
-            holder.binding.stockCountTv.text = currentBook.stock.toString()
+            if (currentBook.stock > 0) {
+                holder.binding.stockCountTv.text = "Tersedia ${currentBook.stock}"
+                holder.binding.stockCountTv.setTextColor(
+                    ContextCompat.getColor(context, R.color.home_stock_text)
+                )
+            } else {
+                holder.binding.stockCountTv.text = "Habis"
+                holder.binding.stockCountTv.setTextColor(
+                    ContextCompat.getColor(context, R.color.review_delete_text)
+                )
+            }
+            holder.binding.ratingTv.text = String.format(Locale.US, "%.1f", currentBook.averageRating)
+            holder.binding.rentCountTv.text = "${currentBook.rentCount} dipinjam"
 
             // Use Glide to load the book cover asynchronously
             Glide.with(holder.itemView.context)

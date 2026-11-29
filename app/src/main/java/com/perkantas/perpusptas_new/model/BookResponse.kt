@@ -44,6 +44,12 @@ data class BookResponse(
         @SerializedName("book_desc")
         var bookDesc: String,
 
+        @SerializedName("average_rating")
+        var averageRating: Float = 0f,
+
+        @SerializedName("rent_count")
+        var rentCount: Int = 0,
+
         //progress bar to load book cover
         var isLoading: Boolean = false
     ) : Serializable
