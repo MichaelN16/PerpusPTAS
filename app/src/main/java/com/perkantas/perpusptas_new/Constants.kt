@@ -19,4 +19,7 @@ object Constants {
     const val PASSWORD_RESET = "/api/forgot-password"
     const val REVIEW_URL = "/api/reviews"
     const val MY_REVIEW_URL = "/api/reviews/{book_id}/my-review"
+    const val DIGITAL_MATERIALS_URL = "/api/digital-materials"
+    const val DIGITAL_MATERIAL_CATEGORIES_URL = "/api/digital-materials/categories"
+    const val DIGITAL_MATERIAL_ACCESS_URL = "/api/digital-materials/{id}/access"
 }

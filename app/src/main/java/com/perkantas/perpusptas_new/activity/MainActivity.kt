@@ -22,6 +22,7 @@ import com.perkantas.perpusptas_new.R
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.ActivityMainBinding
 import com.perkantas.perpusptas_new.fragment.AccountFragment
+import com.perkantas.perpusptas_new.fragment.DigitalMaterialFragment
 import com.perkantas.perpusptas_new.fragment.HistoryFragment
 import com.perkantas.perpusptas_new.fragment.LibraryFragment
 import com.perkantas.perpusptas_new.fragment.NotificationFragment
@@ -32,6 +33,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sessionManager: SessionManager
 
     private lateinit var fragmentLibrary: Fragment
+    private lateinit var fragmentDigitalMaterial: Fragment
     private lateinit var fragmentHistory: Fragment
     private lateinit var fragmentNotification: Fragment
     private lateinit var fragmentAccount: Fragment
@@ -90,11 +92,13 @@ class MainActivity : AppCompatActivity() {
     private fun setUpBottomNav(savedInstanceState: Bundle?) {
         if (savedInstanceState == null) {
             fragmentLibrary = LibraryFragment()
+            fragmentDigitalMaterial = DigitalMaterialFragment()
             fragmentHistory = HistoryFragment()
             fragmentNotification = NotificationFragment()
             fragmentAccount = AccountFragment()
             fm.beginTransaction()
                 .add(R.id.container, fragmentLibrary, "library").show(fragmentLibrary)
+                .add(R.id.container, fragmentDigitalMaterial, "digital_material").hide(fragmentDigitalMaterial)
                 .add(R.id.container, fragmentHistory, "history").hide(fragmentHistory)
                 .add(R.id.container, fragmentNotification, "notification").hide(fragmentNotification)
                 .add(R.id.container, fragmentAccount, "account").hide(fragmentAccount)
@@ -102,11 +106,17 @@ class MainActivity : AppCompatActivity() {
             active = fragmentLibrary
         } else {
             fragmentLibrary = fm.findFragmentByTag("library") ?: LibraryFragment()
+            fragmentDigitalMaterial = fm.findFragmentByTag("digital_material") ?: DigitalMaterialFragment()
             fragmentHistory = fm.findFragmentByTag("history") ?: HistoryFragment()
             fragmentNotification = fm.findFragmentByTag("notification") ?: NotificationFragment()
             fragmentAccount = fm.findFragmentByTag("account") ?: AccountFragment()
-            active = listOf(fragmentLibrary, fragmentHistory, fragmentNotification, fragmentAccount)
-                .firstOrNull { !it.isHidden } ?: fragmentLibrary
+            active = listOf(
+                fragmentLibrary,
+                fragmentDigitalMaterial,
+                fragmentHistory,
+                fragmentNotification,
+                fragmentAccount
+            ).firstOrNull { !it.isHidden } ?: fragmentLibrary
         }
 
         bottomNavigationView = findViewById(R.id.nav_view)
@@ -121,16 +131,20 @@ class MainActivity : AppCompatActivity() {
                     callFragment(0, fragmentLibrary)
                     true
                 }
+                R.id.navigation_digital_material->{
+                    callFragment(1, fragmentDigitalMaterial)
+                    true
+                }
                 R.id.navigation_history->{
-                    callFragment(1, fragmentHistory)
+                    callFragment(2, fragmentHistory)
                     true
                 }
                 R.id.navigation_notifications->{
-                    callFragment(2, fragmentNotification)
+                    callFragment(3, fragmentNotification)
                     true
                 }
                 R.id.navigation_account->{
-                    callFragment(3, fragmentAccount)
+                    callFragment(4, fragmentAccount)
                     true
                 }
                 else -> false
@@ -139,8 +153,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun callFragment(index: Int, fragment: Fragment){
-        if (sessionManager.isLoggedIn() || index == 0) {
-            // Allow access to the fragment if the user is logged in or if it's the LibraryFragment (index 0)
+        if (sessionManager.isLoggedIn() || index == 0 || index == 1) {
+            // Allow access to the fragment if logged in, or for Buku (0) and Materi Digital (1)
             menuItem = menu.getItem(index)
             menuItem.isChecked = true
             animateSelectedIcon(index)

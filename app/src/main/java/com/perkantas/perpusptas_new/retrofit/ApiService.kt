@@ -3,6 +3,8 @@ package com.perkantas.perpusptas_new.retrofit
 import com.perkantas.perpusptas_new.Constants
 import com.perkantas.perpusptas_new.model.BookResponse
 import com.perkantas.perpusptas_new.model.CategoryResponse
+import com.perkantas.perpusptas_new.model.DigitalMaterialCategoryResponse
+import com.perkantas.perpusptas_new.model.DigitalMaterialResponse
 import com.perkantas.perpusptas_new.model.SectionResponse
 import com.perkantas.perpusptas_new.model.LoginRequest
 import com.perkantas.perpusptas_new.model.LoginResponse
@@ -125,4 +127,21 @@ interface ApiService {
     fun deleteReview(
         @Path("review_id") reviewId: Int
     ): Call<DeleteReviewResponse>
+
+    // Digital Materials
+    @GET(Constants.DIGITAL_MATERIALS_URL)
+    fun getDigitalMaterials(
+        @Query("page") page: Int,
+        @Query("search") search: String? = null,
+        @Query("category") category: String? = null,
+        @Query("source_type") sourceType: String? = null
+    ): Call<DigitalMaterialResponse>
+
+    @GET(Constants.DIGITAL_MATERIAL_CATEGORIES_URL)
+    fun getDigitalMaterialCategories(): Call<DigitalMaterialCategoryResponse>
+
+    @POST(Constants.DIGITAL_MATERIAL_ACCESS_URL)
+    fun trackDigitalMaterialAccess(
+        @Path("id") materialId: Int
+    ): Call<Void>
 }

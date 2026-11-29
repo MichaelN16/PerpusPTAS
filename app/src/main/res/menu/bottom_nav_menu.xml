@@ -4,7 +4,12 @@
     <item
         android:id="@+id/navigation_library"
         android:icon="@drawable/ic_nav_library_selector"
-        android:title="Perpustakaan" />
+        android:title="Buku" />
+
+    <item
+        android:id="@+id/navigation_digital_material"
+        android:icon="@drawable/ic_nav_digital_selector"
+        android:title="Materi" />
 
     <item
         android:id="@+id/navigation_history"
