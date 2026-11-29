@@ -51,6 +51,8 @@ class BookFragment : Fragment() {
     private var page = 1
     private var totalPages = 1
     private var isLoading = false
+    private var sectionsCall: Call<com.perkantas.perpusptas_new.model.SectionResponse>? = null
+    private var booksCall: Call<BookResponse>? = null
 
     companion object {
         fun newInstance(categoryId: Int, category: String): BookFragment {
@@ -113,24 +115,63 @@ class BookFragment : Fragment() {
             }
         })
 
+        setSwipeRefresh()
+
+        return binding.root
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+
         // Search functionality updated via SharedViewModel
-        sharedViewModel.searchQuery.observe(viewLifecycleOwner) {
+        sharedViewModel.searchQuery.observe(viewLifecycleOwner) { query ->
             try {
                 if (::adapterBook.isInitialized) {
                     page = 1
-                    adapterBook.updateBooks(arrayListOf()) // clear current list so no jump on search
-                    loadBooks(false) // Give it false so it shows Shimmer
+                    val cached = if (query.isEmpty()) sharedViewModel.cachedBooksByCategory[categoryId] else null
+                    if (cached != null) {
+                        totalPages = cached.first
+                        adapterBook.updateBooks(ArrayList(cached.second))
+                        adapterBook.setShowFooter(page >= totalPages)
+                        binding.booksRv.visibility = View.VISIBLE
+                        binding.noItemTv.visibility = View.GONE
+                    } else {
+                        adapterBook.updateBooks(arrayListOf())
+                        loadBooks(false)
+                    }
                 }
             } catch (e: Exception) {
                 Log.d("Response", "Search exception : ${e.message}")
             }
         }
 
-        setSwipeRefresh()
+        if (category == "Semua") {
+            val cachedSections = sharedViewModel.cachedSections
+            if (cachedSections != null) {
+                sectionAdapter.updateSections(cachedSections)
+            } else {
+                loadSections()
+            }
+        }
 
-        if (category == "Semua") loadSections()
+        if (sharedViewModel.searchQuery.value.isNullOrEmpty()) {
+            sharedViewModel.cachedBooksByCategory[categoryId]?.let { (cachedTotalPages, cachedBooks) ->
+                totalPages = cachedTotalPages
+                adapterBook.updateBooks(ArrayList(cachedBooks))
+                adapterBook.setShowFooter(page >= totalPages)
+                binding.booksRv.visibility = View.VISIBLE
+                binding.noItemTv.visibility = View.GONE
+            }
+        }
+    }
 
-        return binding.root
+    override fun onDestroyView() {
+        sectionsCall?.cancel()
+        sectionsCall = null
+        booksCall?.cancel()
+        booksCall = null
+        isLoading = false
+        super.onDestroyView()
     }
 
     private fun openBookDetail(data: BookResponse.DataBook) {
@@ -160,15 +201,18 @@ class BookFragment : Fragment() {
     private fun loadSections() {
         if (!networkHandler.hasNetworkConnection()) return
 
-        apiClient.getApiService(requireContext()).getSections()
-            .enqueue(object : Callback<com.perkantas.perpusptas_new.model.SectionResponse> {
+        sectionsCall?.cancel()
+        sectionsCall = apiClient.getApiService(requireContext()).getSections()
+        sectionsCall?.enqueue(object : Callback<com.perkantas.perpusptas_new.model.SectionResponse> {
                 override fun onResponse(
                     call: Call<com.perkantas.perpusptas_new.model.SectionResponse>,
                     response: Response<com.perkantas.perpusptas_new.model.SectionResponse>
                 ) {
+                    if (!isAdded || view == null || call.isCanceled) return
                     networkHandler.handleResponse(
                         response,
                         onSuccess = { sectionResponse ->
+                            sharedViewModel.cachedSections = sectionResponse.data
                             sectionAdapter.updateSections(sectionResponse.data)
                         },
                         onError = { networkHandler.showToast(it) }
@@ -179,6 +223,7 @@ class BookFragment : Fragment() {
                     call: Call<com.perkantas.perpusptas_new.model.SectionResponse>,
                     t: Throwable
                 ) {
+                    if (!isAdded || view == null || call.isCanceled) return
                     networkHandler.showToast(networkHandler.handleNetworkError(t))
                 }
             })
@@ -217,8 +262,11 @@ class BookFragment : Fragment() {
             apiService.getBookIndex(page, totalPages, categoryId)
         }
 
+        booksCall?.cancel()
+        booksCall = call
         call.enqueue(object : Callback<BookResponse> {
             override fun onResponse(call: Call<BookResponse>, response: Response<BookResponse>) {
+                if (!isAdded || view == null || call.isCanceled) return
                 networkHandler.handleResponse(
                     response,
                     onSuccess = { bookResponse ->
@@ -232,6 +280,10 @@ class BookFragment : Fragment() {
                             ArrayList(books)
                         } else {
                             ArrayList(books.filter { it.category == category })
+                        }
+
+                        if (searchQuery == null && page == 1 && filteredBooks.isNotEmpty()) {
+                            sharedViewModel.cachedBooksByCategory[categoryId] = Pair(totalPages, ArrayList(filteredBooks))
                         }
 
                         if (page == 1 && filteredBooks.isEmpty()) {
@@ -268,6 +320,7 @@ class BookFragment : Fragment() {
             }
 
             override fun onFailure(call: Call<BookResponse>, t: Throwable) {
+                if (!isAdded || view == null || call.isCanceled) return
                 binding.shimmerFrameLayout.visibility = View.GONE
                 binding.shimmerFrameLayout.stopShimmer()
                 val errorMessage = networkHandler.handleNetworkError(t)

@@ -1,6 +1,7 @@
 package com.perkantas.perpusptas_new.auth
 
 import android.content.Context
+import android.content.SharedPreferences
 import android.util.Log
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKey
@@ -10,42 +11,7 @@ import com.perkantas.perpusptas_new.model.LoginResponse
 import com.perkantas.perpusptas_new.model.MyProfileResponse
 
 class SessionManager(context: Context) {
-    private val masterKey = MasterKey.Builder(context, MasterKey.DEFAULT_MASTER_KEY_ALIAS)
-        .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
-        .build()
-
-    private val prefs = try {
-        EncryptedSharedPreferences.create(
-            context,
-            context.getString(R.string.app_name),
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
-    } catch (e: Exception) {
-        // Handling corrupted keys / Keystore Exception on reinstall
-        e.printStackTrace()
-        // Delete the corrupted shared preferences file manually
-        val fileName = context.getString(R.string.app_name)
-        context.getSharedPreferences(fileName, Context.MODE_PRIVATE).edit().clear().apply()
-        try {
-            val prefFile = java.io.File(context.applicationInfo.dataDir + "/shared_prefs/" + fileName + ".xml")
-            if (prefFile.exists()) {
-                prefFile.delete()
-            }
-        } catch (ex: Exception) {
-            ex.printStackTrace()
-        }
-        
-        // Recreate it after deletion
-        EncryptedSharedPreferences.create(
-            context,
-            fileName,
-            masterKey,
-            EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-            EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-        )
-    }
+    private val prefs: SharedPreferences = getOrCreatePrefs(context.applicationContext)
 
     companion object{
         const val USER_TOKEN = "user_token"
@@ -53,6 +19,49 @@ class SessionManager(context: Context) {
         const val USER_DATA = "user"
         const val FCM_TOKEN = "fcm_token"
         const val GOOGLE_PHOTO_URL = "google_photo_url"
+
+        @Volatile
+        private var cachedPrefs: SharedPreferences? = null
+
+        private fun getOrCreatePrefs(appContext: Context): SharedPreferences {
+            return cachedPrefs ?: synchronized(this) {
+                cachedPrefs ?: createEncryptedPrefs(appContext).also { cachedPrefs = it }
+            }
+        }
+
+        private fun createEncryptedPrefs(context: Context): SharedPreferences {
+            val masterKey = MasterKey.Builder(context, MasterKey.DEFAULT_MASTER_KEY_ALIAS)
+                .setKeyScheme(MasterKey.KeyScheme.AES256_GCM)
+                .build()
+            val fileName = context.getString(R.string.app_name)
+            return try {
+                EncryptedSharedPreferences.create(
+                    context,
+                    fileName,
+                    masterKey,
+                    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+                )
+            } catch (e: Exception) {
+                e.printStackTrace()
+                context.getSharedPreferences(fileName, Context.MODE_PRIVATE).edit().clear().apply()
+                try {
+                    val prefFile = java.io.File(context.applicationInfo.dataDir + "/shared_prefs/" + fileName + ".xml")
+                    if (prefFile.exists()) {
+                        prefFile.delete()
+                    }
+                } catch (ex: Exception) {
+                    ex.printStackTrace()
+                }
+                EncryptedSharedPreferences.create(
+                    context,
+                    fileName,
+                    masterKey,
+                    EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                    EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+                )
+            }
+        }
     }
 
     fun saveDataLog(data: LoginResponse.DataLog){

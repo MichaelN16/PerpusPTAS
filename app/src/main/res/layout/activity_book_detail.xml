@@ -94,7 +94,7 @@
                             android:id="@+id/pdfRl"
                             android:layout_width="124dp"
                             android:layout_height="176dp"
-                            app:cardBackgroundColor="@color/white"
+                            app:cardBackgroundColor="@color/home_card_bg"
                             app:cardCornerRadius="16dp"
                             app:cardElevation="4dp">
 

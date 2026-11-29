@@ -31,12 +31,12 @@ class MainActivity : AppCompatActivity() {
 
     private lateinit var sessionManager: SessionManager
 
-    private val fragmentLibrary: Fragment = LibraryFragment()
-    private val fragmentHistory: Fragment = HistoryFragment()
-    private val fragmentNotification: Fragment = NotificationFragment()
-    private val fragmentAccount: Fragment = AccountFragment()
+    private lateinit var fragmentLibrary: Fragment
+    private lateinit var fragmentHistory: Fragment
+    private lateinit var fragmentNotification: Fragment
+    private lateinit var fragmentAccount: Fragment
     val fm: FragmentManager = supportFragmentManager
-    var active: Fragment = fragmentLibrary
+    lateinit var active: Fragment
 
     private lateinit var menu: Menu
     private lateinit var menuItem: MenuItem
@@ -84,14 +84,30 @@ class MainActivity : AppCompatActivity() {
         askNotificationPermission()
 
         //mengaktifkan fungsi bottom nav
-        setUpBottomNav()
+        setUpBottomNav(savedInstanceState)
     }
 
-    private fun setUpBottomNav() {
-        fm.beginTransaction().add(R.id.container, fragmentLibrary).show(fragmentLibrary).commit()
-        fm.beginTransaction().add(R.id.container, fragmentHistory).hide(fragmentHistory).commit()
-        fm.beginTransaction().add(R.id.container, fragmentNotification).hide(fragmentNotification).commit()
-        fm.beginTransaction().add(R.id.container, fragmentAccount).hide(fragmentAccount).commit()
+    private fun setUpBottomNav(savedInstanceState: Bundle?) {
+        if (savedInstanceState == null) {
+            fragmentLibrary = LibraryFragment()
+            fragmentHistory = HistoryFragment()
+            fragmentNotification = NotificationFragment()
+            fragmentAccount = AccountFragment()
+            fm.beginTransaction()
+                .add(R.id.container, fragmentLibrary, "library").show(fragmentLibrary)
+                .add(R.id.container, fragmentHistory, "history").hide(fragmentHistory)
+                .add(R.id.container, fragmentNotification, "notification").hide(fragmentNotification)
+                .add(R.id.container, fragmentAccount, "account").hide(fragmentAccount)
+                .commit()
+            active = fragmentLibrary
+        } else {
+            fragmentLibrary = fm.findFragmentByTag("library") ?: LibraryFragment()
+            fragmentHistory = fm.findFragmentByTag("history") ?: HistoryFragment()
+            fragmentNotification = fm.findFragmentByTag("notification") ?: NotificationFragment()
+            fragmentAccount = fm.findFragmentByTag("account") ?: AccountFragment()
+            active = listOf(fragmentLibrary, fragmentHistory, fragmentNotification, fragmentAccount)
+                .firstOrNull { !it.isHidden } ?: fragmentLibrary
+        }
 
         bottomNavigationView = findViewById(R.id.nav_view)
         menu = bottomNavigationView.menu

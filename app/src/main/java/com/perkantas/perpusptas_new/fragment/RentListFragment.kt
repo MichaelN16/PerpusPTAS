@@ -31,6 +31,7 @@ class RentListFragment : Fragment() {
     private lateinit var adapterHistory: AdapterHistory
     private lateinit var networkHandler: NetworkHandler
     private var rentList = ArrayList<RentHistoryResponse.RentData>()
+    private var rentCall: Call<RentHistoryResponse>? = null
 
     companion object {
         fun newInstance(key: String, type: String): RentListFragment {
@@ -68,10 +69,6 @@ class RentListFragment : Fragment() {
         val progressBar = binding.progressBar
         progressBar.visibility = View.VISIBLE
 
-        if(sessionManager.isLoggedIn()){
-            fetchRentList()
-        }
-
         binding.searchEt.addTextChangedListener(object : TextWatcher{
             override fun beforeTextChanged(p0: CharSequence?, p1: Int, p2: Int, p3: Int) {}
             override fun onTextChanged(s: CharSequence?, p1: Int, p2: Int, p3: Int) {
@@ -89,6 +86,13 @@ class RentListFragment : Fragment() {
         return binding.root
     }
 
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (sessionManager.isLoggedIn()) {
+            fetchRentList()
+        }
+    }
+
     private fun setSwipeRefresh() {
         binding.swipeToRefresh.setOnRefreshListener {
             fetchRentList()
@@ -102,6 +106,12 @@ class RentListFragment : Fragment() {
     }
 
 
+    override fun onDestroyView() {
+        rentCall?.cancel()
+        rentCall = null
+        super.onDestroyView()
+    }
+
     private fun fetchRentList() {
         if (!networkHandler.hasNetworkConnection()){
             networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
@@ -109,8 +119,11 @@ class RentListFragment : Fragment() {
         }
 
         rentList.clear()
-        apiClient.getApiService(requireContext()).getRentList(key).enqueue(object : Callback<RentHistoryResponse>{
+        rentCall?.cancel()
+        rentCall = apiClient.getApiService(requireContext()).getRentList(key)
+        rentCall?.enqueue(object : Callback<RentHistoryResponse>{
             override fun onResponse(call: Call<RentHistoryResponse>, response: Response<RentHistoryResponse>) {
+                if (!isAdded || view == null || call.isCanceled) return
                 networkHandler.handleResponse(
                     response,
                     onSuccess = { result ->
@@ -136,6 +149,7 @@ class RentListFragment : Fragment() {
             }
 
             override fun onFailure(call: Call<RentHistoryResponse>, t: Throwable) {
+                if (!isAdded || view == null || call.isCanceled) return
                 binding.progressBar.visibility = View.GONE
                 val errorMessage = networkHandler.handleNetworkError(t)
                 networkHandler.showToast(errorMessage)

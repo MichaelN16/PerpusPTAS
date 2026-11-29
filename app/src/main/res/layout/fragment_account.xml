@@ -152,7 +152,7 @@
                             android:layout_gravity="bottom|end"
                             android:layout_marginEnd="2dp"
                             android:layout_marginBottom="2dp"
-                            app:cardBackgroundColor="@color/white"
+                            app:cardBackgroundColor="@color/profile_card_bg"
                             app:cardCornerRadius="15dp"
                             app:cardElevation="3dp"
                             app:strokeColor="@color/profile_card_stroke"

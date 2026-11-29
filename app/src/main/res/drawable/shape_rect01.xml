@@ -3,7 +3,7 @@
     android:shape="rectangle">
 
     <!--fill color-->
-    <solid android:color="@color/white"/>
+    <solid android:color="@color/home_card_bg"/>
 
     <!--Corner-->
     <corners android:topRightRadius="20dp"

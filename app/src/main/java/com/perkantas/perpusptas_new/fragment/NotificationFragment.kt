@@ -32,6 +32,7 @@ class NotificationFragment : Fragment() {
     private lateinit var adapterNotification: AdapterNotification
     private lateinit var networkHandler: NetworkHandler
     private var currentNotifications: List<NotificationResponse.Data> = emptyList()
+    private var notificationCall: Call<NotificationResponse>? = null
     private var isMarkingAll = false
     private val markAllTimeoutRunnable = Runnable {
         if (isMarkingAll) {
@@ -81,13 +82,17 @@ class NotificationFragment : Fragment() {
         val progressBar = binding.progressBar
         progressBar.visibility = View.VISIBLE
 
-        if(sessionManager.isLoggedIn()){
-            fetchNotification()
-        }
         setSwipeRefresh()
         setMarkAllButton()
 
         return view
+    }
+
+    override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+        super.onViewCreated(view, savedInstanceState)
+        if (sessionManager.isLoggedIn()) {
+            fetchNotification()
+        }
     }
 
     private fun setMarkAllButton() {
@@ -133,6 +138,14 @@ class NotificationFragment : Fragment() {
         }
     }
 
+    override fun onDestroyView() {
+        notificationCall?.cancel()
+        notificationCall = null
+        handler.removeCallbacks(refreshRunnable)
+        handler.removeCallbacks(markAllTimeoutRunnable)
+        super.onDestroyView()
+    }
+
     private fun fetchNotification() {
         if (!networkHandler.hasNetworkConnection()) {
             binding.progressBar.visibility = View.GONE
@@ -144,8 +157,11 @@ class NotificationFragment : Fragment() {
             return
         }
 
-        apiClient.getApiService(requireContext()).getNotification().enqueue(object : Callback<NotificationResponse>{
+        notificationCall?.cancel()
+        notificationCall = apiClient.getApiService(requireContext()).getNotification()
+        notificationCall?.enqueue(object : Callback<NotificationResponse>{
             override fun onFailure(call: Call<NotificationResponse>, t: Throwable) {
+                if (!isAdded || view == null || call.isCanceled) return
                 binding.progressBar.visibility = View.GONE
                 if (isMarkingAll) {
                     isMarkingAll = false
@@ -157,6 +173,7 @@ class NotificationFragment : Fragment() {
             }
 
             override fun onResponse(call: Call<NotificationResponse>, response: Response<NotificationResponse>) {
+                if (!isAdded || view == null || call.isCanceled) return
                 binding.progressBar.visibility = View.GONE
                 networkHandler.handleResponse(
                     response,
@@ -241,6 +258,7 @@ class NotificationFragment : Fragment() {
             apiClient.getApiService(requireContext()).sendReadMark(notification.id)
                 .enqueue(object : Callback<NotificationResponse> {
                     override fun onFailure(call: Call<NotificationResponse>, t: Throwable) {
+                        if (!isAdded || view == null || call.isCanceled) return
                         failed += 1
                         completed += 1
                         finishMarkAllIfNeeded(total, completed, failed)
@@ -250,6 +268,7 @@ class NotificationFragment : Fragment() {
                         call: Call<NotificationResponse>,
                         response: Response<NotificationResponse>
                     ) {
+                        if (!isAdded || view == null || call.isCanceled) return
                         if (!response.isSuccessful) {
                             failed += 1
                         }

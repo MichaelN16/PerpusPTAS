@@ -77,7 +77,7 @@ class HistoryFragment : Fragment() {
             RentStatus("finish", "Selesai")
         )
 
-        val adapter = HistoryPagerAdapter(requireActivity(), rentStatusList)
+        val adapter = HistoryPagerAdapter(this, rentStatusList)
         viewPager.adapter = adapter
 
         TabLayoutMediator(tabLayout, viewPager) { tab, position ->
