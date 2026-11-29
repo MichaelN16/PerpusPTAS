@@ -73,6 +73,10 @@
     <color name="history_tab_stroke_unselected">#CCDAF1</color>
     <color name="history_tab_text_selected">#FFFFFFFF</color>
     <color name="history_tab_text_unselected">#2D5E98</color>
+    <color name="history_tab_pending">#E57A16</color>
+    <color name="history_tab_renting">#1F5FB3</color>
+    <color name="history_tab_overdue">#D63B3B</color>
+    <color name="history_tab_finish">#18864B</color>
 
     <!-- Bottom navigation (blue theme + orange accent) -->
     <color name="bottom_nav_surface_top">#F5FAFF</color>
