@@ -7,6 +7,11 @@
         <item name="cornerSize">20%</item>
     </style>
 
+    <style name="styleCircleImage">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
+    </style>
+
     <style name="Widget.PerpusPTAS.BottomNavigationView" parent="Widget.MaterialComponents.BottomNavigationView.Colored">
         <item name="itemIconSize">24dp</item>
         <item name="itemIconTint">@color/bottom_nav_item_tint</item>

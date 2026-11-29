@@ -52,6 +52,7 @@ class SessionManager(context: Context) {
         const val USER_NAME = "user_name"
         const val USER_DATA = "user"
         const val FCM_TOKEN = "fcm_token"
+        const val GOOGLE_PHOTO_URL = "google_photo_url"
     }
 
     fun saveDataLog(data: LoginResponse.DataLog){
@@ -88,6 +89,20 @@ class SessionManager(context: Context) {
 
     fun fetchFcmToken(): String?{
         return prefs.getString(FCM_TOKEN, null)
+    }
+
+    fun saveGooglePhotoUrl(url: String?) {
+        val editor = prefs.edit()
+        if (url.isNullOrBlank()) {
+            editor.remove(GOOGLE_PHOTO_URL)
+        } else {
+            editor.putString(GOOGLE_PHOTO_URL, url)
+        }
+        editor.apply()
+    }
+
+    fun fetchGooglePhotoUrl(): String? {
+        return prefs.getString(GOOGLE_PHOTO_URL, null)
     }
 
     fun fetchDataLog(): LoginResponse.DataLog{
@@ -129,6 +144,7 @@ class SessionManager(context: Context) {
         editor.remove(USER_NAME)
         editor.remove(USER_DATA)
         editor.remove(FCM_TOKEN)
+        editor.remove(GOOGLE_PHOTO_URL)
         editor.apply()
     }
 

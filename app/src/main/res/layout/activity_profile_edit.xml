@@ -7,288 +7,379 @@
     android:background="@color/profile_bg"
     tools:context=".activity.ProfileEditActivity">
 
-    <View
-        android:id="@+id/headerBg"
-        android:layout_width="0dp"
-        android:layout_height="220dp"
-        android:background="@drawable/bg_profile_header"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <androidx.constraintlayout.widget.ConstraintLayout
-        android:id="@+id/toolbarRL"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="18dp"
-        android:layout_marginEnd="16dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <Button
-            android:id="@+id/backBtn"
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:visibility="gone" />
-
-        <TextView
-            android:id="@+id/toolbarTitleTv"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:fontFamily="sans-serif-medium"
-            android:text="Atur Profil"
-            android:textColor="@color/white"
-            android:textSize="26sp"
-            android:textStyle="bold"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintBottom_toBottomOf="parent"
-            android:layout_marginStart="20dp"/>
-
-    </androidx.constraintlayout.widget.ConstraintLayout>
-
     <androidx.core.widget.NestedScrollView
         android:layout_width="0dp"
         android:layout_height="0dp"
         android:clipToPadding="false"
         android:fillViewport="true"
+        android:overScrollMode="never"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
+        <androidx.constraintlayout.widget.ConstraintLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="70dp"
-            android:orientation="vertical"
-            android:paddingStart="20dp"
-            android:paddingEnd="20dp"
-            android:paddingBottom="24dp">
+            android:paddingBottom="32dp">
 
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
+            <!-- Curved Gradient Header -->
+            <View
+                android:id="@+id/headerBg"
+                android:layout_width="0dp"
+                android:layout_height="195dp"
+                android:background="@drawable/bg_profile_header"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent" />
+
+            <!-- Top Toolbar -->
+            <LinearLayout
+                android:id="@+id/toolbarRL"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_marginBottom="14dp"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginEnd="20dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/backBtn"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:clickable="true"
+                    android:focusable="true"
+                    app:cardBackgroundColor="#29FFFFFF"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeColor="#4DFFFFFF"
+                    app:strokeWidth="1dp">
+
+                    <ImageView
+                        android:layout_width="18dp"
+                        android:layout_height="18dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="Kembali"
+                        android:src="@drawable/ic_back_white" />
+                </com.google.android.material.card.MaterialCardView>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="14dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/toolbarTitleTv"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Edit Profil"
+                        android:textColor="@color/white"
+                        android:textSize="22sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:text="Pastikan datamu selalu up-to-date"
+                        android:textColor="@color/profile_header_subtitle"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Avatar & Gmail Photo Card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/avatarCard"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="92dp"
+                android:layout_marginEnd="20dp"
                 app:cardBackgroundColor="@color/profile_card_bg"
                 app:cardCornerRadius="24dp"
-                app:cardElevation="6dp"
+                app:cardElevation="4dp"
                 app:strokeColor="@color/profile_card_stroke"
-                app:strokeWidth="1dp">
+                app:strokeWidth="1dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toTopOf="parent">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:paddingStart="20dp"
-                    android:paddingTop="20dp"
-                    android:paddingEnd="20dp"
-                    android:paddingBottom="18dp">
+                    android:padding="20dp">
 
-                    <com.google.android.material.imageview.ShapeableImageView
-                        android:id="@+id/profileIv"
+                    <FrameLayout
                         android:layout_width="96dp"
-                        android:layout_height="96dp"
-                        android:background="@drawable/bg_profile_avatar_ring"
-                        android:padding="3dp"
-                        android:scaleType="centerCrop"
-                        android:src="@drawable/ic_person_gray"
-                        app:shapeAppearanceOverlay="@style/styleRoundedCornersImage" />
+                        android:layout_height="96dp">
+
+                        <View
+                            android:layout_width="92dp"
+                            android:layout_height="92dp"
+                            android:layout_gravity="center"
+                            android:background="@drawable/bg_profile_avatar_glow" />
+
+                        <com.google.android.material.imageview.ShapeableImageView
+                            android:id="@+id/profileIv"
+                            android:layout_width="84dp"
+                            android:layout_height="84dp"
+                            android:layout_gravity="center"
+                            android:background="@color/white"
+                            android:padding="2dp"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/ic_person_gray"
+                            app:shapeAppearanceOverlay="@style/styleCircleImage" />
+                    </FrameLayout>
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="10dp"
-                        android:text="Perbarui data kamu"
-                        android:textColor="@color/profile_text_secondary"
-                        android:textSize="14sp" />
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Foto Profil Kamu"
+                        android:textColor="@color/profile_text_primary"
+                        android:textSize="15sp"
+                        android:textStyle="bold" />
 
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/syncGmailPhotoBtn"
+                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="40dp"
+                        android:layout_marginTop="8dp"
+                        android:fontFamily="sans-serif-medium"
+                        android:text="Ambil Foto Gmail"
+                        android:textAllCaps="false"
+                        android:textColor="@color/profile_text_primary"
+                        android:textSize="13sp"
+                        app:backgroundTint="@color/profile_info_item_bg"
+                        app:cornerRadius="100dp"
+                        app:icon="@drawable/ic_google"
+                        app:iconGravity="textStart"
+                        app:iconPadding="8dp"
+                        app:iconSize="16dp"
+                        app:iconTint="@null"
+                        app:strokeColor="@color/profile_card_stroke"
+                        app:strokeWidth="1dp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- Modern Material Form Card -->
             <LinearLayout
-                android:layout_width="match_parent"
+                android:id="@+id/formCard"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
+                android:layout_marginStart="20dp"
+                android:layout_marginTop="14dp"
+                android:layout_marginEnd="20dp"
                 android:background="@drawable/bg_profile_main_card"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:padding="18dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/avatarCard">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
+                    android:layout_marginBottom="14dp"
+                    android:fontFamily="sans-serif-medium"
                     android:text="Data Personal"
                     android:textColor="@color/profile_text_primary"
                     android:textSize="17sp"
                     android:textStyle="bold" />
 
+                <!-- Nama Lengkap -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/nameTil"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    app:hintEnabled="false">
+                    android:layout_marginBottom="12dp"
+                    android:hint="Nama Lengkap"
+                    app:boxBackgroundColor="@color/profile_info_item_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/history_header_end"
+                    app:endIconMode="clear_text"
+                    app:startIconDrawable="@drawable/ic_person_gray"
+                    app:startIconTint="@color/history_header_end">
 
-                    <EditText
+                    <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/nameEt"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/bg_profile_input"
-                        android:drawableStart="@drawable/ic_person_gray"
-                        android:drawablePadding="10dp"
-                        android:hint="Nama"
+                        android:layout_height="wrap_content"
                         android:importantForAutofill="yes"
-                        android:inputType="textCapWords"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
+                        android:inputType="textPersonName|textCapWords"
                         android:textColor="@color/profile_text_primary"
-                        android:textColorHint="@color/profile_text_secondary" />
+                        android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Alamat -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/addressTil"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    app:hintEnabled="false">
+                    android:layout_marginBottom="12dp"
+                    android:hint="Alamat Domisili"
+                    app:boxBackgroundColor="@color/profile_info_item_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/history_header_end"
+                    app:endIconMode="clear_text"
+                    app:startIconDrawable="@drawable/ic_location_gray"
+                    app:startIconTint="@color/history_header_end">
 
-                    <EditText
+                    <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/addressEt"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/bg_profile_input"
-                        android:drawableStart="@drawable/ic_location_gray"
-                        android:drawablePadding="10dp"
-                        android:hint="Alamat"
+                        android:layout_height="wrap_content"
                         android:importantForAutofill="yes"
-                        android:inputType="textCapWords"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
+                        android:inputType="textPostalAddress|textCapSentences"
+                        android:maxLines="2"
                         android:textColor="@color/profile_text_primary"
-                        android:textColorHint="@color/profile_text_secondary" />
+                        android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
+                <!-- Tempat Lahir -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/birthPlaceTil"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    app:hintEnabled="false">
+                    android:layout_marginBottom="12dp"
+                    android:hint="Tempat Lahir"
+                    app:boxBackgroundColor="@color/profile_info_item_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/history_header_end"
+                    app:endIconMode="clear_text"
+                    app:startIconDrawable="@drawable/ic_city_gray"
+                    app:startIconTint="@color/history_header_end">
 
-                    <EditText
+                    <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/birthPlaceEt"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/bg_profile_input"
-                        android:drawableStart="@drawable/ic_city_gray"
-                        android:drawablePadding="10dp"
-                        android:hint="Tempat Lahir"
+                        android:layout_height="wrap_content"
                         android:importantForAutofill="yes"
                         android:inputType="textCapWords"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
                         android:textColor="@color/profile_text_primary"
-                        android:textColorHint="@color/profile_text_secondary" />
+                        android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <LinearLayout
+                <!-- Tanggal Lahir (Tappable Picker Field) -->
+                <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/birthTil"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    android:orientation="horizontal">
+                    android:layout_marginBottom="12dp"
+                    android:hint="Tanggal Lahir"
+                    app:boxBackgroundColor="@color/profile_info_item_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/history_header_end"
+                    app:endIconDrawable="@drawable/ic_down_gray"
+                    app:endIconMode="custom"
+                    app:helperText="Ketuk untuk memilih tanggal"
+                    app:startIconDrawable="@drawable/ic_calendar_gray"
+                    app:startIconTint="@color/auth_button_start">
 
-                    <EditText
+                    <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/birthEt"
-                        android:layout_width="0dp"
-                        android:layout_height="52dp"
-                        android:layout_marginEnd="8dp"
-                        android:layout_weight="1"
-                        android:background="@drawable/bg_profile_input"
-                        android:drawableStart="@drawable/ic_calendar_gray"
-                        android:drawablePadding="10dp"
-                        android:hint="Tanggal Lahir"
-                        android:inputType="text|number"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:clickable="true"
+                        android:cursorVisible="false"
+                        android:focusable="false"
+                        android:inputType="none"
                         android:textColor="@color/profile_text_primary"
-                        android:textColorHint="@color/profile_text_secondary" />
+                        android:textSize="14sp" />
+                </com.google.android.material.textfield.TextInputLayout>
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/birthDatePickerBtn"
-                        android:layout_width="94dp"
-                        android:layout_height="52dp"
-                        android:backgroundTint="@color/auth_button_start"
-                        android:text="Pilih"
-                        android:textAllCaps="false"
-                        android:textColor="@color/white"
-                        android:textSize="14sp"
-                        app:cornerRadius="12dp" />
-                </LinearLayout>
-
+                <!-- Nomor Telepon -->
                 <com.google.android.material.textfield.TextInputLayout
                     android:id="@+id/numberTil"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="10dp"
-                    app:hintEnabled="false">
+                    android:layout_marginBottom="16dp"
+                    android:hint="Nomor WhatsApp / Telepon"
+                    app:boxBackgroundColor="@color/profile_info_item_bg"
+                    app:boxCornerRadiusBottomEnd="16dp"
+                    app:boxCornerRadiusBottomStart="16dp"
+                    app:boxCornerRadiusTopEnd="16dp"
+                    app:boxCornerRadiusTopStart="16dp"
+                    app:boxStrokeColor="@color/history_header_end"
+                    app:endIconMode="clear_text"
+                    app:startIconDrawable="@drawable/ic_phone_gray"
+                    app:startIconTint="@color/history_header_end">
 
-                    <EditText
+                    <com.google.android.material.textfield.TextInputEditText
                         android:id="@+id/numberEt"
                         android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/bg_profile_input"
-                        android:drawableStart="@drawable/ic_phone_gray"
-                        android:drawablePadding="10dp"
-                        android:hint="Nomor Telepon"
+                        android:layout_height="wrap_content"
                         android:importantForAutofill="yes"
-                        android:inputType="textNoSuggestions"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
+                        android:inputType="phone"
                         android:textColor="@color/profile_text_primary"
-                        android:textColorHint="@color/profile_text_secondary" />
+                        android:textSize="14sp" />
                 </com.google.android.material.textfield.TextInputLayout>
 
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/componentTil"
-                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                <!-- Komponen Pelayanan (Interactive Gen-Z ChipGroup) -->
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Komponen Pelayanan"
+                    android:textColor="@color/profile_label_text"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/componentChipGroup"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="18dp"
-                    app:hintEnabled="false">
+                    android:layout_marginBottom="20dp"
+                    app:chipSpacingHorizontal="8dp"
+                    app:chipSpacingVertical="4dp"
+                    app:selectionRequired="true"
+                    app:singleSelection="true" />
 
-                    <AutoCompleteTextView
-                        android:id="@+id/componentAc"
-                        android:layout_width="match_parent"
-                        android:layout_height="52dp"
-                        android:background="@drawable/bg_profile_input"
-                        android:drawableStart="@drawable/ic_category_gray"
-                        android:drawablePadding="10dp"
-                        android:hint="Asal Komponen"
-                        android:inputType="none"
-                        android:paddingStart="14dp"
-                        android:paddingEnd="14dp"
-                        android:textColor="@color/profile_text_primary"
-                        android:textColorHint="@color/profile_text_secondary" />
-                </com.google.android.material.textfield.TextInputLayout>
-
+                <!-- Submit Button -->
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/updateBtn"
                     android:layout_width="match_parent"
-                    android:layout_height="56dp"
+                    android:layout_height="54dp"
                     android:backgroundTint="@color/auth_button_start"
-                    android:text="Perbarui"
+                    android:fontFamily="sans-serif-medium"
+                    android:text="Simpan Perubahan"
                     android:textAllCaps="false"
                     android:textColor="@color/white"
-                    android:textSize="16sp"
+                    android:textSize="15sp"
                     android:textStyle="bold"
-                    app:cornerRadius="18dp" />
+                    app:cornerRadius="16dp" />
 
             </LinearLayout>
-        </LinearLayout>
+        </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -184,12 +184,20 @@ class LoginActivity : AppCompatActivity() {
             try {
                 val account = task.getResult(ApiException::class.java)
                 val googleIdToken = account?.idToken
+                val googlePhoto = account?.photoUrl?.toString()
+                if (!googlePhoto.isNullOrBlank()) {
+                    sessionManager.saveGooglePhotoUrl(googlePhoto)
+                }
                 if (googleIdToken != null) {
                     // Sign into Firebase Auth first to get a Firebase ID Token
                     val credential = com.google.firebase.auth.GoogleAuthProvider.getCredential(googleIdToken, null)
                     com.google.firebase.auth.FirebaseAuth.getInstance()
                         .signInWithCredential(credential)
                         .addOnSuccessListener { authResult ->
+                            val firebasePhoto = authResult.user?.photoUrl?.toString()
+                            if (sessionManager.fetchGooglePhotoUrl().isNullOrBlank() && !firebasePhoto.isNullOrBlank()) {
+                                sessionManager.saveGooglePhotoUrl(firebasePhoto)
+                            }
                             authResult.user?.getIdToken(true)?.addOnSuccessListener { tokenResult ->
                                 val firebaseIdToken = tokenResult.token
                                 if (firebaseIdToken != null) {

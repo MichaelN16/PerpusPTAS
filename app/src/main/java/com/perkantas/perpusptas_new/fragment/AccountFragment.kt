@@ -1,72 +1,297 @@
 package com.perkantas.perpusptas_new.fragment
 
+import android.animation.ObjectAnimator
+import android.app.Activity
 import android.content.Intent
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.animation.DecelerateInterpolator
+import android.view.animation.OvershootInterpolator
 import android.widget.Button
 import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.fragment.app.Fragment
+import com.google.android.gms.auth.api.signin.GoogleSignIn
+import com.google.android.gms.common.api.ApiException
+import com.google.firebase.auth.FirebaseAuth
 import com.perkantas.perpusptas_new.R
+import com.perkantas.perpusptas_new.activity.LoginActivity
 import com.perkantas.perpusptas_new.activity.ProfileEditActivity
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentAccountBinding
 import com.perkantas.perpusptas_new.model.MyProfileResponse
 import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.util.NetworkHandler
+import com.perkantas.perpusptas_new.util.ProfilePhotoHelper
 import com.perkantas.perpusptas_new.util.dateFormatConverter
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
-
 
 class AccountFragment : Fragment() {
     private lateinit var binding: FragmentAccountBinding
     private lateinit var sessionManager: SessionManager
     private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
+    private var hasAnimatedEntrance = false
+
+    private val googlePhotoLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (!isAdded) return@registerForActivityResult
+            if (result.resultCode == Activity.RESULT_OK) {
+                val task = GoogleSignIn.getSignedInAccountFromIntent(result.data)
+                try {
+                    val account = task.getResult(ApiException::class.java)
+                    val photoUri = account?.photoUrl?.toString()
+                    if (!photoUri.isNullOrBlank()) {
+                        sessionManager.saveGooglePhotoUrl(photoUri)
+                        val highResUrl = ProfilePhotoHelper.upgradeGooglePhotoQuality(photoUri)
+                        ProfilePhotoHelper.loadProfilePhoto(requireContext(), binding.profileIv, highResUrl)
+                        animateAvatarPop()
+                        Toast.makeText(requireContext(), "Foto profil Gmail berhasil dipasang!", Toast.LENGTH_SHORT).show()
+                    } else {
+                        Toast.makeText(requireContext(), "Akun Gmail ini belum memiliki foto profil.", Toast.LENGTH_SHORT).show()
+                    }
+                } catch (e: ApiException) {
+                    Toast.makeText(requireContext(), "Gagal mengambil foto Gmail: ${e.message}", Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        // Inflate the layout for this fragment
-        binding = FragmentAccountBinding.inflate(layoutInflater)
+        binding = FragmentAccountBinding.inflate(inflater, container, false)
 
         apiClient = ApiClient()
         sessionManager = SessionManager(requireContext())
         networkHandler = NetworkHandler(requireContext())
 
-        //fetch user data from API
+        setupSwipeRefresh()
+        setupClickListeners()
+        setupVersionLabel()
+        bindCachedProfile()
         fetchProfile()
 
-        binding.updateBtn.setOnClickListener {
+        if (!hasAnimatedEntrance) {
+            hasAnimatedEntrance = true
+            playEntranceAnimations()
+        }
+
+        return binding.root
+    }
+
+    private fun setupSwipeRefresh() {
+        binding.swipeRefresh.setColorSchemeResources(
+            R.color.auth_button_start,
+            R.color.history_header_end
+        )
+        binding.swipeRefresh.setOnRefreshListener {
+            fetchProfile()
+        }
+    }
+
+    private fun setupClickListeners() {
+        val openEditProfile = View.OnClickListener {
+            if (!sessionManager.isLoggedIn()) {
+                promptLoginRequired()
+                return@OnClickListener
+            }
             startActivity(Intent(requireContext(), ProfileEditActivity::class.java))
         }
 
+        binding.headerEditBtn.setOnClickListener(openEditProfile)
+        binding.updateBtn.setOnClickListener(openEditProfile)
+        binding.completionContainer.setOnClickListener(openEditProfile)
+
+        binding.avatarContainer.setOnClickListener { syncGmailPhoto() }
+
         binding.passwordTv.setOnClickListener {
+            if (!sessionManager.isLoggedIn()) {
+                promptLoginRequired()
+                return@setOnClickListener
+            }
             openPasswordChangeDialog()
         }
 
-        binding.aboutAppTv.setOnClickListener{
+        binding.guestLoginBtn.setOnClickListener {
+            navigateToLogin()
+        }
+
+        binding.aboutAppTv.setOnClickListener {
             openAboutAppDialog()
         }
 
         binding.logoutBtn.setOnClickListener {
             showLogoutConfirmationDialog()
         }
-        return binding.root
+    }
+
+    private fun setupVersionLabel() {
+        try {
+            val packageInfo = requireContext().packageManager.getPackageInfo(requireContext().packageName, 0)
+            binding.aboutAppTv.text = "Tentang Aplikasi • v${packageInfo.versionName}"
+        } catch (_: Exception) {
+            binding.aboutAppTv.text = "Tentang Aplikasi"
+        }
+    }
+
+    private fun syncGmailPhoto() {
+        if (!sessionManager.isLoggedIn()) {
+            promptLoginRequired()
+            return
+        }
+
+        val googleClient = ProfilePhotoHelper.createGoogleSignInClient(requireContext())
+        // Sign out cached Google client selection first so user can freely choose/refresh their Gmail account
+        googleClient.signOut().addOnCompleteListener {
+            if (!isAdded) return@addOnCompleteListener
+            googlePhotoLauncher.launch(googleClient.signInIntent)
+        }
+    }
+
+    private fun promptLoginRequired() {
+        Toast.makeText(requireContext(), "Yuk masuk dulu buat akses fitur ini!", Toast.LENGTH_SHORT).show()
+        navigateToLogin()
+    }
+
+    private fun navigateToLogin() {
+        val intent = Intent(requireContext(), LoginActivity::class.java)
+        startActivity(intent)
+    }
+
+    private fun playEntranceAnimations() {
+        val views = listOf(binding.profileCardMcv, binding.quickActionsRow, binding.infoLl)
+        views.forEachIndexed { index, view ->
+            view.alpha = 0f
+            view.translationY = 48f
+            view.animate()
+                .alpha(1f)
+                .translationY(0f)
+                .setStartDelay((index * 70).toLong())
+                .setDuration(380)
+                .setInterpolator(DecelerateInterpolator())
+                .start()
+        }
+        animateAvatarPop()
+    }
+
+    private fun animateAvatarPop() {
+        binding.avatarContainer.scaleX = 0.86f
+        binding.avatarContainer.scaleY = 0.86f
+        binding.avatarContainer.animate()
+            .scaleX(1f)
+            .scaleY(1f)
+            .setDuration(420)
+            .setInterpolator(OvershootInterpolator(1.3f))
+            .start()
+    }
+
+    private fun bindCachedProfile() {
+        if (!sessionManager.isLoggedIn()) {
+            applyGuestModeUi()
+            return
+        }
+
+        binding.guestBannerCard.visibility = View.GONE
+        binding.logoutBtn.visibility = View.VISIBLE
+        val cached = sessionManager.fetchUserData()
+        if (cached != null) {
+            bindProfileData(cached)
+        } else {
+            val photoUrl = ProfilePhotoHelper.resolveBestPhotoUrl(requireContext(), sessionManager)
+            ProfilePhotoHelper.loadProfilePhoto(requireContext(), binding.profileIv, photoUrl)
+        }
+    }
+
+    private fun applyGuestModeUi() {
+        binding.guestBannerCard.visibility = View.VISIBLE
+        binding.logoutBtn.visibility = View.GONE
+        binding.nameTv.text = "Sobat Perpus"
+        binding.emailTv.text = "Mode Tamu • Belum Masuk"
+        binding.componentBadgeTv.text = "Guest"
+        binding.addressTv.text = "Login untuk melihat alamat"
+        binding.birthPlaceTv.text = "-"
+        binding.birthDateTv.text = ""
+        binding.phoneTv.text = "-"
+        binding.componentTv.text = "Guest"
+        ProfilePhotoHelper.loadProfilePhoto(requireContext(), binding.profileIv, null)
+        updateCompletionMeter(0, "Masuk akun dulu yuk biar profilmu aktif →")
+    }
+
+    private fun bindProfileData(profile: MyProfileResponse.DataProf) {
+        val formattedDate = try {
+            dateFormatConverter(profile.birthDate, "dd/MM/yyyy")
+        } catch (_: Exception) {
+            "-"
+        }
+
+        val safeName = profile.name.takeIf { it.isNotBlank() } ?: "Pengguna"
+        val safeEmail = profile.email.takeIf { it.isNotBlank() } ?: "-"
+        val safeAddress = profile.address.takeIf { it.isNotBlank() } ?: "Belum diisi"
+        val safeBirthPlace = profile.birthPlace.takeIf { it.isNotBlank() } ?: "Belum diisi"
+        val safePhone = profile.phone.takeIf { it.isNotBlank() } ?: "Belum diisi"
+        val safeComponent = profile.component.takeIf { it.isNotBlank() } ?: "Belum dipilih"
+
+        binding.nameTv.text = safeName
+        binding.emailTv.text = safeEmail
+        binding.componentBadgeTv.text = safeComponent
+        binding.addressTv.text = safeAddress
+        binding.birthPlaceTv.text = safeBirthPlace
+        binding.birthDateTv.text = if (formattedDate.isNotBlank() && formattedDate != "-") "• $formattedDate" else ""
+        binding.phoneTv.text = safePhone
+        binding.componentTv.text = safeComponent
+
+        val photoUrl = ProfilePhotoHelper.resolveBestPhotoUrl(
+            requireContext(),
+            sessionManager,
+            profile.photo
+        )
+        ProfilePhotoHelper.loadProfilePhoto(requireContext(), binding.profileIv, photoUrl)
+
+        // Calculate profile completion dynamically
+        var filledCount = 0
+        val totalFields = 6
+        if (profile.name.isNotBlank()) filledCount++
+        if (profile.address.isNotBlank()) filledCount++
+        if (profile.birthPlace.isNotBlank()) filledCount++
+        if (formattedDate.isNotBlank() && formattedDate != "-") filledCount++
+        if (profile.phone.isNotBlank()) filledCount++
+        if (profile.component.isNotBlank()) filledCount++
+
+        val percent = (filledCount * 100) / totalFields
+        val hint = when {
+            percent == 100 -> "Profil kamu sudah 100% lengkap!"
+            else -> "Tinggal ${totalFields - filledCount} data lagi buat lengkapi profil →"
+        }
+        updateCompletionMeter(percent, hint)
+    }
+
+    private fun updateCompletionMeter(percent: Int, hint: String) {
+        binding.completionPercentTv.text = "$percent%"
+        binding.completionHintTv.text = hint
+        ObjectAnimator.ofInt(binding.completionProgress, "progress", binding.completionProgress.progress, percent)
+            .apply {
+                duration = 500
+                interpolator = DecelerateInterpolator()
+                start()
+            }
     }
 
     private fun showLogoutConfirmationDialog() {
         val builder = AlertDialog.Builder(requireContext())
-        builder.setTitle("Konfirmasi Logout")
-        builder.setMessage("Apakah Anda yakin ingin keluar?")
-        builder.setPositiveButton("Ya") { _, _ ->
+        builder.setTitle("Konfirmasi Keluar")
+        builder.setMessage("Yakin mau keluar dari akun sekarang?")
+        builder.setPositiveButton("Ya, Keluar") { _, _ ->
             sessionManager.clearUserData()
-            val intent = Intent(requireContext(), com.perkantas.perpusptas_new.activity.LoginActivity::class.java)
+            FirebaseAuth.getInstance().signOut()
+            ProfilePhotoHelper.createGoogleSignInClient(requireContext()).signOut()
+            val intent = Intent(requireContext(), LoginActivity::class.java)
             intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
             startActivity(intent)
             requireActivity().finish()
@@ -86,7 +311,6 @@ class AccountFragment : Fragment() {
         dialog.window?.setBackgroundDrawableResource(android.R.color.transparent)
         dialog.window?.attributes?.windowAnimations = R.style.WindowAnimationPerpusPTASDialogModern
 
-        // Fill data dynamically if needed
         val appName = dialogView.findViewById<TextView>(R.id.appName)
         val appVersion = dialogView.findViewById<TextView>(R.id.appVersion)
         val btnClose = dialogView.findViewById<Button>(R.id.btnClose)
@@ -121,54 +345,42 @@ class AccountFragment : Fragment() {
     }
 
     override fun onResume() {
-        //load data when fragment clicked
-        fetchProfile()
         super.onResume()
+        bindCachedProfile()
+        fetchProfile()
     }
 
     private fun fetchProfile() {
-        // Check if user is logged in before attempting to fetch profile data
         if (!sessionManager.isLoggedIn()) {
-            // Don't fetch profile data in guest mode
-            // Set UI to indicate guest mode
-            binding.nameTv.text = "Guest User"
-            binding.emailTv.text = "Not logged in"
-            binding.addressTv.text = "Guest Mode - Login required for full access"
-            binding.birthPlaceTv.text = "Not available"
-            binding.componentTv.text = "Guest"
-            binding.birthDateTv.text = "Not available"
-            binding.phoneTv.text = "Not available"
+            binding.swipeRefresh.isRefreshing = false
+            applyGuestModeUi()
             return
         }
-        
+
         if (!networkHandler.hasNetworkConnection()) {
+            binding.swipeRefresh.isRefreshing = false
             networkHandler.showToast("Tidak ada koneksi internet. Silakan periksa koneksi Anda.")
             return
         }
-        
+
         apiClient.getApiService(requireContext()).getUserProfile()
             .enqueue(object : Callback<MyProfileResponse> {
                 override fun onFailure(call: Call<MyProfileResponse>, t: Throwable) {
+                    if (!isAdded) return
+                    binding.swipeRefresh.isRefreshing = false
                     val errorMessage = networkHandler.handleNetworkError(t)
                     networkHandler.showToast(errorMessage)
-                    return
                 }
 
                 override fun onResponse(call: Call<MyProfileResponse>, response: Response<MyProfileResponse>) {
+                    if (!isAdded) return
+                    binding.swipeRefresh.isRefreshing = false
                     networkHandler.handleResponse(
                         response,
                         onSuccess = { profileResponse ->
                             val profile = profileResponse.dataProf
                             sessionManager.saveUserData(profile)
-                            //convert date
-                            val formattedDate = dateFormatConverter(profile.birthDate,"dd/MM/yyyy")
-                            binding.nameTv.text = profile.name
-                            binding.emailTv.text = profile.email
-                            binding.addressTv.text = profile.address
-                            binding.birthPlaceTv.text = profile.birthPlace
-                            binding.componentTv.text = profile.component
-                            binding.birthDateTv.text = formattedDate
-                            binding.phoneTv.text = profile.phone
+                            bindProfileData(profile)
                         },
                         onError = { errorMessage ->
                             networkHandler.showToast(errorMessage)

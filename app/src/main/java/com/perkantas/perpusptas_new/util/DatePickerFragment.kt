@@ -7,7 +7,12 @@ import android.widget.DatePicker
 import androidx.fragment.app.DialogFragment
 import java.util.Calendar
 
-class DatePickerFragment(private val listener: OnDateSelectedListener) : DialogFragment(), DatePickerDialog.OnDateSetListener {
+class DatePickerFragment(
+    private val listener: OnDateSelectedListener,
+    private val initialYear: Int? = null,
+    private val initialMonth: Int? = null,
+    private val initialDay: Int? = null
+) : DialogFragment(), DatePickerDialog.OnDateSetListener {
 
     interface OnDateSelectedListener {
         fun onDateSelected(year: Int, month: Int, dayOfMonth: Int)
@@ -15,11 +20,13 @@ class DatePickerFragment(private val listener: OnDateSelectedListener) : DialogF
 
     override fun onCreateDialog(savedInstanceState: Bundle?): Dialog {
         val c = Calendar.getInstance()
-        val year = c.get(Calendar.YEAR)
-        val month = c.get(Calendar.MONTH)
-        val day = c.get(Calendar.DAY_OF_MONTH)
+        val year = initialYear ?: c.get(Calendar.YEAR)
+        val month = initialMonth ?: c.get(Calendar.MONTH)
+        val day = initialDay ?: c.get(Calendar.DAY_OF_MONTH)
 
-        return DatePickerDialog(requireActivity(), this, year, month, day)
+        val dialog = DatePickerDialog(requireActivity(), this, year, month, day)
+        dialog.datePicker.maxDate = System.currentTimeMillis()
+        return dialog
     }
 
     override fun onDateSet(view: DatePicker?, year: Int, month: Int, dayOfMonth: Int) {
