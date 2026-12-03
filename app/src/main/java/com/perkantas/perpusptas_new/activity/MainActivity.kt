@@ -26,6 +26,11 @@ import com.perkantas.perpusptas_new.fragment.DigitalMaterialFragment
 import com.perkantas.perpusptas_new.fragment.HistoryFragment
 import com.perkantas.perpusptas_new.fragment.LibraryFragment
 import com.perkantas.perpusptas_new.fragment.NotificationFragment
+import com.perkantas.perpusptas_new.model.AppVersionResponse
+import com.perkantas.perpusptas_new.retrofit.ApiClient
+import retrofit2.Call
+import retrofit2.Callback
+import retrofit2.Response
 
 class MainActivity : AppCompatActivity() {
     private lateinit var binding: ActivityMainBinding
@@ -87,6 +92,37 @@ class MainActivity : AppCompatActivity() {
 
         //mengaktifkan fungsi bottom nav
         setUpBottomNav(savedInstanceState)
+
+        if (savedInstanceState == null && sessionManager.isLoggedIn()) {
+            checkForAppUpdate()
+        }
+    }
+
+    private fun checkForAppUpdate() {
+        ApiClient().getApiService(this).getAppVersion()
+            .enqueue(object : Callback<AppVersionResponse> {
+                override fun onResponse(
+                    call: Call<AppVersionResponse>,
+                    response: Response<AppVersionResponse>
+                ) {
+                    val data = response.body() ?: return
+                    if (isFinishing || isDestroyed) return
+                    val currentCode = packageManager.getPackageInfo(packageName, 0).longVersionCode
+                    if (data.versionCode > currentCode) {
+                        startActivity(
+                            Intent(this@MainActivity, UpdateActivity::class.java).apply {
+                                putExtra(UpdateActivity.EXTRA_VERSION_NAME, data.versionName)
+                                putExtra(UpdateActivity.EXTRA_CHANGELOG, data.changelog)
+                                putExtra(UpdateActivity.EXTRA_FORCE_UPDATE, data.forceUpdate)
+                            }
+                        )
+                    }
+                }
+
+                override fun onFailure(call: Call<AppVersionResponse>, t: Throwable) {
+                    // Silent: update check must never block the app
+                }
+            })
     }
 
     private fun setUpBottomNav(savedInstanceState: Bundle?) {

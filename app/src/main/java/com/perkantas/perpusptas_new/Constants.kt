@@ -22,4 +22,6 @@ object Constants {
     const val DIGITAL_MATERIALS_URL = "/api/digital-materials"
     const val DIGITAL_MATERIAL_CATEGORIES_URL = "/api/digital-materials/categories"
     const val DIGITAL_MATERIAL_ACCESS_URL = "/api/digital-materials/{id}/access"
+    const val APP_VERSION_URL = "/api/app-version"
+    const val APP_VERSION_DOWNLOAD_URL = "/api/app-version/download"
 }

@@ -144,4 +144,8 @@ interface ApiService {
     fun trackDigitalMaterialAccess(
         @Path("id") materialId: Int
     ): Call<Void>
+
+    // In-app update
+    @GET(Constants.APP_VERSION_URL)
+    fun getAppVersion(): Call<com.perkantas.perpusptas_new.model.AppVersionResponse>
 }
