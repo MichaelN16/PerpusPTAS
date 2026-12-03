@@ -1,41 +1,41 @@
 {
   "project_info": {
-    "project_number": "1007786092249",
-    "project_id": "laravel-android-push-perpus",
-    "storage_bucket": "laravel-android-push-perpus.firebasestorage.app"
+    "project_number": "667177349804",
+    "project_id": "laravel-push-notif-login",
+    "storage_bucket": "laravel-push-notif-login.firebasestorage.app"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:1007786092249:android:50ad293f5022f7d1fac0c8",
+        "mobilesdk_app_id": "1:667177349804:android:58bfe15bc8a8d3da37a509",
         "android_client_info": {
           "package_name": "com.perkantas.perpusptas_new"
         }
       },
       "oauth_client": [
         {
-          "client_id": "1007786092249-tk6uaegstm3ili8bivf7q16iru3tjaj6.apps.googleusercontent.com",
+          "client_id": "667177349804-otgcf2fcblm23e513seu56g1d2bdncuc.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {
             "package_name": "com.perkantas.perpusptas_new",
-            "certificate_hash": "4fac7653caac0656681655a0a47ce657385bb9ee"
+            "certificate_hash": "c0ec6e46a1f9acaddc0cd3a4ea0b0aebfa64be86"
           }
         },
         {
-          "client_id": "1007786092249-ennkmhr95918vurpqtdbj2lkeu2um771.apps.googleusercontent.com",
+          "client_id": "667177349804-e23qscooteqkn8btrcc3p3qof433tf0p.apps.googleusercontent.com",
           "client_type": 3
         }
       ],
       "api_key": [
         {
-          "current_key": "AIzaSyDvsCIfw9U1FvuSZ8u4o3gKbOc54hjX6ps"
+          "current_key": "AIzaSyC7A8d--9bYeuSGmQHnlI2ATLjAo18wSdk"
         }
       ],
       "services": {
         "appinvite_service": {
           "other_platform_oauth_client": [
             {
-              "client_id": "1007786092249-ennkmhr95918vurpqtdbj2lkeu2um771.apps.googleusercontent.com",
+              "client_id": "667177349804-e23qscooteqkn8btrcc3p3qof433tf0p.apps.googleusercontent.com",
               "client_type": 3
             }
           ]
