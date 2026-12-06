@@ -65,7 +65,7 @@ class MyFirebaseMessagingService : FirebaseMessagingService() {
         val defaultSoundUri = RingtoneManager.getDefaultUri(RingtoneManager.TYPE_NOTIFICATION)
         
         val notificationBuilder = NotificationCompat.Builder(this, channelId)
-            .setSmallIcon(R.drawable.logo) // Make sure to use a silhouette icon for best results on newer Androids
+            .setSmallIcon(R.drawable.logo_transparent) // Make sure to use a silhouette icon for best results on newer Androids
             .setContentTitle(title)
             .setContentText(messageBody)
             .setAutoCancel(true)
