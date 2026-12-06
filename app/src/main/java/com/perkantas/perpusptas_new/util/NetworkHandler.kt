@@ -12,7 +12,8 @@ import java.net.SocketTimeoutException
 import java.net.UnknownHostException
 import javax.net.ssl.SSLException
 
-class NetworkHandler(private val context: Context) {
+class NetworkHandler(context: Context) {
+    private val appContext = context.applicationContext
     companion object {
         private const val TOAST_DEBOUNCE_TIME = 2000L // 2 seconds
         private var lastToastTime = 0L
@@ -20,7 +21,7 @@ class NetworkHandler(private val context: Context) {
     }
 
     fun hasNetworkConnection(): Boolean {
-        val connectivityManager = context.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
+        val connectivityManager = appContext.getSystemService(Context.CONNECTIVITY_SERVICE) as ConnectivityManager
         val activeNetwork = connectivityManager.activeNetwork ?: return false
         val capabilities = connectivityManager.getNetworkCapabilities(activeNetwork) ?: return false
         return when {
@@ -31,7 +32,7 @@ class NetworkHandler(private val context: Context) {
         }
     }
 
-    fun <T> handleResponse(
+    fun <T : Any> handleResponse(
         response: Response<T>?,
         onSuccess: (T) -> Unit,
         onError: (String) -> Unit
@@ -44,7 +45,7 @@ class NetworkHandler(private val context: Context) {
                 val body = response.body()
                 if (body != null) {
                     // Check if the response has a statusCode field (using reflection to handle different response types)
-                    val bodyClass = (body!!)::class.java
+                    val bodyClass = body::class.java
                     val statusCodeField = bodyClass.declaredFields.find { it.name == "statusCode" }
                     if (statusCodeField != null) {
                         statusCodeField.isAccessible = true
@@ -100,7 +101,7 @@ class NetworkHandler(private val context: Context) {
             lastToastTime = currentTime
             lastToastMessage = message
             Handler(Looper.getMainLooper()).post {
-                Toast.makeText(context, message, Toast.LENGTH_LONG).show()
+                Toast.makeText(appContext, message, Toast.LENGTH_LONG).show()
             }
         }
     }

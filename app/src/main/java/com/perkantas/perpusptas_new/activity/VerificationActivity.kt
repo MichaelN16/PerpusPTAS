@@ -24,7 +24,7 @@ class VerificationActivity : AppCompatActivity() {
         }
 
         binding.backBtn.setOnClickListener {
-            onBackPressed()
+            onBackPressedDispatcher.onBackPressed()
         }
     }
 }

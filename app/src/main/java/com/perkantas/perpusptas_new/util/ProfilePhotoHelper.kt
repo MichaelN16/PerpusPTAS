@@ -54,11 +54,13 @@ object ProfilePhotoHelper {
         }
 
         if (!backendPhoto.isNullOrBlank() && backendPhoto != "null") {
-            return if (backendPhoto.startsWith("http://") || backendPhoto.startsWith("https://")) {
-                backendPhoto
-            } else {
-                val path = if (backendPhoto.startsWith("/")) backendPhoto else "/$backendPhoto"
-                "${Constants.BASE_URL}$path"
+            return when {
+                backendPhoto.startsWith("https://") -> backendPhoto
+                backendPhoto.startsWith("http://") -> backendPhoto.replaceFirst("http://", "https://")
+                else -> {
+                    val path = if (backendPhoto.startsWith("/")) backendPhoto else "/$backendPhoto"
+                    "${Constants.BASE_URL}$path"
+                }
             }
         }
 

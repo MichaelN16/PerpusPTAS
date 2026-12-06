@@ -9,9 +9,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import android.content.Context
 import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.activityViewModels
@@ -28,16 +26,17 @@ import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.shared.SharedSearchViewModel
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.util.ThemeManager
+import com.perkantas.perpusptas_new.util.hideKeyboard
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
 
 class LibraryFragment : Fragment() {
-    private lateinit var binding: FragmentLibraryBinding
+    private var _binding: FragmentLibraryBinding? = null
+    private val binding get() = _binding!!
     private lateinit var viewPager: ViewPager2
     private lateinit var tabLayout: TabLayout
     private lateinit var sessionManager: SessionManager
-    private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
     private val sharedViewModel: SharedSearchViewModel by activityViewModels()
     private val searchHandler = Handler(Looper.getMainLooper())
@@ -49,11 +48,10 @@ class LibraryFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentLibraryBinding.inflate(inflater, container, false)
+        _binding = FragmentLibraryBinding.inflate(inflater, container, false)
         val view = binding.root
 
         sessionManager = SessionManager(requireContext())
-        apiClient = ApiClient()
         networkHandler = NetworkHandler(requireContext())
 
         val fullName = sessionManager.fetchDataLog().name.trim()
@@ -130,6 +128,7 @@ class LibraryFragment : Fragment() {
         tabMediator?.detach()
         tabMediator = null
         viewPager.adapter = null
+        _binding = null
         super.onDestroyView()
     }
 
@@ -140,7 +139,7 @@ class LibraryFragment : Fragment() {
         }
 
         categoriesCall?.cancel()
-        categoriesCall = apiClient.getApiService(requireContext()).getCategories()
+        categoriesCall = ApiClient.getApiService(requireContext()).getCategories()
         categoriesCall?.enqueue(object : Callback<CategoryResponse>{
             override fun onResponse(call: Call<CategoryResponse>, response: Response<CategoryResponse>) {
                 if (!isAdded || view == null || call.isCanceled) return
@@ -232,7 +231,6 @@ class LibraryFragment : Fragment() {
             viewPager.currentItem = 0
         }
 
-        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(binding.searchEt.windowToken, 0)
+        requireContext().hideKeyboard(binding.searchEt)
     }
 }

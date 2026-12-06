@@ -12,6 +12,7 @@ import androidx.core.content.FileProvider
 import com.perkantas.perpusptas_new.Constants
 import com.perkantas.perpusptas_new.auth.AuthInterceptor
 import com.perkantas.perpusptas_new.databinding.ActivityUpdateBinding
+import com.perkantas.perpusptas_new.retrofit.ApiClient
 import okhttp3.OkHttpClient
 import okhttp3.Request
 import java.io.File
@@ -116,8 +117,9 @@ class UpdateActivity : AppCompatActivity() {
     }
 
     private fun download(): File {
-        // No body logging here: the APK is large and must not be buffered in logs.
+        // Reuse shared connection pool without body logging so large APK downloads aren't buffered in logs.
         val client = OkHttpClient.Builder()
+            .connectionPool(ApiClient.getOkHttpClient(applicationContext).connectionPool)
             .addInterceptor(AuthInterceptor(applicationContext))
             .connectTimeout(30, TimeUnit.SECONDS)
             .readTimeout(120, TimeUnit.SECONDS)

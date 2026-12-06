@@ -38,7 +38,8 @@ android {
 
     buildTypes {
         release {
-            minifyEnabled false
+            minifyEnabled true
+            shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
             if (keystorePropertiesFile.exists()) {
                 signingConfig signingConfigs.release
@@ -52,8 +53,9 @@ android {
     kotlinOptions {
         jvmTarget = '17'
     }
-    buildFeatures{
+    buildFeatures {
         viewBinding true
+        buildConfig true
     }
     namespace = "com.perkantas.perpusptas_new"
 
@@ -72,8 +74,7 @@ dependencies {
     androidTestImplementation 'androidx.test.ext:junit:1.1.3'
     androidTestImplementation 'androidx.test.espresso:espresso-core:3.4.0'
 
-    // ViewModel and LiveData
-    implementation "androidx.lifecycle:lifecycle-extensions:2.2.0"
+    // ViewModel and LiveData (provided via lifecycle-livedata-ktx & lifecycle-viewmodel-ktx)
 
     // Retrofit
     implementation 'com.google.code.gson:gson:2.8.8'

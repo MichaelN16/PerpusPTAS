@@ -33,9 +33,9 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class AccountFragment : Fragment() {
-    private lateinit var binding: FragmentAccountBinding
+    private var _binding: FragmentAccountBinding? = null
+    private val binding get() = _binding!!
     private lateinit var sessionManager: SessionManager
-    private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
     private var hasAnimatedEntrance = false
 
@@ -66,9 +66,8 @@ class AccountFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentAccountBinding.inflate(inflater, container, false)
+        _binding = FragmentAccountBinding.inflate(inflater, container, false)
 
-        apiClient = ApiClient()
         sessionManager = SessionManager(requireContext())
         networkHandler = NetworkHandler(requireContext())
 
@@ -315,8 +314,11 @@ class AccountFragment : Fragment() {
         val appVersion = dialogView.findViewById<TextView>(R.id.appVersion)
         val btnClose = dialogView.findViewById<Button>(R.id.btnClose)
 
-        val packageInfo = requireContext().packageManager.getPackageInfo(requireContext().packageName, 0)
-        val versionName = packageInfo.versionName
+        val versionName = try {
+            requireContext().packageManager.getPackageInfo(requireContext().packageName, 0).versionName
+        } catch (_: Exception) {
+            "-"
+        }
 
         appName.text = getString(R.string.app_name)
         appVersion.text = "Versi $versionName"
@@ -344,6 +346,11 @@ class AccountFragment : Fragment() {
         dialog.show()
     }
 
+    override fun onDestroyView() {
+        _binding = null
+        super.onDestroyView()
+    }
+
     override fun onResume() {
         super.onResume()
         bindCachedProfile()
@@ -363,17 +370,17 @@ class AccountFragment : Fragment() {
             return
         }
 
-        apiClient.getApiService(requireContext()).getUserProfile()
+        ApiClient.getApiService(requireContext()).getUserProfile()
             .enqueue(object : Callback<MyProfileResponse> {
                 override fun onFailure(call: Call<MyProfileResponse>, t: Throwable) {
-                    if (!isAdded) return
+                    if (!isAdded || _binding == null) return
                     binding.swipeRefresh.isRefreshing = false
                     val errorMessage = networkHandler.handleNetworkError(t)
                     networkHandler.showToast(errorMessage)
                 }
 
                 override fun onResponse(call: Call<MyProfileResponse>, response: Response<MyProfileResponse>) {
-                    if (!isAdded) return
+                    if (!isAdded || _binding == null) return
                     binding.swipeRefresh.isRefreshing = false
                     networkHandler.handleResponse(
                         response,

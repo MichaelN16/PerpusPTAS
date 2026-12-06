@@ -32,11 +32,11 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class BookFragment : Fragment() {
-    private lateinit var binding:FragmentBookBinding
+    private var _binding: FragmentBookBinding? = null
+    private val binding get() = _binding!!
     private lateinit var adapterBook: AdapterBook
     private lateinit var rvBook: RecyclerView
-    private lateinit var apiClient:ApiClient
-    private lateinit var sessionManager:SessionManager
+    private lateinit var sessionManager: SessionManager
     private lateinit var layoutManager: LinearLayoutManager
     private lateinit var sectionAdapter: AdapterSections
     private lateinit var bookListHeaderAdapter: AdapterBookListHeader
@@ -75,10 +75,9 @@ class BookFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        binding = FragmentBookBinding.inflate(inflater, container, false)
+        _binding = FragmentBookBinding.inflate(inflater, container, false)
         rvBook = binding.booksRv
 
-        apiClient = ApiClient()
         sessionManager = SessionManager(requireContext())
         networkHandler = NetworkHandler(requireContext())
 
@@ -171,6 +170,7 @@ class BookFragment : Fragment() {
         booksCall?.cancel()
         booksCall = null
         isLoading = false
+        _binding = null
         super.onDestroyView()
     }
 
@@ -202,7 +202,7 @@ class BookFragment : Fragment() {
         if (!networkHandler.hasNetworkConnection()) return
 
         sectionsCall?.cancel()
-        sectionsCall = apiClient.getApiService(requireContext()).getSections()
+        sectionsCall = ApiClient.getApiService(requireContext()).getSections()
         sectionsCall?.enqueue(object : Callback<com.perkantas.perpusptas_new.model.SectionResponse> {
                 override fun onResponse(
                     call: Call<com.perkantas.perpusptas_new.model.SectionResponse>,
@@ -255,7 +255,7 @@ class BookFragment : Fragment() {
         }
 
         val searchQuery = sharedViewModel.searchQuery.value?.takeIf { it.isNotEmpty() }
-        val apiService = apiClient.getApiService(requireContext())
+        val apiService = ApiClient.getApiService(requireContext())
         val call: Call<BookResponse> = if (searchQuery != null) {
             apiService.searchBooks(searchQuery, page)
         } else {

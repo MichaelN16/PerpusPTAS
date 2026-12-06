@@ -36,7 +36,6 @@ import java.util.Locale
 class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelectedListener {
     private lateinit var binding: ActivityProfileEditBinding
     private lateinit var sessionManager: SessionManager
-    private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
     private var selectedComponent: String = ""
 
@@ -67,7 +66,6 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
         setContentView(binding.root)
 
         sessionManager = SessionManager(this)
-        apiClient = ApiClient()
         networkHandler = NetworkHandler(this)
 
         setupToolbarAndAnimations()
@@ -150,7 +148,9 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
                 setTextColor(textStateList)
                 chipStrokeColor = strokeStateList
                 chipStrokeWidth = resources.displayMetrics.density * 1f
-                chipCornerRadius = resources.displayMetrics.density * 14f
+                shapeAppearanceModel = shapeAppearanceModel.toBuilder()
+                    .setAllCornerSizes(resources.displayMetrics.density * 14f)
+                    .build()
                 textSize = 13f
             }
             binding.componentChipGroup.addView(chip)
@@ -292,7 +292,7 @@ class ProfileEditActivity : AppCompatActivity(), DatePickerFragment.OnDateSelect
             val updateRequest = MyProfileRequest(name, birthPlace, formattedDate, phoneNumber, address, selectedComponent)
             setSavingState(true)
 
-            apiClient.getApiService(this).updateUserProfile(updateRequest)
+            ApiClient.getApiService(this).updateUserProfile(updateRequest)
                 .enqueue(object : Callback<MyProfileResponse> {
                     override fun onFailure(call: Call<MyProfileResponse>, t: Throwable) {
                         setSavingState(false)

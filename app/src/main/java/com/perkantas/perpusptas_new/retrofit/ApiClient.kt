@@ -2,6 +2,7 @@ package com.perkantas.perpusptas_new.retrofit
 
 import android.content.Context
 import com.google.gson.GsonBuilder
+import com.perkantas.perpusptas_new.BuildConfig
 import com.perkantas.perpusptas_new.Constants
 import com.perkantas.perpusptas_new.auth.AuthInterceptor
 import okhttp3.OkHttpClient
@@ -10,35 +11,52 @@ import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
 import java.util.concurrent.TimeUnit
 
+object ApiClient {
+    @Volatile
+    private var apiService: ApiService? = null
 
-class ApiClient {
-    private lateinit var apiService: ApiService
+    @Volatile
+    private var sharedClient: OkHttpClient? = null
 
     fun getApiService(context: Context): ApiService {
+        return apiService ?: synchronized(this) {
+            apiService ?: createApiService(context.applicationContext).also { apiService = it }
+        }
+    }
+
+    fun getOkHttpClient(context: Context): OkHttpClient {
+        return sharedClient ?: synchronized(this) {
+            sharedClient ?: createOkHttpClient(context.applicationContext).also { sharedClient = it }
+        }
+    }
+
+    private fun createApiService(appContext: Context): ApiService {
         val gson = GsonBuilder()
             .setLenient()
             .create()
 
-        //Initialize ApiService if not initialized yet
-        if (!::apiService.isInitialized) {
-            val retrofit = Retrofit.Builder()
-                .baseUrl(Constants.BASE_URL)
-                .addConverterFactory(GsonConverterFactory.create(gson))
-                .client(okhttpClient(context))
-                .build()
-
-            apiService = retrofit.create(ApiService::class.java)
-        }
-        return apiService
+        return Retrofit.Builder()
+            .baseUrl(Constants.BASE_URL)
+            .addConverterFactory(GsonConverterFactory.create(gson))
+            .client(getOkHttpClient(appContext))
+            .build()
+            .create(ApiService::class.java)
     }
 
-    private fun okhttpClient(context: Context): OkHttpClient {
-        val interceptor = HttpLoggingInterceptor()
-        interceptor.level = HttpLoggingInterceptor.Level.BODY
+    private fun createOkHttpClient(appContext: Context): OkHttpClient {
+        val loggingInterceptor = HttpLoggingInterceptor().apply {
+            level = if (BuildConfig.DEBUG) {
+                HttpLoggingInterceptor.Level.BODY
+            } else {
+                HttpLoggingInterceptor.Level.NONE
+            }
+            redactHeader("Authorization")
+            redactHeader("Cookie")
+        }
 
         return OkHttpClient.Builder()
-            .addInterceptor(interceptor)
-            .addInterceptor(AuthInterceptor(context))
+            .addInterceptor(loggingInterceptor)
+            .addInterceptor(AuthInterceptor(appContext))
             .connectTimeout(40, TimeUnit.SECONDS)
             .readTimeout(40, TimeUnit.SECONDS)
             .writeTimeout(40, TimeUnit.SECONDS)

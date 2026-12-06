@@ -99,7 +99,7 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun checkForAppUpdate() {
-        ApiClient().getApiService(this).getAppVersion()
+        ApiClient.getApiService(this).getAppVersion()
             .enqueue(object : Callback<AppVersionResponse> {
                 override fun onResponse(
                     call: Call<AppVersionResponse>,

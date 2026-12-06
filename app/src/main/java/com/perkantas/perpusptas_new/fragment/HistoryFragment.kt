@@ -26,14 +26,13 @@ import com.perkantas.perpusptas_new.adapter.HistoryPagerAdapter
 import com.perkantas.perpusptas_new.auth.SessionManager
 import com.perkantas.perpusptas_new.databinding.FragmentHistoryBinding
 import com.perkantas.perpusptas_new.model.RentStatus
-import com.perkantas.perpusptas_new.retrofit.ApiClient
 
 class HistoryFragment : Fragment() {
-    private lateinit var binding: FragmentHistoryBinding
+    private var _binding: FragmentHistoryBinding? = null
+    private val binding get() = _binding!!
     private lateinit var viewPager: ViewPager2
     private lateinit var tabLayout: TabLayout
     private lateinit var sessionManager: SessionManager
-    private lateinit var apiClient: ApiClient
 
     private val tabAnimators = mutableMapOf<Int, ValueAnimator>()
     private val tabCurrentBgColors = mutableMapOf<Int, Int>()
@@ -48,10 +47,9 @@ class HistoryFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentHistoryBinding.inflate(inflater, container, false)
+        _binding = FragmentHistoryBinding.inflate(inflater, container, false)
 
         sessionManager = SessionManager(requireContext())
-        apiClient = ApiClient()
 
         viewPager = binding.viewPager
         tabLayout = binding.tabLayout
@@ -66,6 +64,7 @@ class HistoryFragment : Fragment() {
         tabAnimators.clear()
         tabCurrentBgColors.clear()
         tabCurrentStrokeColors.clear()
+        _binding = null
         super.onDestroyView()
     }
 

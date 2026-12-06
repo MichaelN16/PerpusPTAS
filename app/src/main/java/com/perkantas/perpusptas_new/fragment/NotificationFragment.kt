@@ -25,10 +25,10 @@ import retrofit2.Response
 
 
 class NotificationFragment : Fragment() {
-    private lateinit var binding: FragmentNotificationBinding
+    private var _binding: FragmentNotificationBinding? = null
+    private val binding get() = _binding!!
     private lateinit var sessionManager: SessionManager
-    private lateinit var apiClient: ApiClient
-    private lateinit var rvNotification:RecyclerView
+    private lateinit var rvNotification: RecyclerView
     private lateinit var adapterNotification: AdapterNotification
     private lateinit var networkHandler: NetworkHandler
     private var currentNotifications: List<NotificationResponse.Data> = emptyList()
@@ -55,12 +55,11 @@ class NotificationFragment : Fragment() {
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View {
-        binding = FragmentNotificationBinding.inflate(inflater, container, false)
+        _binding = FragmentNotificationBinding.inflate(inflater, container, false)
         val view = binding.root
         rvNotification = binding.notificationRv
 
         sessionManager = SessionManager(requireContext())
-        apiClient = ApiClient()
         networkHandler = NetworkHandler(requireContext())
 
         // Initialize adapter with empty list
@@ -143,6 +142,7 @@ class NotificationFragment : Fragment() {
         notificationCall = null
         handler.removeCallbacks(refreshRunnable)
         handler.removeCallbacks(markAllTimeoutRunnable)
+        _binding = null
         super.onDestroyView()
     }
 
@@ -158,7 +158,7 @@ class NotificationFragment : Fragment() {
         }
 
         notificationCall?.cancel()
-        notificationCall = apiClient.getApiService(requireContext()).getNotification()
+        notificationCall = ApiClient.getApiService(requireContext()).getNotification()
         notificationCall?.enqueue(object : Callback<NotificationResponse>{
             override fun onFailure(call: Call<NotificationResponse>, t: Throwable) {
                 if (!isAdded || view == null || call.isCanceled) return
@@ -255,7 +255,7 @@ class NotificationFragment : Fragment() {
         var failed = 0
 
         unreadNotifications.forEach { notification ->
-            apiClient.getApiService(requireContext()).sendReadMark(notification.id)
+            ApiClient.getApiService(requireContext()).sendReadMark(notification.id)
                 .enqueue(object : Callback<NotificationResponse> {
                     override fun onFailure(call: Call<NotificationResponse>, t: Throwable) {
                         if (!isAdded || view == null || call.isCanceled) return

@@ -23,6 +23,8 @@ class SessionManager(context: Context) {
         @Volatile
         private var cachedPrefs: SharedPreferences? = null
 
+        private val gson = Gson()
+
         private fun getOrCreatePrefs(appContext: Context): SharedPreferences {
             return cachedPrefs ?: synchronized(this) {
                 cachedPrefs ?: createEncryptedPrefs(appContext).also { cachedPrefs = it }
@@ -43,7 +45,7 @@ class SessionManager(context: Context) {
                     EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
                 )
             } catch (e: Exception) {
-                e.printStackTrace()
+                Log.e("SessionManager", "Failed to initialize EncryptedSharedPreferences, resetting", e)
                 context.getSharedPreferences(fileName, Context.MODE_PRIVATE).edit().clear().apply()
                 try {
                     val prefFile = java.io.File(context.applicationInfo.dataDir + "/shared_prefs/" + fileName + ".xml")
@@ -51,7 +53,7 @@ class SessionManager(context: Context) {
                         prefFile.delete()
                     }
                 } catch (ex: Exception) {
-                    ex.printStackTrace()
+                    Log.e("SessionManager", "Failed to delete corrupted prefs file", ex)
                 }
                 EncryptedSharedPreferences.create(
                     context,
@@ -71,11 +73,8 @@ class SessionManager(context: Context) {
         editor.apply()
     }
 
-    fun saveUserData(value: MyProfileResponse.DataProf){
-        val editor = prefs.edit()
-        val json = Gson().toJson(value)
-        editor.putString(USER_DATA, json)
-        editor.apply()
+    fun saveUserData(value: MyProfileResponse.DataProf) {
+        prefs.edit().putString(USER_DATA, gson.toJson(value)).apply()
     }
 
     //func to save auth token
@@ -138,10 +137,10 @@ class SessionManager(context: Context) {
     }
 
     fun fetchUserData(): MyProfileResponse.DataProf? {
-        val json = prefs.getString(USER_DATA, null)
+        val json = prefs.getString(USER_DATA, null) ?: return null
         return try {
-            Gson().fromJson(json, MyProfileResponse.DataProf::class.java)
-        }  catch (e: Exception) {
+            gson.fromJson(json, MyProfileResponse.DataProf::class.java)
+        } catch (e: Exception) {
             Log.e("SessionManager", "Error parsing user data: ${e.message}")
             null
         }

@@ -24,9 +24,9 @@ import retrofit2.Callback
 import retrofit2.Response
 
 class RentListFragment : Fragment() {
-    private lateinit var binding: FragmentRentListBinding
+    private var _binding: FragmentRentListBinding? = null
+    private val binding get() = _binding!!
     private lateinit var sessionManager: SessionManager
-    private lateinit var apiClient: ApiClient
     private lateinit var rvRent: RecyclerView
     private lateinit var adapterHistory: AdapterHistory
     private lateinit var networkHandler: NetworkHandler
@@ -59,11 +59,10 @@ class RentListFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
-        binding = FragmentRentListBinding.inflate(LayoutInflater.from(context), container, false)
+        _binding = FragmentRentListBinding.inflate(inflater, container, false)
         rvRent = binding.rentHistoryRv
 
         sessionManager = SessionManager(requireContext())
-        apiClient = ApiClient()
         networkHandler = NetworkHandler(requireContext())
 
         val progressBar = binding.progressBar
@@ -109,6 +108,7 @@ class RentListFragment : Fragment() {
     override fun onDestroyView() {
         rentCall?.cancel()
         rentCall = null
+        _binding = null
         super.onDestroyView()
     }
 
@@ -120,7 +120,7 @@ class RentListFragment : Fragment() {
 
         rentList.clear()
         rentCall?.cancel()
-        rentCall = apiClient.getApiService(requireContext()).getRentList(key)
+        rentCall = ApiClient.getApiService(requireContext()).getRentList(key)
         rentCall?.enqueue(object : Callback<RentHistoryResponse>{
             override fun onResponse(call: Call<RentHistoryResponse>, response: Response<RentHistoryResponse>) {
                 if (!isAdded || view == null || call.isCanceled) return

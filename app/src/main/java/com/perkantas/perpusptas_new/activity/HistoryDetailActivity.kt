@@ -10,6 +10,7 @@ import com.perkantas.perpusptas_new.databinding.ActivityHistoryDetailBinding
 import com.perkantas.perpusptas_new.model.RentHistoryResponse
 import com.perkantas.perpusptas_new.util.dateConverter
 import com.perkantas.perpusptas_new.util.getStatus
+import com.perkantas.perpusptas_new.util.serializableExtra
 
 class HistoryDetailActivity : AppCompatActivity() {
     private lateinit var binding:ActivityHistoryDetailBinding
@@ -21,11 +22,15 @@ class HistoryDetailActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         binding.backBtn.setOnClickListener {
-            onBackPressed()
-            finish()
+            onBackPressedDispatcher.onBackPressed()
         }
 
-        historyData = intent.getSerializableExtra("dataHistory") as RentHistoryResponse.RentData
+        val extraHistory = intent.serializableExtra<RentHistoryResponse.RentData>("dataHistory")
+        if (extraHistory == null) {
+            finish()
+            return
+        }
+        historyData = extraHistory
 
         val dateRent = dateConverter(historyData.date_rent, "yyyy-MM-dd", "dd/MM/yyyy")
         val dateDue = dateConverter(historyData.date_due, "yyyy-MM-dd", "dd/MM/yyyy")

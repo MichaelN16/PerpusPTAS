@@ -10,7 +10,6 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.inputmethod.EditorInfo
-import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.core.content.ContextCompat
 import androidx.fragment.app.Fragment
@@ -27,6 +26,7 @@ import com.perkantas.perpusptas_new.retrofit.ApiClient
 import com.perkantas.perpusptas_new.util.ExternalLinkOpener
 import com.perkantas.perpusptas_new.util.NetworkHandler
 import com.perkantas.perpusptas_new.util.ThemeManager
+import com.perkantas.perpusptas_new.util.hideKeyboard
 import retrofit2.Call
 import retrofit2.Callback
 import retrofit2.Response
@@ -36,7 +36,6 @@ class DigitalMaterialFragment : Fragment() {
     private var _binding: FragmentDigitalMaterialBinding? = null
     private val binding get() = _binding!!
 
-    private lateinit var apiClient: ApiClient
     private lateinit var networkHandler: NetworkHandler
     private lateinit var adapter: AdapterDigitalMaterial
 
@@ -66,7 +65,6 @@ class DigitalMaterialFragment : Fragment() {
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         super.onViewCreated(view, savedInstanceState)
 
-        apiClient = ApiClient()
         networkHandler = NetworkHandler(requireContext())
 
         setupDarkModeSwitch()
@@ -186,7 +184,7 @@ class DigitalMaterialFragment : Fragment() {
         if (!networkHandler.hasNetworkConnection()) return
 
         categoriesCall?.cancel()
-        categoriesCall = apiClient.getApiService(requireContext()).getDigitalMaterialCategories()
+        categoriesCall = ApiClient.getApiService(requireContext()).getDigitalMaterialCategories()
         categoriesCall?.enqueue(object : Callback<DigitalMaterialCategoryResponse> {
             override fun onResponse(
                 call: Call<DigitalMaterialCategoryResponse>,
@@ -297,7 +295,7 @@ class DigitalMaterialFragment : Fragment() {
 
         materialsCall?.cancel()
         val searchParam = currentSearchQuery.ifEmpty { null }
-        materialsCall = apiClient.getApiService(requireContext()).getDigitalMaterials(
+        materialsCall = ApiClient.getApiService(requireContext()).getDigitalMaterials(
             page = currentPage,
             search = searchParam,
             category = selectedCategory
@@ -365,7 +363,7 @@ class DigitalMaterialFragment : Fragment() {
         val opened = ExternalLinkOpener.open(requireContext(), material.materialUrl)
         if (opened) {
             adapter.incrementAccessCount(material.id)
-            apiClient.getApiService(requireContext())
+            ApiClient.getApiService(requireContext())
                 .trackDigitalMaterialAccess(material.id)
                 .enqueue(object : Callback<Void> {
                     override fun onResponse(call: Call<Void>, response: Response<Void>) {}
@@ -393,7 +391,6 @@ class DigitalMaterialFragment : Fragment() {
     }
 
     private fun hideKeyboard() {
-        val imm = requireContext().getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager
-        imm.hideSoftInputFromWindow(binding.searchEt.windowToken, 0)
+        requireContext().hideKeyboard(binding.searchEt)
     }
 }
