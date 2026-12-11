@@ -124,9 +124,9 @@ class SessionManager(context: Context) {
         // If name is missing, try to get it from MyProfile data as fallback
         var finalName = name ?: ""
         if (name.isNullOrEmpty()) {
-            val profileData = fetchUserData()
-            if (profileData != null && !profileData.name.isNullOrEmpty()) {
-                finalName = profileData.name
+            val profileName = fetchUserData()?.name
+            if (!profileName.isNullOrEmpty()) {
+                finalName = profileName
             }
         }
         

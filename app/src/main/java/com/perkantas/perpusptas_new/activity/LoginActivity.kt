@@ -185,9 +185,13 @@ class LoginActivity : AppCompatActivity() {
                     networkHandler.handleResponse(
                         response,
                         onSuccess = { loginResponse ->
-                            if (loginResponse.dataLog.authToken.isNotBlank()) {
-                                sessionManager.saveDataLog(loginResponse.dataLog)
-                                networkHandler.showToast(welcomePrefix + loginResponse.dataLog.name)
+                            // Gson can leave "non-null" Kotlin fields as null, so guard defensively
+                            val dataLog: LoginResponse.DataLog? = loginResponse.dataLog
+                            val token: String? = dataLog?.authToken
+                            if (dataLog != null && !token.isNullOrBlank()) {
+                                sessionManager.saveDataLog(dataLog)
+                                val name: String? = dataLog.name
+                                networkHandler.showToast(welcomePrefix + (name ?: ""))
                                 startActivity(Intent(this@LoginActivity, MainActivity::class.java))
                                 finish()
                             } else {

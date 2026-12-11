@@ -230,12 +230,12 @@ class AccountFragment : Fragment() {
             "-"
         }
 
-        val safeName = profile.name.takeIf { it.isNotBlank() } ?: "Pengguna"
-        val safeEmail = profile.email.takeIf { it.isNotBlank() } ?: "-"
-        val safeAddress = profile.address.takeIf { it.isNotBlank() } ?: "Belum diisi"
-        val safeBirthPlace = profile.birthPlace.takeIf { it.isNotBlank() } ?: "Belum diisi"
-        val safePhone = profile.phone.takeIf { it.isNotBlank() } ?: "Belum diisi"
-        val safeComponent = profile.component.takeIf { it.isNotBlank() } ?: "Belum dipilih"
+        val safeName = profile.name?.takeIf { it.isNotBlank() } ?: "Pengguna"
+        val safeEmail = profile.email?.takeIf { it.isNotBlank() } ?: "-"
+        val safeAddress = profile.address?.takeIf { it.isNotBlank() } ?: "Belum diisi"
+        val safeBirthPlace = profile.birthPlace?.takeIf { it.isNotBlank() } ?: "Belum diisi"
+        val safePhone = profile.phone?.takeIf { it.isNotBlank() } ?: "Belum diisi"
+        val safeComponent = profile.component?.takeIf { it.isNotBlank() } ?: "Belum dipilih"
 
         binding.nameTv.text = safeName
         binding.emailTv.text = safeEmail
@@ -256,12 +256,12 @@ class AccountFragment : Fragment() {
         // Calculate profile completion dynamically
         var filledCount = 0
         val totalFields = 6
-        if (profile.name.isNotBlank()) filledCount++
-        if (profile.address.isNotBlank()) filledCount++
-        if (profile.birthPlace.isNotBlank()) filledCount++
+        if (!profile.name.isNullOrBlank()) filledCount++
+        if (!profile.address.isNullOrBlank()) filledCount++
+        if (!profile.birthPlace.isNullOrBlank()) filledCount++
         if (formattedDate.isNotBlank() && formattedDate != "-") filledCount++
-        if (profile.phone.isNotBlank()) filledCount++
-        if (profile.component.isNotBlank()) filledCount++
+        if (!profile.phone.isNullOrBlank()) filledCount++
+        if (!profile.component.isNullOrBlank()) filledCount++
 
         val percent = (filledCount * 100) / totalFields
         val hint = when {
@@ -385,7 +385,7 @@ class AccountFragment : Fragment() {
                     networkHandler.handleResponse(
                         response,
                         onSuccess = { profileResponse ->
-                            val profile = profileResponse.dataProf
+                            val profile = profileResponse.dataProf ?: return@handleResponse
                             sessionManager.saveUserData(profile)
                             bindProfileData(profile)
                         },

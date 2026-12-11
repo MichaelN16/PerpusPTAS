@@ -114,6 +114,7 @@ class MainActivity : AppCompatActivity() {
                                 putExtra(UpdateActivity.EXTRA_VERSION_NAME, data.versionName)
                                 putExtra(UpdateActivity.EXTRA_CHANGELOG, data.changelog)
                                 putExtra(UpdateActivity.EXTRA_FORCE_UPDATE, data.forceUpdate)
+                                putExtra(UpdateActivity.EXTRA_DOWNLOAD_URL, data.downloadUrl)
                             }
                         )
                     }
